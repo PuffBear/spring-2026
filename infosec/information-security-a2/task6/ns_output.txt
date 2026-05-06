@@ -1,0 +1,17 @@
+=== Normal Needham-Schroeder Execution ===
+Msg 1 (A->KDC): Alice, Bob, NonceA_123
+KDC: Received request from Alice to talk to Bob (Nonce: NonceA_123)
+Msg 2 (KDC->A): ENC[K_A](NonceA_123,Bob,K_AB_SESSION_NonceA_123,ENC[K_B](K_AB_SESSION_NonceA_123,Alice))
+Alice deduced session key: K_AB_SESSION_NonceA_123
+Msg 3 (A->B): ENC[K_B](K_AB_SESSION_NonceA_123,Alice)
+Bob deduced session key: K_AB_SESSION_NonceA_123 with Alice
+Msg 4 (B->A): ENC[K_AB_SESSION_NonceA_123](NonceB_888)
+Msg 5 (A->B): ENC[K_AB_SESSION_NonceA_123](NonceB_888-minus-1)
+
+=== Denning-Sacco Attack Execution ===
+Mallory has compromised an OLD session key: K_AB_SESSION_NonceA_123
+Mallory replays Msg 3 to Bob impersonating Alice: ENC[K_B](K_AB_SESSION_NonceA_123,Alice)
+Bob thinks Alice wants to communicate. Deduced session key: K_AB_SESSION_NonceA_123
+Msg 4 (B->Mallory as A): ENC[K_AB_SESSION_NonceA_123](NonceB_999)
+Msg 5 (Mallory->B): ENC[K_AB_SESSION_NonceA_123](NonceB_999-minus-1)
+Attack successful! Bob believes he is actively talking to Alice right now.

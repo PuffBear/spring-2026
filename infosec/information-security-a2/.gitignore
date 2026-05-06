@@ -1,0 +1,10 @@
+A2_CS3610.pdf
+run_all.py
+
+# Ignore locally generated cryptographic files and outputs
+*.pem
+*.bin
+*.enc
+*.csr
+message.txt
+message_dec.txt

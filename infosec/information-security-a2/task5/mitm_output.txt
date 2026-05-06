@@ -1,0 +1,18 @@
+--- Normal Communication (No MITM) ---
+Alice sends public key 15 to Bob.
+Bob sends public key 19 to Alice.
+Alice's shared secret: 21
+Bob's shared secret:   21
+Keys match securely!
+
+--- MITM Attack by Mallory ---
+Alice sends public key 19 to Bob. -> Intercepted by Mallory!
+Bob sends public key 21 to Alice. -> Intercepted by Mallory!
+
+Mallory sends *her* public key 19 to Bob (impersonating Alice).
+Mallory sends *her* public key 19 to Alice (impersonating Bob).
+
+--- Result of MITM ---
+Alice thinks she shares secret 20 with Bob, but shares it with Mallory (20).
+Bob thinks he shares secret 7 with Alice, but shares it with Mallory (7).
+Mallory can now intercept and decrypt messages from Alice, re-encrypt them for Bob, and neither will know!

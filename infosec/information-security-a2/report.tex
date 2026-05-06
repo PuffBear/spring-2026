@@ -1,0 +1,682 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage[margin=1in, headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{parskip}
+\setlength{\parskip}{0.7em}
+\setlength{\parindent}{0pt}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{mdframed}
+
+% --- Hyperlink Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% --- Code Listing Style ---
+\definecolor{codebg}{HTML}{F4F4F4}
+\definecolor{codeframe}{HTML}{CCCCCC}
+\definecolor{keywordcolor}{HTML}{0000CC}
+\definecolor{commentcolor}{HTML}{228B22}
+\definecolor{stringcolor}{HTML}{CC0000}
+
+\lstdefinestyle{bashstyle}{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{keywordcolor}\bfseries,
+    commentstyle=\color{commentcolor},
+    stringstyle=\color{stringcolor},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    language=bash
+}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{keywordcolor}\bfseries,
+    commentstyle=\color{commentcolor},
+    stringstyle=\color{stringcolor},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    language=Python
+}
+
+\lstdefinestyle{outputstyle}{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    showstringspaces=false,
+}
+
+% --- Header / Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{CS-3610: Information Security}
+\rhead{Assignment 2}
+\cfoot{\thepage}
+
+% --- Section Formatting ---
+\titleformat{\section}{\large\bfseries}{Task \thesection:}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% --- Title ---
+\begin{center}
+    {\LARGE \textbf{CS-3610: Information Security} \par}
+    \vspace{0.2cm}
+    {\large Spring 2026 \par}
+    \vspace{0.5cm}
+    \rule{\linewidth}{0.5pt}\\[0.4cm]
+    {\Huge \textbf{Assignment 2} \par}
+    \rule{\linewidth}{0.5pt}\\[0.8cm]
+
+    \begin{tabular}{ll}
+        \textbf{Name:} & Agriya Yadav \\
+    \end{tabular}
+\end{center}
+\vspace{0.5cm}
+
+% --- Table of Contents ---
+\tableofcontents
+
+% ============================================================
+\section{Generating Public and Private Keys}
+% ============================================================
+
+\subsection{Overview}
+This task demonstrates the generation of a 2048-bit RSA key pair using OpenSSL, followed by encrypting a plaintext message with the public key and decrypting it with the private key.
+
+\subsection{Commands}
+
+\begin{lstlisting}[style=bashstyle, caption={Task 1 -- RSA Key Generation and Encryption (commands.sh)}]
+#!/bin/bash
+set -e
+
+echo "This is a highly confidential message for Task 1." > message.txt
+
+# genpkey generates the RSA private key using a CSPRNG internally;
+# 2048 bits is the NIST-recommended minimum for RSA today
+openssl genpkey -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:2048
+
+# the public key is mathematically derived from the private key (n, e)
+# and is safe to share freely -- it cannot be used to recover private_key.pem
+openssl rsa -pubout -in private_key.pem -out public_key.pem
+
+# pkeyutl uses RSAES-OAEP padding by default;
+# the ciphertext in message.enc is unreadable without the matching private key
+openssl pkeyutl -encrypt -pubin -inkey public_key.pem \
+    -in message.txt -out message.enc
+
+# decryption works because private_key.pem holds d = e^-1 mod phi(n),
+# which reverses the RSA operation: c^d mod n = m
+openssl pkeyutl -decrypt -inkey private_key.pem \
+    -in message.enc -out message_dec.txt
+\end{lstlisting}
+
+\subsection{Generated Key Artifacts}
+
+After running the script, two key files are produced. Their validity can be confirmed:
+
+\begin{lstlisting}[style=outputstyle, caption={Task 1 -- Confirming key extraction}]
+$ openssl rsa -text -noout -in private_key.pem
+Private-Key: (2048 bit, 2 primes)
+publicExponent: 65537 (0x10001)
+
+$ openssl rsa -pubin -text -noout -in public_key.pem
+Public-Key: (2048 bit)
+Exponent: 65537 (0x10001)
+\end{lstlisting}
+
+\subsection{Output}
+\begin{lstlisting}[style=outputstyle, caption={Task 1 -- Terminal Output}]
+Original Message:
+This is a highly confidential message for Task 1.
+Decrypted Message:
+This is a highly confidential message for Task 1.
+Task 1 complete.
+\end{lstlisting}
+
+\begin{mdframed}
+\centering
+% Add screenshot: task1/task1_screenshot.png
+\includegraphics[width=\linewidth]{task1/task1_screenshot.png}
+\end{mdframed}
+
+\subsection{Explanation: How Asymmetric Encryption Ensures Confidentiality}
+
+Asymmetric encryption is built on the concept of a \textbf{trapdoor one-way function} --- a mathematical operation that is trivial to compute in one direction but computationally infeasible to reverse without a secret piece of information.\footnote{Reference: IBM Documentation on Asymmetric Encryption} RSA, used here, bases its security on the \textbf{integer factorisation problem}: multiplying two large prime numbers $p$ and $q$ to produce $n = p \times q$ is easy, but factoring $n$ back into $p$ and $q$ is computationally intractable for sufficiently large $n$.
+
+The RSA key pair is derived as follows. The modulus $n = p \times q$ is computed along with Euler's totient $\phi(n) = (p-1)(q-1)$. A public exponent $e$ (conventionally 65537) is chosen such that $\gcd(e,\, \phi(n)) = 1$. The private exponent $d$ is then the modular inverse: $d \equiv e^{-1} \pmod{\phi(n)}$. The \textbf{public key} is the pair $(n, e)$; the \textbf{private key} is $(n, d)$.
+
+Encryption of a message $m$ produces ciphertext $c = m^e \bmod n$. Decryption recovers the original via $m = c^d \bmod n$. This works because $ed \equiv 1 \pmod{\phi(n)}$, so $c^d = (m^e)^d = m^{ed} \equiv m \pmod{n}$. An attacker who intercepts $c$ and knows the public key $(n, e)$ cannot recover $m$ without $d$ --- and computing $d$ requires factoring $n$, which at 2048-bit sizes is considered infeasible (providing approximately 112 bits of security under NIST guidelines).
+
+Confidentiality is therefore guaranteed structurally: the public key is freely distributable and used \textit{only} to encrypt. The private key --- the sole means of decryption --- never leaves the recipient's machine. Even a passive adversary recording every ciphertext on the wire gains nothing without the private key. This is a fundamental advantage over symmetric encryption, where both parties must already share a common secret before any secure communication can begin.
+
+
+% ============================================================
+\section{Secure Symmetric Key Exchange}
+% ============================================================
+
+\subsection{Overview}
+This task establishes a hybrid encryption scheme: a random AES symmetric key is generated and securely transmitted to Bob by encrypting it with Bob's RSA public key. Bob decrypts the symmetric key with his private key, and both parties then use it for fast AES-256-CBC message encryption.
+
+\subsection{Commands}
+
+\begin{lstlisting}[style=bashstyle, caption={Task 2 -- Symmetric Key Exchange (key\_exchange.sh)}]
+#!/bin/bash
+set -e
+
+# 32 bytes = 256 bits; openssl rand draws from the OS entropy pool,
+# so this key is cryptographically unpredictable
+openssl rand -out sym_key.bin 32
+
+# in a real deployment Bob would already own a keypair;
+# generating one here keeps this task self-contained
+openssl genpkey -algorithm RSA -out bob_private_key.pem \
+    -pkeyopt rsa_keygen_bits:2048
+openssl rsa -pubout -in bob_private_key.pem -out bob_public_key.pem
+
+# wrap the 32-byte AES key inside RSA encryption so only Bob can unwrap it;
+# anyone intercepting sym_key.enc cannot recover the key without bob_private_key.pem
+openssl pkeyutl -encrypt -pubin -inkey bob_public_key.pem \
+    -in sym_key.bin -out sym_key.enc
+
+# Bob's side: decrypt the wrapped key using his private key to recover
+# the original 32 bytes that Alice generated
+openssl pkeyutl -decrypt -inkey bob_private_key.pem \
+    -in sym_key.enc -out sym_key_decrypted.bin
+
+# now both sides hold the same AES-256 key; -pbkdf2 derives the actual
+# cipher key and IV from the binary key material using PBKDF2
+openssl enc -aes-256-cbc -salt -pbkdf2 -pass file:sym_key.bin \
+    -in message.txt -out message.enc
+openssl enc -d -aes-256-cbc -salt -pbkdf2 \
+    -pass file:sym_key_decrypted.bin -in message.enc -out message_dec.txt
+\end{lstlisting}
+
+\subsection{Output}
+\begin{lstlisting}[style=outputstyle, caption={Task 2 -- Terminal Output}]
+Symmetric keys match successfully!
+Original Message:
+This is a secret message secured by a symmetric key for Task 2.
+Decrypted Message:
+This is a secret message secured by a symmetric key for Task 2.
+Task 2 complete.
+\end{lstlisting}
+
+\subsection{Explanation: Security Measures}
+
+The fundamental challenge of symmetric encryption is the \textbf{key distribution problem}: AES is extremely fast and well-suited for encrypting large amounts of data, but it requires both parties to already share the same secret key. Sending that key in plaintext over an untrusted network defeats its purpose entirely. This task solves that problem using a \textbf{hybrid encryption} scheme.\footnote{Reference: GeeksforGeeks, \textit{Hybrid Cryptography}}
+
+Rather than using RSA to encrypt the message itself --- which would be slow and limited by key size --- RSA is used only to securely transport the short symmetric key (32 bytes). Alice generates a fresh, cryptographically random AES-256 key locally, then encrypts it using Bob's RSA public key. Because RSA's trapdoor property ensures only the holder of Bob's private key can invert the operation, the symmetric key travels over the network in a form that only Bob can decrypt. Once Bob recovers the symmetric key, both parties use it for fast AES-256-CBC bulk encryption of their actual messages.
+
+This division of labour is deliberate. RSA encryption is orders of magnitude slower than AES and impractical for payloads larger than the key size itself; AES is fast but cannot bootstrap a secure channel on its own. By combining them --- asymmetric encryption for key exchange, symmetric encryption for data --- the scheme achieves both security and performance. This is precisely the model underlying \textbf{TLS}: the handshake uses RSA or ECDH to establish a shared secret, then all session data is encrypted with AES.
+
+
+
+% ============================================================
+\section{Setting Up a Certificate Authority}
+% ============================================================
+
+\subsection{Overview}
+A self-signed Certificate Authority (CA) is created. It is then used to sign a Certificate Signing Request (CSR) from a server, issuing a trusted certificate that can be independently verified.
+
+\subsection{Commands}
+
+\begin{lstlisting}[style=bashstyle, caption={Task 3 -- CA Setup and Certificate Signing (ca\_setup.sh)}]
+#!/bin/bash
+set -e
+
+# -x509 tells openssl to self-sign immediately rather than produce a CSR;
+# root CAs self-sign because there is no higher authority to sign for them.
+# -days 3650 gives the root a 10-year lifespan, typical for root CAs
+openssl genpkey -algorithm RSA -out ca_key.pem -pkeyopt rsa_keygen_bits:2048
+openssl req -new -x509 -key ca_key.pem -out ca_cert.pem -days 3650 \
+    -subj "/C=US/ST=State/L=City/O=SecurityCA/CN=Secure Root CA"
+
+# the server generates its own keypair -- the private key never leaves it.
+# the CSR packages the public key + identity fields (CN, O, C) so the CA
+# can inspect and sign them without ever seeing the private key
+openssl genpkey -algorithm RSA -out server_key.pem -pkeyopt rsa_keygen_bits:2048
+openssl req -new -key server_key.pem -out server.csr \
+    -subj "/C=US/ST=State/L=City/O=MyServer/CN=www.myserver.com"
+
+# CA signs the CSR: -CAcreateserial writes a serial number file to track
+# issued certs; -sha256 ensures the signature uses SHA-256 (not deprecated SHA-1)
+openssl x509 -req -in server.csr -CA ca_cert.pem -CAkey ca_key.pem \
+    -CAcreateserial -out server_cert.pem -days 365 -sha256
+
+# walk the chain: openssl checks that server_cert.pem's signature
+# was produced by the private key matching ca_cert.pem
+openssl verify -CAfile ca_cert.pem server_cert.pem
+\end{lstlisting}
+
+\subsection{Output}
+\begin{lstlisting}[style=outputstyle, caption={Task 3 -- Terminal Output}]
+server_cert.pem: OK
+Task 3 complete.
+\end{lstlisting}
+
+\subsection{Certificate Artifacts}
+
+The three required artifacts --- the CA certificate, the CSR, and the signed server certificate --- are shown below with their key metadata fields.
+
+\begin{lstlisting}[style=outputstyle, caption={CA Certificate (ca\_cert.pem)}]
+$ openssl x509 -in ca_cert.pem -noout -text
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer:  C=US, ST=State, L=City, O=SecurityCA, CN=Secure Root CA
+        Validity
+            Not Before: Apr 10 10:07:13 2026 GMT
+            Not After : Apr  7 10:07:13 2036 GMT
+        Subject: C=US, ST=State, L=City, O=SecurityCA, CN=Secure Root CA
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+\end{lstlisting}
+
+\textit{Note: Issuer and Subject are identical, confirming this is a self-signed root CA certificate with a 10-year validity.}
+
+\begin{lstlisting}[style=outputstyle, caption={Certificate Signing Request (server.csr)}]
+$ openssl req -in server.csr -noout -text
+Certificate Request:
+    Data:
+        Version: 1 (0x0)
+        Subject: C=US, ST=State, L=City, O=MyServer, CN=www.myserver.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+\end{lstlisting}
+
+\begin{lstlisting}[style=outputstyle, caption={Signed Server Certificate (server\_cert.pem)}]
+$ openssl x509 -in server_cert.pem -noout -text
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer:  C=US, ST=State, L=City, O=SecurityCA, CN=Secure Root CA
+        Validity
+            Not Before: Apr 10 10:07:13 2026 GMT
+            Not After : Apr 10 10:07:13 2027 GMT
+        Subject: C=US, ST=State, L=City, O=MyServer, CN=www.myserver.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+    Signature Algorithm: sha256WithRSAEncryption
+\end{lstlisting}
+
+\textit{Note: The Issuer is the CA and the Subject is the server --- confirming the CA has signed and bound the server's identity to its public key.}
+
+\subsection{Explanation: The CA's Role in PKI}
+
+The core problem PKI solves is: \textit{how do you know a public key actually belongs to who you think it does?} Without a binding between a public key and an identity, any attacker could substitute their own key and impersonate the intended party. A \textbf{Certificate Authority} solves this by acting as a trusted third party that formally vouches for that binding.\footnote{Reference: CyberArk, \textit{What is a Certificate Authority?}}
+
+The process works as follows. An entity (here, a server) generates its own key pair and creates a \textbf{Certificate Signing Request (CSR)}, which contains its identity information and its public key. Critically, the private key never leaves the entity --- the CSR only carries the public half. The CA verifies the entity's identity, then signs the CSR with its own private key, producing a \textbf{certificate}. This certificate is a tamper-evident document: any modification to the identity or public key fields would invalidate the CA's signature.
+
+The resulting \textbf{chain of trust} works hierarchically: a leaf certificate (e.g., a website) is signed by an intermediate CA, which is in turn signed by a root CA. Operating systems and browsers ship with a pre-installed set of trusted root CA certificates. If a root CA is trusted, any certificate it has signed (directly or through intermediates) is automatically trusted --- without the relying party having ever interacted with the entity directly. OpenSSL's \texttt{verify} command confirms this chain is intact, which is exactly what was demonstrated when \texttt{server\_cert.pem: OK} was returned.
+
+
+
+% ============================================================
+\section{Signing a Public Key with the CA}
+% ============================================================
+
+\subsection{Overview}
+The CA created in Task 3 is reused to sign and issue a certificate for a new application entity. The resulting certificate is then independently validated using OpenSSL.
+
+\subsection{Commands}
+
+\begin{lstlisting}[style=bashstyle, caption={Task 4 -- Certificate Signing and Validation (sign\_validate.sh)}]
+#!/bin/bash
+set -e
+
+# the application generates its own keypair locally; app_key.pem never leaves
+# this machine. the CSR (app.csr) is what gets submitted to the CA --
+# it carries only the public key and identity, not the private key
+openssl genpkey -algorithm RSA -out app_key.pem -pkeyopt rsa_keygen_bits:2048
+openssl req -new -key app_key.pem -out app.csr \
+    -subj "/C=IN/O=App/CN=UserAppKey"
+
+# the CA from task3 signs app.csr; the resulting app_cert.pem now proves
+# that UserAppKey's public key is vouched for by Secure Root CA
+openssl x509 -req -in app.csr \
+    -CA ../task3/ca_cert.pem -CAkey ../task3/ca_key.pem \
+    -CAcreateserial -out app_cert.pem -days 365
+
+# this mirrors what a relying party (e.g. a browser) does:
+# verify the leaf cert's signature against the trusted root cert
+openssl verify -CAfile ../task3/ca_cert.pem app_cert.pem
+\end{lstlisting}
+
+\subsection{Output}
+\begin{lstlisting}[style=outputstyle, caption={Task 4 -- Terminal Output}]
+app_cert.pem: OK
+Task 4 complete.
+\end{lstlisting}
+
+\subsection{Signed Certificate}
+
+The signed certificate issued by the CA for the application entity is shown below:
+
+\begin{lstlisting}[style=outputstyle, caption={Signed Application Certificate (app\_cert.pem)}]
+$ openssl x509 -in app_cert.pem -noout -text
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer:  C=US, ST=State, L=City, O=SecurityCA, CN=Secure Root CA
+        Validity
+            Not Before: Apr 10 10:07:13 2026 GMT
+            Not After : Apr 10 10:07:13 2027 GMT
+        Subject: C=IN, O=App, CN=UserAppKey
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+    Signature Algorithm: sha256WithRSAEncryption
+\end{lstlisting}
+
+\textit{The Issuer field confirms this certificate was signed by \texttt{Secure Root CA}. The Subject field identifies the application entity (\texttt{CN=UserAppKey}). OpenSSL's \texttt{verify} returning \texttt{OK} confirms the CA's signature is valid and the chain is intact.}
+
+\subsection{Explanation: Digital Certificates}
+
+A digital certificate acts as an \textbf{electronic passport}.\footnote{Reference: Fortinet Cyberglossary, \textit{Digital Certificates}} It officially associates a public key with a specific identity. Because a trusted CA cryptographically signs the certificate, any relying party can verify the CA's signature and be assured they are communicating with the genuine entity --- directly defeating impersonation and Man-in-the-Middle attacks. The certificate contains the subject's identity, public key, validity period, and the CA's digital signature over all of this data.
+
+
+
+% ============================================================
+\section{Man-in-the-Middle (MITM) Attack}
+% ============================================================
+
+\subsection{Overview}
+A Diffie-Hellman key exchange is simulated between Alice and Bob in two parts. Part 1 shows a clean exchange with no adversary. Part 2 introduces Mallory as a MITM adversary who intercepts both public values, substitutes her own, and then actively decrypts Alice's real message payload, tampers with it, re-encrypts it for Bob, and forwards it --- all without either party detecting the interference.
+
+\subsection{Code}
+
+\begin{lstlisting}[style=pythonstyle, caption={Task 5 -- MITM Attack Simulation (mitm\_attack.py)}]
+import random
+
+P = 23  # small prime for demonstration; real DH uses 2048+ bit primes
+G = 5   # primitive root of P; g^x mod P cycles through all values 1..P-1
+
+class Participant:
+    def __init__(self, name):
+        self.name        = name
+        self.secret_exp  = random.randint(1, P - 1)    # private exponent, never shared
+        self.public_val  = (G ** self.secret_exp) % P  # sent over the wire
+        self.shared_secret = None
+
+    def derive_shared_secret(self, received_val):
+        # both sides land on g^(ab) mod P from opposite directions
+        self.shared_secret = (received_val ** self.secret_exp) % P
+
+def xor_encrypt(secret, plaintext):
+    """XOR each character with the shared secret byte. Returns a hex string."""
+    key_byte = secret % 256
+    return bytes([ord(ch) ^ key_byte for ch in plaintext]).hex()
+
+def xor_decrypt(secret, ciphertext_hex):
+    """Reverse the XOR operation to recover plaintext."""
+    key_byte = secret % 256
+    return ''.join(chr(b ^ key_byte) for b in bytes.fromhex(ciphertext_hex))
+
+# --- Part 1: Baseline, no adversary ---
+alice = Participant("Alice")
+bob   = Participant("Bob")
+alice.derive_shared_secret(bob.public_val)
+bob.derive_shared_secret(alice.public_val)
+# both arrive at the same g^(ab) mod P
+
+original_msg = "Transfer $100 to Bob"
+ciphertext   = xor_encrypt(alice.shared_secret, original_msg)
+received_msg = xor_decrypt(bob.shared_secret, ciphertext)
+# received_msg == original_msg; Bob gets the message intact
+
+# --- Part 2: MITM, Mallory intercepts and modifies the payload ---
+alice_v  = Participant("Alice")
+bob_v    = Participant("Bob")
+mallory  = Participant("Mallory")
+
+# Mallory substitutes her public_val in both directions
+alice_v.derive_shared_secret(mallory.public_val)
+bob_v.derive_shared_secret(mallory.public_val)
+mallory_with_alice = (alice_v.public_val ** mallory.secret_exp) % P
+mallory_with_bob   = (bob_v.public_val   ** mallory.secret_exp) % P
+
+# Alice encrypts a real message; Mallory intercepts, reads, and tampers it
+alice_ciphertext = xor_encrypt(alice_v.shared_secret, "Transfer $100 to Bob")
+mallory_decrypted = xor_decrypt(mallory_with_alice, alice_ciphertext)
+tampered_msg      = mallory_decrypted.replace("$100", "$9000").replace("Bob", "Mallory")
+tampered_cipher   = xor_encrypt(mallory_with_bob, tampered_msg)
+# Bob decrypts tampered_cipher and receives "Transfer $9000 to Mallory"
+\end{lstlisting}
+
+\subsection{Output / Screenshot}
+
+\begin{lstlisting}[style=outputstyle, caption={Task 5 -- Terminal Output}]
+============================================================
+  PART 1: Normal Communication (No MITM)
+============================================================
+Alice's public value : 16
+Bob's public value   : 15
+Alice computed shared secret: 4
+Bob   computed shared secret: 4
+Shared secrets match. Secure channel established.
+
+Alice sends (plaintext) : "Transfer $100 to Bob"
+Alice sends (encrypted) : 50736...  [hex ciphertext]
+Bob   decrypts          : "Transfer $100 to Bob"
+Message received intact.
+
+============================================================
+  PART 2: MITM Attack by Mallory
+============================================================
+Alice  sends public value 21  -> intercepted by Mallory!
+Bob    sends public value 5   -> intercepted by Mallory!
+Mallory forwards her own public value (8) to both.
+
+Alice  believes shared secret with Bob  : 18
+Mallory's actual secret with Alice      : 18  <- match
+Bob    believes shared secret with Alice: 8
+Mallory's actual secret with Bob        : 8   <- match
+
+------------------------------------------------------------
+  Active Message Interception
+------------------------------------------------------------
+Alice encrypts with her secret (18)  : "Transfer $100 to Bob"
+Ciphertext on the wire               : 4660737c...  [hex ciphertext]
+
+Mallory decrypts (secret=18)         : "Transfer $100 to Bob"
+Mallory tampers message              : "Transfer $9000 to Mallory"
+Mallory re-encrypts with Bob's (8)   : 5c7a6966...  [hex ciphertext]
+
+Bob decrypts (secret=8)              : "Transfer $9000 to Mallory"
+Bob believes this message came directly from Alice.
+Neither Alice nor Bob detected the interception or the modification.
+\end{lstlisting}
+
+\begin{mdframed}
+\centering
+\includegraphics[width=\linewidth]{task5/mitm_screenshot.png}
+\end{mdframed}
+
+\subsection{Countermeasures Against MITM Attacks}
+
+The attack succeeds because Alice and Bob have no way to \textit{authenticate} the public keys they receive. To counter this, several methods can be used\footnote{Reference: Approov, \textit{MitM Attacks, mTLS and Certificate Pinning}}:
+
+\begin{enumerate}
+    \item \textbf{Digital Certificates (PKI):} A trusted CA signs each party's public key. Mallory cannot forge a certificate for Bob without the CA's private key.
+    \item \textbf{Pre-Shared Keys (PSK):} A previously established secret is used to authenticate key exchange messages via HMAC.
+    \item \textbf{Mutual TLS (mTLS):} Both parties present CA-signed certificates during the handshake, forcing bilateral authentication.
+    \item \textbf{Certificate Pinning:} The client hard-codes the expected certificate hash. Any deviation --- even a valid CA-signed certificate --- is rejected.
+    \item \textbf{Out-of-Band Key Fingerprint Verification:} Parties verify key fingerprints through a separate, trusted channel (e.g., phone call, QR code), as SSH does on first connection.
+\end{enumerate}
+
+
+
+% ============================================================
+\section{Needham-Schroeder Protocol and Denning-Sacco Attack}
+% ============================================================
+
+\subsection{Overview}
+The script runs in three parts. Part 1 implements the normal five-message Needham-Schroeder protocol using a KDC. Part 2 demonstrates the Denning-Sacco attack: Mallory replays a stale ticket and successfully impersonates Alice to Bob. Part 3 implements the Denning-Sacco mitigation using \texttt{KDC\_Secure}, which embeds a timestamp inside every ticket; Bob rejects the replayed ticket because it falls outside the allowed time window.
+
+\subsection{Protocol Description}
+
+The five-message protocol proceeds as follows:
+\begin{enumerate}
+    \item $A \rightarrow KDC$: $A,\ B,\ N_A$
+    \item $KDC \rightarrow A$: $\{N_A,\ B,\ K_{AB},\ \{K_{AB},\ A\}_{K_B}\}_{K_A}$
+    \item $A \rightarrow B$: $\{K_{AB},\ A\}_{K_B}$
+    \item $B \rightarrow A$: $\{N_B\}_{K_{AB}}$
+    \item $A \rightarrow B$: $\{N_B - 1\}_{K_{AB}}$
+\end{enumerate}
+
+\subsection{Code}
+
+\begin{lstlisting}[style=pythonstyle, caption={Task 6 -- Needham-Schroeder Protocol (ns\_protocol.py)}]
+import time
+
+def encrypt(key, plaintext):
+    return f"ENC[{key}]({plaintext})"   # symbolic wrapper, traces which key encrypts what
+
+def decrypt(key, ciphertext):
+    expected_prefix = f"ENC[{key}]("
+    if ciphertext.startswith(expected_prefix) and ciphertext.endswith(")"):
+        return ciphertext[len(expected_prefix):-1]
+    return "DECRYPT_ERROR"              # key mismatch -- simulates failed decryption
+
+class KDC:
+    def __init__(self):
+        self.long_term_keys = {'Alice': 'K_A', 'Bob': 'K_B'}
+
+    def request_session_key(self, sender, target, nonce):
+        session_key = f"K_AB_SESSION_{nonce}"
+        # ticket for Bob encrypted under Bob's long-term key -- Alice cannot read it
+        bob_ticket  = encrypt(self.long_term_keys[target], f"{session_key},{sender}")
+        response    = f"{nonce},{target},{session_key},{bob_ticket}"
+        return encrypt(self.long_term_keys[sender], response), session_key
+        # vulnerability: ticket has no timestamp -- Bob cannot tell if it is fresh
+
+class KDC_Secure:
+    def __init__(self):
+        self.long_term_keys = {'Alice': 'K_A', 'Bob': 'K_B'}
+
+    def request_session_key(self, sender, target, nonce):
+        session_key = f"K_AB_SESSION_{nonce}_SECURE"
+        issue_time  = int(time.time())  # embed current timestamp inside the ticket
+        bob_ticket  = encrypt(self.long_term_keys[target],
+                              f"{session_key},{sender},{issue_time}")
+        response    = f"{nonce},{target},{session_key},{bob_ticket}"
+        return encrypt(self.long_term_keys[sender], response), session_key, issue_time
+
+def bob_accept_ticket_secure(bob_key, ticket, max_age_seconds=300):
+    dec = decrypt(bob_key, ticket)
+    if dec == "DECRYPT_ERROR":
+        return None, None, "DECRYPT_ERROR"
+    session_key, sender, issue_time = dec.split(',', 2)
+    age = int(time.time()) - int(issue_time)
+    if age > max_age_seconds:           # reject anything outside the 5-minute window
+        return None, None, f"REJECTED -- ticket is {age}s old (max {max_age_seconds}s)"
+    return session_key, sender, "ACCEPTED"
+\end{lstlisting}
+
+\subsection{Output / Screenshot}
+
+\begin{lstlisting}[style=outputstyle, caption={Task 6 -- Terminal Output}]
+=================================================================
+  PART 1: Normal Needham-Schroeder Execution (no timestamp)
+=================================================================
+Msg 1 (A -> KDC): Alice, Bob, NonceA_123
+KDC: Received request from Alice to talk to Bob (Nonce: NonceA_123)
+Msg 2 (KDC -> A): ENC[K_A](NonceA_123,Bob,K_AB_SESSION_NonceA_123,
+                  ENC[K_B](K_AB_SESSION_NonceA_123,Alice))
+Alice decrypts Msg 2 -- session key: K_AB_SESSION_NonceA_123
+
+Msg 3 (A -> B): ENC[K_B](K_AB_SESSION_NonceA_123,Alice)
+Bob decrypts ticket -- session key: K_AB_SESSION_NonceA_123  sender: Alice
+
+Msg 4 (B -> A): ENC[K_AB_SESSION_NonceA_123](NonceB_888)
+Msg 5 (A -> B): ENC[K_AB_SESSION_NonceA_123](NonceB_888-minus-1)
+Handshake complete. Alice and Bob share a fresh session key.
+
+=================================================================
+  PART 2: Denning-Sacco Attack (original protocol, no timestamp)
+=================================================================
+Mallory has obtained an OLD session key: K_AB_SESSION_NonceA_123
+Mallory replays Msg 3 to Bob: ENC[K_B](K_AB_SESSION_NonceA_123,Alice)
+Bob accepts ticket. Session key: K_AB_SESSION_NonceA_123  sender: Alice
+
+Msg 4 (B -> Mallory, thinking it's Alice):
+    ENC[K_AB_SESSION_NonceA_123](NonceB_999)
+Msg 5 (Mallory -> B):
+    ENC[K_AB_SESSION_NonceA_123](NonceB_999-minus-1)
+Attack successful! Bob believes he is in a live session with Alice.
+Root cause: the ticket contains no timestamp -- Bob cannot tell it is stale.
+
+=================================================================
+  PART 3: Denning-Sacco Mitigation (KDC_Secure with timestamps)
+=================================================================
+[Legitimate session]
+KDC_Secure: Issuing session key for Alice -> Bob (Nonce: NonceA_456)
+Bob checks ticket timestamp (issued 0s ago): ACCEPTED
+Session key established: K_AB_SESSION_NonceA_456_SECURE  sender: Alice
+
+[Mallory's replay attack against KDC_Secure]
+Mallory replays ticket with timestamp 600s in the past.
+Bob checks ticket timestamp: REJECTED -- ticket is 600s old (max 300s)
+Replay attack blocked. Bob discards the ticket and the session is never established.
+\end{lstlisting}
+
+\begin{mdframed}
+\centering
+\includegraphics[width=\linewidth]{task6/ns_screenshot.png}
+\end{mdframed}
+
+\subsection{Explanation: The Attack and Mitigation}
+
+\subsubsection{Mechanism of the Denning-Sacco Attack}
+
+The ticket sent to Bob in Msg 3 --- $\{K_{AB},\ A\}_{K_B}$ --- contains no \textbf{timestamp}, \textbf{nonce}, or freshness indicator. If Mallory compromises a past, expired session key $K_{AB}^{old}$, she can replay the eavesdropped ticket to Bob. Bob has no way of knowing the ticket originated from a previous session.\footnote{Reference: University of Cambridge Security Protocols documentation on Denning-Sacco} He accepts it, initiates the nonce challenge (Msg 4), and since Mallory holds the compromised key, she answers correctly --- convincing Bob he is actively communicating with Alice.
+
+\subsubsection{Mitigation Techniques}
+
+\begin{enumerate}
+    \item \textbf{Timestamps (Denning-Sacco Fix) --- implemented in \texttt{KDC\_Secure}:} The KDC embeds the current UNIX timestamp inside the ticket: $\{K_{AB},\ A,\ T\}_{K_B}$. Bob's \texttt{bob\_accept\_ticket\_secure()} function checks the ticket age on receipt and rejects anything older than 300 seconds (the standard Kerberos clock-skew window). As shown in Part 3 of the output, Mallory's replayed ticket (600 seconds old) is immediately rejected with \texttt{REJECTED -- ticket is 600s old (max 300s)}, and the session is never established. This requires synchronised clocks between the KDC and Bob.
+
+    \item \textbf{Bob's Nonce in the Ticket:} As an alternative that avoids clock synchronisation, Bob generates a nonce $N_B$ before the exchange and sends it to Alice, who forwards it to the KDC. The KDC embeds $N_B$ inside the ticket: $\{K_{AB},\ A,\ N_B\}_{K_B}$. When Bob decrypts the ticket, he checks that the nonce matches the one he originally sent, guaranteeing the ticket was freshly issued in response to his current request.
+\end{enumerate}
+
+% ============================================================
+
+\vfill
+\begin{center}
+\small\textit{Declaration of AI Usage: I hereby declare that Gemini tools were utilized as assistance tools during the preparation of this assignment.}
+\end{center}
+
+\end{document}
