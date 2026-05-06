@@ -1,0 +1,36 @@
+# OS files
+.DS_Store
+.mov
+# Virtual environments
+.venv/
+venv/
+new_venv/
+
+# Compiled binaries
+*.dSYM/
+solution
+main
+Aryendu_Agriya
+
+# IDE
+.vscode/
+
+# Large media files (>100MB GitHub limit)
+infosec/infosecA3-copy.mov
+
+# Environment files
+.env
+
+# Nested git repos (will be added as regular directories)
+# Python cache
+__pycache__/
+*.pyc
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+
+# SQLite databases
+*.db
