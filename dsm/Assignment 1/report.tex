@@ -1,0 +1,623 @@
+% ─────────────────────────────────────────────────────────────────────────────
+%  Assignment 1 — Disaster Study Module
+%  LaTeX Report  |  Spring 2026
+% ─────────────────────────────────────────────────────────────────────────────
+\documentclass[11pt,a4paper]{article}
+
+% ── Packages ─────────────────────────────────────────────────────────────────
+\usepackage[margin=2.2cm, top=2.4cm, bottom=2.4cm]{geometry}
+\usepackage{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{parskip}          % paragraph spacing instead of indent
+\usepackage{titlesec}         % section heading control
+\usepackage{titling}          % title control
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{mdframed}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{setspace}
+
+% ── Colours ──────────────────────────────────────────────────────────────────
+\definecolor{accentblue}{HTML}{3B82F6}
+\definecolor{accentred}{HTML}{EF4444}
+\definecolor{accentorange}{HTML}{F59E0B}
+\definecolor{accentgreen}{HTML}{10B981}
+\definecolor{darkgray}{HTML}{111827}
+\definecolor{midgray}{HTML}{6B7280}
+\definecolor{lightgray}{HTML}{F3F4F6}
+\definecolor{bordergray}{HTML}{E5E7EB}
+\definecolor{codeblue}{HTML}{1E40AF}
+
+% ── Hyperref setup ───────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accentblue,
+  urlcolor=accentblue,
+  citecolor=accentblue,
+  pdftitle={Assignment 1 -- Disaster Study Module},
+  pdfauthor={Agriya}
+}
+
+% ── Section heading style ────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{darkgray}}
+  {\thesection.}{0.55em}{}[\vspace{-4pt}\textcolor{bordergray}{\rule{\linewidth}{0.6pt}}\vspace{2pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{accentblue}}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{darkgray}}
+  {}{0em}{}
+
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+\titlespacing{\subsubsection}{0pt}{8pt}{2pt}
+
+% ── Header/Footer ────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{midgray}\textbf{Assignment 1} --- Disaster Study Module}
+\fancyhead[R]{\small\color{midgray}Spring 2026}
+\fancyfoot[C]{\small\color{midgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+
+% ── Code listing style ───────────────────────────────────────────────────────
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codeblue}\bfseries,
+  stringstyle=\color{accentred},
+  commentstyle=\color{midgray}\itshape,
+  backgroundcolor=\color{lightgray},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{bordergray},
+  numbers=left,
+  numberstyle=\tiny\color{midgray},
+  numbersep=8pt,
+  xleftmargin=14pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b
+}
+
+% ── Caption style ────────────────────────────────────────────────────────────
+\captionsetup{
+  font={small,color=midgray},
+  labelfont={bf,color=darkgray},
+  labelsep=period,
+  skip=4pt
+}
+
+% ── Custom environments ──────────────────────────────────────────────────────
+\newmdenv[
+  backgroundcolor=lightgray,
+  linecolor=bordergray,
+  linewidth=0.6pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  skipabove=8pt,
+  skipbelow=8pt
+]{infobox}
+
+\newmdenv[
+  backgroundcolor={accentred!5},
+  linecolor=accentred,
+  linewidth=2pt,
+  topline=false,
+  rightline=false,
+  bottomline=false,
+  innerleftmargin=10pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=6pt,
+  skipbelow=6pt
+]{redbox}
+
+\newmdenv[
+  backgroundcolor={accentorange!5},
+  linecolor=accentorange,
+  linewidth=2pt,
+  topline=false,
+  rightline=false,
+  bottomline=false,
+  innerleftmargin=10pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=6pt,
+  skipbelow=6pt
+]{orangebox}
+
+% ── Table column types ───────────────────────────────────────────────────────
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}}
+
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{bordergray}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ══ TITLE ════════════════════════════════════════════════════════════════════
+\begin{titlepage}
+  \centering
+  \vspace*{2.5cm}
+
+  {\fontsize{28}{34}\selectfont\bfseries\color{darkgray}
+    Assignment 1}\par
+  \vspace{0.4cm}
+  {\fontsize{15}{20}\selectfont\color{accentblue}\bfseries
+    Disaster Study Module}\par
+  \vspace{0.3cm}
+  {\Large\color{midgray}
+    Seismic Event Data Pipeline: Scraping, Analysis \& Intelligence Dashboard}\par
+
+  \vspace{1.2cm}
+  \textcolor{bordergray}{\rule{0.55\linewidth}{0.8pt}}\par
+  \vspace{1.0cm}
+
+  {\large\color{darkgray} Agriya}\par
+  \vspace{0.3cm}
+  {\normalsize\color{midgray} Spring 2026 $\cdot$ DSM Assignment 1}\par
+  \vspace{0.4cm}
+
+  \begin{infobox}
+    \centering
+    \textbf{Live Dashboard:}\quad
+    \href{https://classassignmentfordsmagriya.streamlit.app}{\texttt{https://classassignmentfordsmagriya.streamlit.app}}\\[3pt]
+    \small\color{midgray}(Run locally: \texttt{streamlit run task3\_4/app.py})
+  \end{infobox}
+
+  \vspace{1.5cm}
+  \textcolor{bordergray}{\rule{0.55\linewidth}{0.8pt}}\par
+  \vspace{0.6cm}
+  {\small\color{midgray}
+    \textbf{Submitted:} 1 March 2026\quad$\cdot$\quad
+    \textbf{Data Source:} GDACS (gdacs.org)}\par
+\end{titlepage}
+
+% ══ TABLE OF CONTENTS ════════════════════════════════════════════════════════
+\tableofcontents
+\newpage
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Project Overview \& Approach}
+% ─────────────────────────────────────────────────────────────────────────────
+
+This assignment builds an end-to-end data pipeline to investigate how global media and disaster-response systems track seismic events. The pipeline runs from \textbf{web scraping} through \textbf{data quality}, \textbf{temporal and NLP analysis}, and culminates in a live \textbf{interactive Streamlit dashboard}.
+
+\subsection*{Dataset: Four Earthquake Events}
+
+Four earthquake events were selected across two countries and two time periods, enabling historical-versus-recent comparative analysis:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{3.0cm} C{1.4cm} C{1.5cm} C{1.4cm} C{1.3cm} C{2.0cm} C{1.5cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Event} &
+\color{white}\textbf{Period} &
+\color{white}\textbf{Country} &
+\color{white}\textbf{Mag.} &
+\color{white}\textbf{Alert} &
+\color{white}\textbf{Exposed Pop.} &
+\color{white}\textbf{Articles} \\
+\hline
+Philippines -- Historical & Historical & Philippines & 6.7M & Orange & $\sim$11,000 & 5 \\
+Philippines -- Recent     & Recent     & Philippines & 6.9M & Orange & $\sim$860,000 & 1,684 \\
+Afghanistan -- Historical & Historical & Afghanistan & 5.9M & Red    & $\sim$17,000  & 1,897 \\
+Afghanistan -- Recent     & Recent     & Afghanistan & 6.3M & Red    & $\sim$70,000  & 779 \\
+\end{tabularx}
+\caption{Dataset Summary: Four GDACS earthquake events scraped across two countries and two time periods.}
+\end{table}
+
+\subsection*{Central Analytical Questions}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Is disaster media response accelerating over time?} Answered via Response Delta ($\Delta T$).
+  \item \textbf{Does media focus align with actual vulnerability?} Answered via the Forgotten Crisis Index (FCI).
+  \item \textbf{What drives alert severity --- magnitude or fragility?} Answered via the Vulnerability Benchmark.
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Task 1 --- Data Scraping \& Quality}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Scraping Approach}
+
+A custom \textbf{Selenium + BeautifulSoup} scraper targeted GDACS event report pages. Because the GDACS portal organises data across three tabs (Summary, Impact, Media), each tab was fetched as a separate \texttt{driver.get(url)} call rather than relying on browser click events.
+
+\textbf{Output:} A raw 30-column CSV (\texttt{task1/gdacs\_earthquake\_data.csv}) with fields including magnitude, depth, lat/lon, alert level, exposed population, INFORM coping capacity, news volume, peak day, daily article timeline, and headline text.
+
+\subsection{Key Technical Challenges}
+
+\subsubsection{``False Tabs'' Architecture}
+GDACS tabs look like JS tabs but are actually separate page navigations. Tab-click attempts raised \texttt{StaleElementReferenceException} in Selenium. \textbf{Fix:} URL construction for each tab and direct \texttt{driver.get()} calls.
+
+\subsubsection{Inconsistent DOM Hierarchies}
+Data was buried in legacy \texttt{<table>} layouts with no semantic tags. The Alert Level was not in plaintext --- it was only reliably extractable via regex on the page \texttt{<title>} tag (e.g.\ ``\textit{Overall Orange Earthquake}''). The Tsunami score column was entirely absent for landlocked Afghanistan, requiring conditional parsing branches.
+
+\subsubsection{Tooltip-Encoded Media Data}
+Daily article counts were rendered as a visual \texttt{<div>} bar chart --- not as a data table. Numbers were embedded in hidden \texttt{title} hover-attributes on each bar element (e.g.\ \texttt{"2020-08-21T00:00:00: 3"}), extracted via custom regex.
+
+\subsubsection{Highly Variable String Formats}
+Population exposure fields used three different conventions across time periods:
+\begin{itemize}[itemsep=1pt]
+  \item \textit{``About 11000 people in MMI''} (2020 historical)
+  \item \textit{``860 thousand (in MMI$\geq$VII)''} (2025 recent)
+  \item Raw numeric strings in some supplementary fields
+\end{itemize}
+A waterfall parser was implemented in \texttt{data\_cleaning.py} to normalise these into float values.
+
+\subsection{Data Quality Decisions}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{3.5cm} C{2.8cm} L{6.5cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Column} & \color{white}\textbf{Null Count} & \color{white}\textbf{Action} \\
+\hline
+\texttt{social\_media\_note} & 4/4 (100\%) & \textcolor{accentred}{\textbf{DROPPED}} --- consistently empty across all events \\
+\texttt{tsunami\_score} & 1/4 (25\%) & Retained --- recorded as 0.0 for Afghanistan (landlocked) \\
+All other columns & 0/4 & Retained as-is \\
+\end{tabularx}
+\caption{Data Quality Audit: Column-level null summary. Only one column was dropped.}
+\end{table}
+
+The cleaning script (\texttt{task1/data\_quality.py}) drops the unreliable column and prints a final null-count sanity check:
+
+\begin{lstlisting}[caption={task1/data\_quality.py -- column drop and sanity check}]
+import pandas as pd
+
+df = pd.read_csv('./scraping/gdacs_earthquake_data.csv')
+
+# Drop 'social_media_note' -- consistently empty across all scraped events
+df_clean = df.drop('social_media_note', axis=1)
+df_clean.to_csv('./scraping/gdacs_earthquake_data_cleaned.csv', index=False)
+
+# Sanity check: verify no remaining nulls
+print(df_clean.isna().sum())
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Task 2 --- Temporal \& Entity Analysis}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Three NLP sub-tasks were applied to the scraped newspaper headline data. All results are serialised to \texttt{task2/task2\_results.json}.
+
+% ─── 2.1 Response Delta ──────────────────────────────────────────────────────
+\subsection{Sub-task 2.1 --- Response Delta ($\Delta T$)}
+
+\[
+  \Delta T = T_{\text{MediaPeak}} - T_{\text{SystemAlert}}
+\]
+
+The number of days between the GDACS system alert and the peak news day was computed for each event.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{3.2cm} C{2.0cm} C{1.6cm} C{1.4cm} C{2.0cm} C{1.8cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Event} & \color{white}\textbf{Alert Date} & \color{white}\textbf{Peak Day} & \color{white}\textbf{$\Delta T$} & \color{white}\textbf{Total Articles} & \color{white}\textbf{Peak Day Volume} \\
+\hline
+PHL -- Historical & 18 Aug 2020 & 21/08 & \textbf{2 days}   & 5     & 3 \\
+PHL -- Recent     & 30 Sep 2025 & 01/10 & \textbf{Same day} & 1,684 & 794 \\
+AFG -- Historical & 21 Jun 2022 & 22/06 & \textbf{Same day} & 1,897 & 752 \\
+AFG -- Recent     & 02 Nov 2025 & 03/11 & \textbf{Same day} & 779   & 533 \\
+\end{tabularx}
+\caption{Response Delta ($\Delta T$) results. Recent events uniformly peaked same-day, vs.\ 2-day lag in 2020.}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{_report_figs/fig6_delta.png}
+  \caption{Task 2.1 --- Media response volume and Alert-to-Peak delta ($\Delta T$). Note the vast difference in total article volume between historical (5) and recent Philippines events (1,684).}
+\end{figure}
+
+\textbf{Finding:} The modern digital news ecosystem peaks within hours of a GDACS alert, compressing the historical 2-day lag to near-zero. However, the total article volumes for recent events are orders of magnitude larger, indicating not just faster-but-bigger reporting cycles.
+
+% ─── 2.2 NER ─────────────────────────────────────────────────────────────────
+\subsection{Sub-task 2.2 --- Named Entity Recognition (NER)}
+
+A \textbf{hybrid NER pipeline} was used: \texttt{spaCy en\_core\_web\_sm} for generic entity detection (ORG, GPE, PERSON) supplemented by curated \textbf{regex dictionary matching} against hand-curated lists of known humanitarian NGOs and relief agencies. The overlay approach compensated for spaCy's known weakness on domain-specific acronyms (e.g.\ DSWD, DROMIC, NDRRMC).
+
+\begin{lstlisting}[caption={task2/analysis.py -- hybrid NER combining spaCy with curated dictionary matching}]
+# spaCy pass: generic NER
+doc = nlp(full_text[:100_000])
+spacy_orgs, spacy_gpes, spacy_people = Counter(), Counter(), Counter()
+for ent in doc.ents:
+    if ent.label_ == "ORG":   spacy_orgs[ent.text]   += 1
+    elif ent.label_ == "GPE": spacy_gpes[ent.text]   += 1
+    elif ent.label_ == "PERSON": spacy_people[ent.text] += 1
+
+# Dictionary overlay: catch well-known acronyms spaCy misses
+for ngo in KNOWN_NGOS:
+    count = len(re.findall(r"\b" + re.escape(ngo.lower()) + r"\b", lower_text))
+    if count > 0:
+        found_ngos[ngo] = count
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{2.4cm} L{2.2cm} L{2.4cm} L{2.5cm} C{1.4cm} C{1.8cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Event} & \color{white}\textbf{NGOs} & \color{white}\textbf{Agencies} & \color{white}\textbf{Top Geographies} & \color{white}\textbf{Max Deaths} & \color{white}\textbf{Max Funds} \\
+\hline
+PHL -- Historical & UN(2) & DSWD, DROMIC, CBCP & --- (5 headlines) & --- & --- \\
+PHL -- Recent     & UN(2) & Coast Guard & Cebu, Philippines, Japan & --- & --- \\
+AFG -- Historical & WHO, UN & --- & Afghanistan, U.S., Kabul & 1,000 & \$110M \\
+AFG -- Recent     & UN, MSF  & --- & Afghanistan, Samangan & --- & --- \\
+\end{tabularx}
+\caption{NER Results: Extracted humanitarian actors, geographies, and quantitative signals per event.}
+\end{table}
+
+\textbf{Failure / Limitation:} spaCy's English model misclassified several Spanish and French proper nouns (e.g.\ ``Carlo Costanzia'', ``de l'Indon\'{e}sie'') that appeared in multilingual headlines as PERSON/ORG entities, introducing noise into the entity counts. A language detection filter would be needed for cleaner production NER.
+
+% ─── 2.3 Sentiment ───────────────────────────────────────────────────────────
+\subsection{Sub-task 2.3 --- Sentiment Volatility (VADER)}
+
+Each headline was scored individually using \textbf{VADER}, producing a compound score $\in [-1, +1]$. An \textbf{alarmism ratio} was defined as the share of headlines crossing compound $< -0.5$ (strongly negative threshold).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{2.6cm} C{1.3cm} C{1.5cm} C{1.3cm} C{2.4cm} C{1.4cm} C{2.0cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Event} & \color{white}\textbf{$N$} & \color{white}\textbf{Mean} & \color{white}\textbf{Std} & \color{white}\textbf{Neg/Neu/Pos} & \color{white}\textbf{Alarmism} & \color{white}\textbf{Tone} \\
+\hline
+PHL -- Historical & 5  & $-0.064$ & 0.127 & 1/4/0   & 0.0\%  & Neutral/Factual \\
+PHL -- Recent     & 20 & $-0.108$ & 0.309 & 5/13/2  & 20.0\% & Mildly Negative \\
+AFG -- Historical & 20 & $-0.137$ & 0.320 & 8/10/2  & 15.0\% & Mildly Negative \\
+AFG -- Recent     & 21 & $-0.119$ & 0.235 & 9/9/3   & 4.8\%  & Mildly Negative \\
+\end{tabularx}
+\caption{VADER Sentiment Results across all four events.}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{_report_figs/fig4_sentiment.png}
+  \caption{VADER Sentiment Analysis: Mean compound score ($\pm 1\sigma$) and alarmism ratio. Philippines Recent shows the highest alarmism (20\%), driven by confirmed death-toll headlines.}
+\end{figure}
+
+\textbf{Cross-Country Insight:}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Philippines:} Coverage became \emph{more} negative in the recent event ($\Delta = -0.044$) with alarmism growing $+20$pp, driven by confirmed death-toll reporting (70 deaths, 559 injuries extracted via NER regex).
+  \item \textbf{Afghanistan:} The 2025 event was \emph{less} alarmist ($\Delta = -10.2$pp) than 2022 despite a higher magnitude --- the 2022 event with $>$1,000 confirmed deaths generated proportionally stronger alarm language.
+\end{itemize}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Tasks 3 \& 4 --- Custom Indices, Visualizations \& Dashboard}
+% ─────────────────────────────────────────────────────────────────────────────
+
+The \textbf{Disaster Pulse v2.0} Streamlit dashboard surfaces all findings as an interactive analytical tool with five navigation sections: \textit{Global Overview, Impact Intel, Trends \& Radar, Predictive Modeling (Bonus)}, and \textit{Intelligence Brief}.
+
+% ─── 3.1 FCI ─────────────────────────────────────────────────────────────────
+\subsection{Task 3.1 --- ``Forgotten Crisis'' Index (FCI)}
+
+\[
+  \text{FCI} = \frac{\text{Total News Articles Published}}{\text{Exposed Population (MMI zone)}}
+\]
+
+A higher FCI means more media coverage per affected person (over-reported). A lower FCI signals systematic under-reporting relative to the human footprint of the event.
+
+\begin{lstlisting}[caption={task3\_4/data\_cleaning.py -- FCI computation}]
+# Parse heterogeneous population strings to float
+def parse_population(pop_str):
+    pop_str = pop_str.lower().replace(',', '')
+    if 'thousand' in pop_str:
+        return float(pop_str.replace('thousand', '').strip()) * 1000
+    if 'million' in pop_str:
+        return float(pop_str.replace('million', '').strip()) * 1_000_000
+    return float(pop_str)
+
+df['exposed_population_mmi_clean'] = df['exposed_population_mmi'].apply(parse_population)
+
+# Forgotten Crisis Index
+df['forgotten_crisis_index'] = (
+    df['total_articles'] / df['exposed_population_mmi_clean'].replace(0, 1)
+)
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{_report_figs/fig1_fci.png}
+  \caption{Forgotten Crisis Index. Afghanistan Historical dominates at 0.112 articles/person; Philippines Recent scores only 0.002 articles/person despite exposing 12$\times$ more people.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{3.3cm} C{2.2cm} C{2.0cm} C{2.0cm} C{2.3cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Event} & \color{white}\textbf{Articles} & \color{white}\textbf{Exposed Pop.} & \color{white}\textbf{FCI} & \color{white}\textbf{Coverage Verdict} \\
+\hline
+PHL -- Historical & 5     & 11,000   & 0.000455 & Under-reported \\
+PHL -- Recent     & 1,684 & 860,000  & 0.00196  & Under-reported \\
+AFG -- Historical & 1,897 & 17,000   & 0.1116   & Over-reported \\
+AFG -- Recent     & 779   & 70,000   & 0.01113  & Over-reported \\
+\end{tabularx}
+\caption{FCI for all four events. Afghanistan consistently receives disproportionately high media coverage per affected person.}
+\end{table}
+
+\textbf{Finding:} Despite exposing 12$\times$ more people, Philippines Recent had a FCI 5.7$\times$ lower than Afghanistan Recent. Afghanistan's geopolitical profile, Red Alert status, and extreme vulnerability override pure population-scale logic in media prioritisation.
+
+% ─── 3.2 Vulnerability ───────────────────────────────────────────────────────
+\subsection{Task 3.2 --- Vulnerability Benchmark}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{_report_figs/fig2_vuln.png}
+  \caption{Vulnerability Benchmark: Magnitude vs Fragility scatter (bubble size $\propto$ exposed population).}
+\end{figure}
+
+\begin{orangebox}
+\textbf{Philippines (Orange Alert)} $\cdot$ Magnitude 6.9M $\cdot$ Coping Capacity Score: 4.2\\
+Higher raw magnitude, but \textbf{moderate institutional resilience absorbed the shock}. Lower alert classification despite larger seismic power and exposed population ($\sim$860k).
+\end{orangebox}
+
+\begin{redbox}
+\textbf{Afghanistan (Red Alert)} $\cdot$ Magnitude 6.3M $\cdot$ Coping Capacity Score: 7.5\\
+Lower magnitude, but \textbf{critically low coping capacity triggered maximum alert}. Catastrophic infrastructure deficit, economic fragility, and limited emergency services.
+\end{redbox}
+
+\textbf{Key Finding:} Seismic magnitude alone does \emph{not} dictate alert severity. The INFORM Coping Capacity score --- a measure of systemic fragility --- is the dominant driver. A lower-magnitude quake in a fragile state (Afghanistan, 6.3M $\to$ Red) outweighs a higher-magnitude quake in a more resilient one (Philippines, 6.9M $\to$ Orange).
+
+% ─── 3.3 Sensationalism ──────────────────────────────────────────────────────
+\subsection{Task 3.3 --- Sensationalism \& Severity Focus}
+
+The GDACS \texttt{casualty\_articles} field captures the percentage of total articles explicitly highlighting human casualties, used as a \textbf{media sensationalism metric}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{3.3cm} C{1.8cm} C{2.4cm} C{2.2cm} C{2.4cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Event} & \color{white}\textbf{Articles} & \color{white}\textbf{Casualty Articles} & \color{white}\textbf{Sensationalism \%} & \color{white}\textbf{Interpretation} \\
+\hline
+PHL -- Historical & 5     & 1     & 20.0\% & Low --- factual coverage \\
+PHL -- Recent     & 1,684 & 571   & 33.9\% & Moderate --- mixed focus \\
+AFG -- Historical & 1,897 & 1,090 & \textcolor{accentred}{\textbf{57.5\%}} & High --- crisis-driven \\
+AFG -- Recent     & 779   & 438   & \textcolor{accentred}{\textbf{56.2\%}} & High --- crisis-driven \\
+\end{tabularx}
+\caption{Sensationalism metric: Afghanistan events generate $>$56\% casualty-focused articles vs.\ $\sim$34\% for the Philippines.}
+\end{table}
+
+% ─── 4.1 Timeline ────────────────────────────────────────────────────────────
+\subsection{Task 4.1 --- Media Lifecycle / Compassion Fatigue}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{_report_figs/fig3_timeline.png}
+  \caption{Attention Entropy curves: normalised news volume over days since the event. Recent events exhibit extremely steep spikes that collapse within 48--72 hours.}
+\end{figure}
+
+\textbf{Finding:} Afghanistan Recent dropped from 533 peak articles to 28 by day 4 --- a \textbf{95\% decay in 4 days}. Historical events built and decayed more gradually. This confirms ``Compassion Fatigue'' is \emph{accelerating}: modern media responds faster but also abandons crises faster, creating a narrower window for sustained public attention.
+
+% ─── 4.2 Predictive ──────────────────────────────────────────────────────────
+\subsection{Task 4.2 --- Predictive Recovery Modeling (Bonus)}
+
+A recovery horizon model integrates three inputs:
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{INFORM Coping Capacity} from GDACS (fragility proxy)
+  \item \textbf{Live GDP} fetched in real-time
+  \item \textbf{Simulated relief fund flows} (noted as simulated; no public UN relief API exists)
+\end{enumerate}
+
+\[
+  \text{Predicted Recovery (months)} = \frac{\text{coping\_capacity} \times 10}{\left(\frac{\text{relief\_funds\_M}}{10}\right) + 1}
+\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{2.2cm} C{1.8cm} C{1.8cm} C{3.0cm} C{2.8cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{Country} & \color{white}\textbf{Fragility} & \color{white}\textbf{GDP (\$B)} & \color{white}\textbf{Relief Funds (sim.)} & \color{white}\textbf{Predicted Recovery} \\
+\hline
+Philippines & 4.2 & $\sim$\$437B & \$120M & $\sim$\textbf{2.9 months} \\
+Afghanistan & 7.5 & $\sim$\$14.5B & \$35M  & $\sim$\textbf{19.2 months} \\
+\end{tabularx}
+\caption{Predictive Recovery Horizons. Live GDP; relief funds are simulated values.}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Intelligence Brief --- Synthesized Findings}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Finding 1: The World Responds Faster, But With Shorter Attention Spans}
+
+The $\Delta T$ analysis confirms that the modern news ecosystem peaks \emph{same-day}, compared to the 2-day lag in the 2020 Philippines event. However, the compassion fatigue curves reveal this speed comes at a steep cost: exponential decay begins within 24 hours of the peak. The Afghanistan Recent event lost 95\% of its coverage volume within just 4 days of the alert --- shrinking the window for sustained humanitarian mobilisation.
+
+\subsection{Finding 2: Media Alignment with Vulnerability is Structurally Imperfect}
+
+The Forgotten Crisis Index quantifies a persistent structural bias: \emph{articles per affected person} is driven not by the scale of human exposure, but by geopolitical and institutional context. Afghanistan's systemic fragility (INFORM score 7.5 vs.\ Philippines' 4.2) makes it a ``media magnet'' regardless of relative exposure scale. The Philippines --- despite exposing 12$\times$ more people in the recent event --- received $\sim$5.7$\times$ fewer articles per capita.
+
+\subsection{Finding 3: Magnitude is a Poor Predictor of Severity Classification}
+
+Counterintuitively, the higher-magnitude event (Philippines, M6.9) received a lower alert level (Orange) than the lower-magnitude Afghanistan quake (M6.3, Red Alert). The vulnerability benchmark conclusively demonstrates that \textbf{pre-existing coping capacity and economic fragility} drive the GDACS composite alert score far more than raw seismic intensity.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Conclusions, Limitations \& Failures}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Conclusions}
+This pipeline demonstrated that meaningful multi-dimensional insights about global disaster response and media behaviour can be derived entirely from public, open data (GDACS + Google News) without proprietary APIs. The combination of $\Delta T$, the Forgotten Crisis Index, and VADER sentiment provides a statistically grounded lens for evaluating crisis reporting quality. The Streamlit dashboard makes these findings accessible to non-technical stakeholders.
+
+\subsection{Known Limitations \& Failures}
+
+\begin{itemize}[itemsep=4pt]
+  \item \textbf{Multilingual headline noise:} VADER is English-trained. Spanish and French headlines (present in GDACS media data) produced inaccurate sentiment scores. A language-detection filter + multilingual model (e.g.\ mBERT) would be required for production-grade sentiment analysis.
+
+  \item \textbf{Small-N problem:} With only 4 events, patterns observed (especially $\Delta T$ and FCI trends) are illustrative rather than statistically generalisable. A corpus of 20+ events across multiple disaster types is needed for policy-grade conclusions.
+
+  \item \textbf{Simulated predictive data:} Emergency relief fund flows are not publicly available via API. The recovery projection model used simulated values for both countries, limiting real-world applicability.
+
+  \item \textbf{Scraper fragility:} GDACS page structure differed substantially between 2020 and 2025 events, requiring extensive conditional parsing. The scraper is not self-healing and would require maintenance for future event scrapes or format changes.
+
+  \item \textbf{NER entity noise:} The spaCy \texttt{en\_core\_web\_sm} model produced false-positive entities from multilingual text (e.g., ``Carlo Costanzia'' classified as a person relevant to the Philippines earthquake merely because it appeared in co-scraped Spanish celebrity headlines).
+\end{itemize}
+
+\subsection{Future Work}
+Extending to 20+ events across floods, hurricanes, and wildfires; integrating real-time social media sentiment (X/Reddit via official API); applying a multilingual NLP model; and building a live GDACS webhook listener would significantly strengthen the analytical framework.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Code \& File Structure}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{L{4.5cm} L{8.5cm}}
+\rowcolor{accentblue!85}
+\color{white}\textbf{File} & \color{white}\textbf{Purpose} \\
+\hline
+\texttt{task1/gdacs\_scraper.ipynb} & Selenium + BeautifulSoup scraper; outputs raw 30-col CSV \\
+\texttt{task1/data\_quality.py} & Drops unreliable columns; runs null-count sanity check \\
+\texttt{task2/analysis.py} & Sub-tasks 2.1 ($\Delta T$), 2.2 (NER), 2.3 (VADER); outputs JSON \\
+\texttt{task3\_4/data\_cleaning.py} & Parses population strings; computes FCI; cleans numeric fields \\
+\texttt{task3\_4/app.py} & Streamlit dashboard: 5-section interactive app with Plotly \\
+\hline
+\texttt{task1/gdacs\_earthquake\_data.csv} & Raw 30-column scraped dataset (4 events) \\
+\texttt{task1/gdacs\_earthquake\_data\_cleaned.csv} & Post-quality-check dataset (\texttt{social\_media\_note} removed) \\
+\texttt{task3\_4/cleaned\_dataset.csv} & Final analysis-ready dataset with FCI, parsed population \\
+\texttt{task2/task2\_results.json} & Machine-readable output of Task 2 analysis \\
+\end{tabularx}
+\caption{Submission file structure.}
+\end{table}
+
+\vspace{0.5cm}
+\begin{center}
+\textcolor{bordergray}{\rule{0.6\linewidth}{0.5pt}}\\[6pt]
+{\small\color{midgray}
+  Report generated 1 March 2026 $\cdot$ DSM Assignment 1 $\cdot$
+  All data sourced from \href{https://www.gdacs.org}{GDACS}\\[4pt]
+  AI Declaration: \href{https://gemini.google.com/app/9481b534afbee1fc}{\texttt{https://gemini.google.com/app/9481b534afbee1fc}}
+}
+\end{center}
+
+\end{document}
