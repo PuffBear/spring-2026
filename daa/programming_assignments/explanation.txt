@@ -1,0 +1,45 @@
+AREA OF UNION OF RECTANGLES - EXPLANATION
+==========================================
+
+Note: This solution is implemented in C++ (as required). Python is not used.
+
+
+Problem:
+--------
+We have n axis-parallel rectangles. We need the total area covered by their
+union.
+
+IMPORTANT: You cannot compute the area as the sum of individual rectangle
+areas in most cases. Whenever rectangles overlap, simply summing their areas
+double-counts the overlapping regions. For example, two rectangles each of
+area 4 that share an overlap of area 1 give a union of 4+4-1=7, not 8.
+The larger and more overlapping the set of rectangles, the worse the
+over-count gets. A correct algorithm must account for all overlaps.
+
+
+Description of Input Rectangles (input.txt):
+--------------------------------------------
+The input file contains n=10 axis-parallel rectangles, each defined by the
+bottom-left corner (x1, y1) and the top-right corner (x2, y2):
+
+  Rect 1:  (0,0)  to (5,5)   -- large square in the bottom-left region
+  Rect 2:  (2,2)  to (8,8)   -- overlaps heavily with Rect 1 and others
+  Rect 3:  (6,0)  to (10,4)  -- extends to the right, overlaps Rect 2
+  Rect 4:  (3,5)  to (7,10)  -- upper-middle region, overlaps Rects 2, 5
+  Rect 5:  (1,1)  to (4,9)   -- tall vertical rect, overlaps Rects 1,2,4
+  Rect 6:  (5,3)  to (9,7)   -- wide horizontal rect, overlaps Rects 2,3,4
+  Rect 7:  (0,6)  to (3,10)  -- upper-left region, overlaps Rects 4,5
+  Rect 8:  (7,1)  to (12,5)  -- extends far right, overlaps Rects 3,6
+  Rect 9:  (4,4)  to (6,6)   -- small central rect, fully inside others
+  Rect 10: (8,6)  to (11,9)  -- upper-right corner, overlaps Rects 6,8
+
+  Sum of all individual areas:  25+36+16+20+24+16+12+20+4+9 = 182
+  Actual union area (output):   103
+
+  The difference of 79 units is area that was counted more than once
+  due to overlaps -- this is exactly why summing areas is wrong.
+
+Complexity:
+-----------
+Time:  O(n log n) -- sorting + 2n segment tree updates each O(log n)
+Space: O(n)       -- events list + compressed coords + segment tree

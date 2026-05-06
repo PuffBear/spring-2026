@@ -1,0 +1,48 @@
+APPROACH: SWEEP LINE + SEGMENT TREE
+=====================================
+
+The idea is to sweep a vertical line from left to right across all the
+rectangles. At each "stop" we know how much y-length is currently being
+covered, so we can figure out the area of each thin vertical strip.
+
+1) EVENTS
+   Every rectangle has a left edge and a right edge. We treat these as
+   events. A left edge at x means "this rectangle starts here" and a right
+   edge means "this rectangle ends here". We sort all events by x-coordinate.
+
+2) COORDINATE COMPRESSION
+   The y-coordinates could be anything, so we collect all distinct y values,
+   sort them, and map them to indices 0, 1, 2, ... This lets us build a
+   segment tree of manageable size over the y-intervals.
+
+3) SEGMENT TREE
+   The seg tree tracks how much total y-length is "active" (covered by at
+   least one rectangle) at any point during the sweep.
+
+   Each node stores:
+   - cnt:    how many rectangles fully cover this node's interval
+   - active: the actual y-length that's currently covered in this range
+
+   When a left edge event comes in, we increment cnt for the relevant y-range.
+   When a right edge event comes in, we decrement it.
+
+   To recalculate the active length at a node:
+   - if cnt > 0, the whole interval is covered, so active = full length of
+     that interval
+   - if cnt == 0 and it's a leaf, active = 0
+   - if cnt == 0 and it's internal, active = sum of children's active values
+
+4) AREA CALCULATION
+   As we process events left to right, the area between consecutive x-values
+   is just:
+       (x_current - x_previous) * active_y_length
+
+   We sum this up for every pair of consecutive events and that gives us
+   the total union area -- with overlaps naturally handled (they never
+   inflate the active y-length, since cnt tracks coverage correctly).
+
+
+Complexity:
+-----------
+Time:  O(n log n) -- sorting + 2n segment tree updates each O(log n)
+Space: O(n)       -- events list + compressed coords + segment tree
