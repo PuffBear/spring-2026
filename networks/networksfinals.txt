@@ -1,0 +1,3775 @@
+Computer Networks
+Comprehensive Final Exam Notes
+A technical study guide spanning the Physical Layer through the Application Layer.
+
+Contents
+1 Physical Layer: Line Encoding Schemes
+1.1 Core Concept . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2 The Four Encodings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2.1 NRZ (Non-Return to Zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2.2 NRZI (Non-Return to Zero Inverted) . . . . . . . . . . . . . . . . . . . . . . .
+1.2.3 Manchester Encoding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.2.4 Differential Manchester Encoding . . . . . . . . . . . . . . . . . . . . . . . . .
+1.3 Visual Walkthrough . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1.4 Comparative Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+5
+5
+5
+5
+5
+5
+5
+5
+6
+
+2 Medium Access Control (MAC) Protocols
+2.1 ALOHA and Slotted ALOHA . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1.1 Pure ALOHA (1970, University of Hawaii) . . . . . . . . . . . . . . . . . . .
+2.1.2 Slotted ALOHA . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2 CSMA: Carrier Sense Multiple Access . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3 CSMA/CD — Collision Detection (Wired Ethernet) . . . . . . . . . . . . . . . . . .
+2.4 CSMA/CA — Collision Avoidance (Wi-Fi, IEEE 802.11) . . . . . . . . . . . . . . .
+2.5 Comparative Analysis: CSMA/CD vs CSMA/CA . . . . . . . . . . . . . . . . . . . .
+2.6 The Hidden Node Problem (Wireless) . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6.1 Solution: RTS/CTS Handshake . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6.2 Sibling: Exposed Node Problem . . . . . . . . . . . . . . . . . . . . . . . . .
+
+6
+7
+7
+7
+7
+7
+7
+8
+8
+8
+8
+
+3 Error Detection: Parity, LRC, Checksum
+3.1 Why Error Detection? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2 Single-Bit Parity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.3 LRC (Longitudinal Redundancy Check) / 2D Parity . . . . . . . . . . . . . . . . . .
+3.4 Internet Checksum (used by IP, TCP, UDP) . . . . . . . . . . . . . . . . . . . . . . .
+3.4.1 Worked Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.5 Comparison Table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+9
+9
+9
+9
+9
+10
+10
+
+4 Framing: Bit Stuffing and Byte Stuffing
+4.1 Why Frame? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2 Byte Stuffing (Character Stuffing) . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3 Bit Stuffing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.4 Comparative Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+10
+10
+10
+11
+11
+
+5 Ethernet, Repeaters, Hubs, Switches
+5.1 Ethernet Protocol (IEEE 802.3) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2 Repeaters and Hubs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.3 Switch (Layer 2 / Bridge) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.4 Comparative Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+11
+11
+12
+12
+12
+
+6 MAC Addresses and ARP
+6.1 MAC (Media Access Control) Address . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+12
+12
+
+1
+
+Computer Networks — Final Exam Notes
+
+6.2
+
+Page 2
+
+ARP (Address Resolution Protocol, RFC 826) . . . . . . . . . . . . . . . . . . . . . .
+6.2.1 How it works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+ARP Packet Structure (28 bytes) . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+RARP (Reverse ARP) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+12
+13
+13
+13
+
+7 IP Addressing
+7.1 IPv4 Address Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2 Classful Addressing (legacy) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.3 Special / Private Address Ranges . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.4 CIDR (Classless Inter-Domain Routing) . . . . . . . . . . . . . . . . . . . . . . . . .
+7.4.1 Example: Subnetting Walkthrough . . . . . . . . . . . . . . . . . . . . . . . .
+7.5 Longest Prefix Match . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+13
+13
+14
+14
+14
+14
+14
+
+8 IPv4 Packet Structure and Fragmentation
+8.1 IPv4 Header (20 bytes minimum, up to 60 bytes with options) . . . . . . . . . . . .
+8.2 Fragmentation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.2.1 Fields Used . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.2.2 Worked Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+15
+15
+15
+15
+16
+
+9 Routing Algorithms: Dijkstra and Bellman-Ford
+9.1 Two Paradigms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.2 Dijkstra’s Algorithm (Link-State, Single-Source Shortest Path) . . . . . . . . . . . .
+9.2.1 Pseudocode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.2.2 Step-by-Step Walkthrough . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.3 Bellman-Ford Algorithm (Distance-Vector) . . . . . . . . . . . . . . . . . . . . . . .
+9.3.1 Equation (Bellman Equation) . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.3.2 Distributed Distance-Vector Operation . . . . . . . . . . . . . . . . . . . . . .
+9.4 The Count-to-Infinity Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.5 Comparative Analysis: Link-State vs Distance-Vector . . . . . . . . . . . . . . . . .
+
+16
+16
+16
+16
+17
+17
+17
+17
+18
+18
+
+10 Reliable Data Transfer (RDT) Concepts
+10.1 The Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10.2 Positive ACK vs Negative ACK . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10.3 ACK and Sequence Numbers in TCP . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10.3.1 Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+18
+18
+19
+19
+19
+
+11 Stop-and-Wait
+11.1 Operation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11.2 The 1-bit Sequence Number Suffices . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11.3 Efficiency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11.4 Visual Walkthrough . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+19
+19
+19
+19
+20
+
+12 Sliding Window: Go-Back-N and Selective Repeat
+12.1 Pipelining and the Sliding Window . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.2 Go-Back-N (GBN) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.2.1 Why It Works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.2.2 Sender FSM (sketch) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.3 Selective Repeat (SR) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.4 Sequence Number Space Constraint . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.5 Comparative Analysis: GBN vs SR . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.6 Visual Walkthrough: Loss of Packet 2 with N = 4 . . . . . . . . . . . . . . . . . . .
+
+20
+20
+20
+20
+20
+20
+21
+21
+21
+
+13 Flow Control
+13.1 TCP’s Sliding-Window Flow Control . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+22
+22
+
+6.3
+6.4
+
+Computer Networks — Final Exam Notes
+
+Page 3
+
+13.2 Zero-Window Probe (Persist Timer) . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13.3 Silly Window Syndrome . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13.4 Flow Control vs Congestion Control . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+22
+22
+22
+
+14 TCP and UDP
+14.1 UDP (RFC 768) — the Minimalist . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.1.1 UDP Checksum . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.2 TCP (RFC 793) — the Reliable Stream . . . . . . . . . . . . . . . . . . . . . . . . .
+14.2.1 TCP Header (20 bytes minimum, 60 max with options) . . . . . . . . . . . .
+14.2.2 Three-Way Handshake (Connection Setup) . . . . . . . . . . . . . . . . . . .
+14.2.3 Four-Way Termination . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.3 Comparative Analysis: TCP vs UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+23
+23
+23
+23
+23
+24
+24
+24
+
+15 Congestion Control: cwnd and Friends
+15.1 Why Congestion Control? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.2 The Congestion Window (cwnd) . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.3 TCP Tahoe / Reno: AIMD . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.3.1 Phase 1 — Slow Start (despite the name, not slow!) . . . . . . . . . . . . . .
+15.3.2 Phase 2 — Congestion Avoidance . . . . . . . . . . . . . . . . . . . . . . . . .
+15.3.3 Loss Reaction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.4 Visual Walkthrough . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.5 Round-Trip Time (RTT) Estimation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.6 Delayed ACK . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.7 Fast Retransmit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+25
+25
+25
+25
+25
+25
+25
+26
+26
+26
+26
+
+16 Private IP Addresses and NAT
+16.1 Private IPs (RFC 1918) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16.2 NAT (Network Address Translation) . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16.2.1 NAPT (Network Address Port Translation, the common form) . . . . . . . .
+16.3 Pros and Cons of NAT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16.4 NAT Traversal (briefly) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+27
+27
+27
+27
+28
+28
+
+17 DNS and MX Records
+17.1 DNS (Domain Name System, RFC 1034/1035) . . . . . . . . . . . . . . . . . . . . .
+17.1.1 The Hierarchy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17.1.2 Resolution: Iterative vs Recursive . . . . . . . . . . . . . . . . . . . . . . . .
+17.1.3 DNS Resource Record Types . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17.2 MX Records and Mail Routing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17.3 DNS Transport . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+28
+28
+28
+28
+29
+29
+29
+
+18 ICMP (Internet Control Message Protocol)
+18.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18.2 Common ICMP Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18.3 Ping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18.4 Traceroute . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+30
+30
+30
+30
+30
+
+19 DHCP (Dynamic Host Configuration Protocol)
+19.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19.2 The DORA Handshake . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19.3 Lease Renewal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19.4 DHCP Relay . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+30
+30
+30
+31
+31
+
+20 Autonomous Systems and BGP
+20.1 Autonomous System (AS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+31
+31
+
+Computer Networks — Final Exam Notes
+
+Page 4
+
+20.2 BGP (Border Gateway Protocol, RFC 4271) . . . . . . . . . . . . . . . . . . . . . . .
+20.2.1 Why path-vector? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20.2.2 eBGP vs iBGP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20.2.3 BGP Path Attributes (selected) . . . . . . . . . . . . . . . . . . . . . . . . . .
+20.2.4 BGP Decision Process (Simplified) . . . . . . . . . . . . . . . . . . . . . . . .
+20.2.5 Why BGP is Hard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20.3 Comparative: IGP vs EGP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+31
+31
+31
+31
+32
+32
+32
+
+21 HTTP and Proxy Servers
+21.1 HTTP (HyperText Transfer Protocol) . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.1.1 Request Format . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.1.2 Response Format . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.1.3 Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.1.4 Status Codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.1.5 HTTP/1.0 vs 1.1 vs 2 vs 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.2 Proxy Server . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.2.1 Cache Hit Rate Math . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+32
+32
+32
+33
+33
+33
+33
+33
+33
+
+22 Shortcomings of IPv4
+
+34
+
+23 IPv6 (Internet Protocol version 6, RFC 8200)
+23.1 Address Space and Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23.2 IPv6 Address Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23.3 IPv6 Packet Structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23.4 Extension Headers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23.5 Network Management: Address Configuration Modes . . . . . . . . . . . . . . . . . .
+23.6 ICMPv6 (RFC 4443) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23.7 Neighbor Discovery Protocol (NDP, RFC 4861) . . . . . . . . . . . . . . . . . . . . .
+23.8 IPv4 vs IPv6 Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23.9 Practice Questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+34
+34
+35
+35
+35
+36
+36
+37
+38
+38
+
+24 Master Summary Table
+
+39
+
+Computer Networks — Final Exam Notes
+
+1
+
+Physical Layer: Line Encoding Schemes
+
+1.1
+
+Core Concept
+
+Page 5
+
+Line encoding converts a stream of binary bits into a digital signal that can be transmitted over a
+wire. The key challenges are: (i) ensuring clock synchronization between sender and receiver,
+(ii) avoiding a long DC component (which causes issues over transformers / capacitive couplings),
+and (iii) maximizing bandwidth efficiency.
+
+1.2
+
+The Four Encodings
+
+NRZ (Non-Return to Zero)
+The simplest scheme: high voltage = 1, low voltage = 0. The signal level is held constant for the
+entire bit period.
+ Problem: Long runs of 0s or 1s produce a flat signal ⇒ receiver loses clock sync; also produces
+a strong DC component.
+ Baud rate = bit rate (1 signal change per bit, at most).
+
+NRZI (Non-Return to Zero Inverted)
+Encoding is based on transitions, not levels:
+ Bit 1 → transition at the start of the bit period (invert the current level).
+ Bit 0 → no transition (hold the current level).
+
+Solves the long-run-of-1s problem (each 1 causes a flip) but not long runs of 0s. Used in USB and
+100BASE-FX (with 4B/5B substitution to avoid long 0-runs).
+Manchester Encoding
+Each bit is split into two halves with a guaranteed mid-bit transition. Used by classic Ethernet
+(10BASE-T).
+ Bit 1 = High → Low transition (per IEEE 802.3 convention).
+ Bit 0 = Low → High transition.
+
+Self-clocking: every bit has a mid-bit transition. Cost: requires twice the bandwidth (baud rate
+= 2× bit rate).
+Convention warning: Some textbooks (e.g., Tanenbaum) use the opposite convention (1 = L→H).
+Always state your convention in the exam.
+Differential Manchester Encoding
+Also has a guaranteed mid-bit transition, but the data is encoded by the presence/absence of a
+transition at the start of the bit:
+ Bit 0 → transition at start of bit (plus the obligatory mid-bit transition).
+ Bit 1 → no transition at start (only the mid-bit transition).
+
+Advantage: polarity-independent (works even if wires are flipped), better noise immunity. Used
+in Token Ring.
+
+1.3
+
+Visual Walkthrough
+
+For the bit stream 1 0 1 1 0 0 1 0:
+
+Computer Networks — Final Exam Notes
+
+Bits:
+
+1
+
+Page 6
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+t
+
+0
+
+NRZ
+
+NRZI
+
+Manch.
+
+Diff. M.
+
+Note: Manchester here uses the IEEE 802.3 convention (1 = H→L, 0 = L→H). NRZI and Differential Manchester both start assuming the line is initially low.
+
+1.4
+
+Comparative Analysis
+
+Property
+
+NRZ
+
+NRZI
+
+Manchester
+
+Diff.
+ester
+
+Self-clocking
+
+No
+
+Partial (only 1s)
+
+Yes (mid-bit always)
+
+Yes (mid-bit always)
+
+DC component
+
+High
+
+Moderate
+
+None
+
+None
+
+Bandwidth (baud)
+
+1× bit rate
+
+1× bit rate
+
+2× bit rate
+
+2× bit rate
+
+Polarity sensitive
+
+Yes
+
+No (differential)
+
+Yes
+
+No (differential)
+
+Long-run problem
+
+0s and 1s
+
+Long 0s only
+
+None
+
+None
+
+Typical use
+
+Internal logic
+
+USB, 100BASEFX
+
+10BASE-T
+ernet
+
+Eth-
+
+Manch-
+
+Token Ring
+
+Self-Test — Encodings
+Q1. Encode 1 0 1 1 0 1 0 0 using all four schemes (NRZI starts low; Diff. Manchester starts
+low; Manchester is IEEE).
+Q2. A receiver is using Manchester encoding. The clock drifts by 5% during a transmission.
+Why does this matter less than for NRZ?
+Ans: Manchester guarantees a transition every bit period, so the receiver re-syncs its clock on
+each bit. NRZ has no such guarantee — after ∼20 bits at 5% drift, sampling will be a full bit off.
+Q3. Why is Differential Manchester preferred over Manchester in noisy industrial environments?
+Ans: It encodes data via the presence/absence of a transition, not absolute levels. So if the wires
+are flipped or the signal inverted by interference, the data is still recovered correctly.
+Q4 (Numerical). A link uses Manchester encoding at a baud rate of 20 Mbaud. What is the
+data rate?
+Ans: Manchester needs 2 baud per bit, so data rate = 20/2 = 10 Mbps. (Exactly classic
+10BASE-T.)
+
+2
+
+Medium Access Control (MAC) Protocols
+
+Computer Networks — Final Exam Notes
+
+2.1
+
+Page 7
+
+ALOHA and Slotted ALOHA
+
+Pure ALOHA (1970, University of Hawaii)
+Stations transmit whenever they have data. If a collision occurs (detected by lack of ACK or by
+listening), each colliding station waits a random backoff and retries.
+A frame transmitted at time t collides with any frame whose transmission overlaps the interval
+[t − Tf rame , t + Tf rame ] — so the vulnerability window is 2Tf rame .
+SPure ALOHA = G · e−2G ,
+
+maximized at G = 0.5 :
+
+Smax =
+
+1
+≈ 18.4%
+2e
+
+Slotted ALOHA
+Time is divided into slots of length Tf rame . Stations may only transmit at the start of a slot. This
+halves the vulnerability window from 2Tf rame to Tf rame .
+SSlotted = G · e−G ,
+
+maximized at G = 1 :
+
+Smax =
+
+1
+≈ 36.8%
+e
+
+Here G = mean transmission attempts per frame time, S = throughput (successful transmissions
+per frame time).
+
+2.2
+
+CSMA: Carrier Sense Multiple Access
+
+Listen before you talk. A station senses the medium first. If busy, it defers; if idle, it transmits.
+Variants:
+ 1-persistent: If idle, transmit immediately (greedy; high collisions when many wait).
+ Non-persistent: If busy, wait a random time, then re-sense (lower collisions, higher delay).
+ p-persistent (slotted): If idle, transmit with probability p; with probability 1 − p defer to next
+slot.
+
+2.3
+
+CSMA/CD — Collision Detection (Wired Ethernet)
+
+Used by classic shared-medium Ethernet. Steps:
+1. Sense the medium.
+2. If idle, transmit while simultaneously listening for a collision.
+3. If a collision is detected, send a 32-bit jam signal so all stations notice.
+4. Use Binary Exponential Backoff (BEB): after the n-th collision, wait k · 51.2 µs where k is
+uniform in {0, 1, . . . , 2min(n,10) − 1}. Give up after 16 collisions.
+Minimum frame size constraint: For CD to work, the sender must still be transmitting when a
+collision signal returns. So Tf rame ≥ 2 · Tprop . For 10 Mbps Ethernet with max segment of 2500 m,
+this gives the famous 64-byte minimum frame size (slot time = 51.2 µs).
+
+2.4
+
+CSMA/CA — Collision Avoidance (Wi-Fi, IEEE 802.11)
+
+In wireless, you cannot detect collisions while transmitting (your own TX overpowers any
+incoming signal). So 802.11 avoids collisions:
+1. Sense the channel for DIFS (DCF Interframe Space).
+2. If idle for DIFS, pick a random backoff from contention window [0, CW − 1].
+3. Decrement counter while channel is idle; freeze when busy.
+4. When counter hits 0, transmit.
+
+Computer Networks — Final Exam Notes
+
+Page 8
+
+5. Receiver replies with an ACK after SIFS (smaller than DIFS so ACK has priority). No ACK
+= assumed loss; double CW and retry.
+6. Optional RTS/CTS (next subsection).
+
+2.5
+
+Comparative Analysis: CSMA/CD vs CSMA/CA
+
+Aspect
+
+CSMA/CD (802.3 Ethernet)
+
+CSMA/CA (802.11 Wi-Fi)
+
+Medium
+
+Wired (shared bus / hub)
+
+Wireless (shared spectrum)
+
+Collision handling
+
+Detect during TX, jam, abort,
+BEB
+
+Avoid: random backoff before
+TX, ACK
+
+Can sense own collisions?
+
+Yes (TX power ≈ RX power)
+
+No (TX dominates RX at the antenna)
+
+ACK required?
+
+No (CD suffices)
+
+Yes (only way to know success)
+
+Hidden node tolerance
+
+N/A (single physical bus)
+
+Poor without RTS/CTS
+
+Inter-frame spacing
+
+Single IFG (96 bit times)
+
+Multiple: SIFS < PIFS < DIFS
+
+2.6
+
+The Hidden Node Problem (Wireless)
+
+Setup: Three nodes A, B, C arranged so A and B can hear each other, B and C can hear each
+other, but A and C are out of range.
+A
+
+can hear
+
+B
+
+can hear
+
+C
+
+cannot hear
+When A transmits to B, C cannot hear A’s carrier — so C senses “idle” and may also transmit to
+B. Both signals collide at B, but neither A nor C detects the collision.
+Solution: RTS/CTS Handshake
+1. A sends a short RTS (Request To Send) to B with the duration of the upcoming transmission.
+2. B replies with CTS (Clear To Send), also carrying the duration. C hears the CTS (since C is in
+B’s range), even though C never heard A.
+3. All neighbors of B (including C) update their NAV (Network Allocation Vector) and stay silent
+for the announced duration.
+4. A transmits the data; B ACKs.
+The RTS/CTS frames are tiny, so even if RTSs collide, the wasted time is small compared to losing
+a full data frame.
+Sibling: Exposed Node Problem
+B is transmitting to A. C wants to transmit to D (out of A’s range). C senses B and wrongly defers,
+even though C → D would not interfere with B → A. CSMA is too conservative here; RTS/CTS
+does not fully solve this.
+Self-Test — MAC
+Q1 (Numerical). A pure ALOHA channel sees 200 frame attempts/sec, each frame is 5 ms
+long. Throughput in frames/sec?
+Ans: G = 200 × 0.005 = 1. S = Ge−2G = e−2 ≈ 0.135. Throughput = 0.135/0.005 = 27
+frames/sec.
+
+Computer Networks — Final Exam Notes
+
+Page 9
+
+Q2. Same channel, slotted ALOHA?
+Ans: S = e−1 ≈ 0.368, so ≈ 73.6 frames/sec.
+Q3 (Conceptual). Why does Wi-Fi require ACKs but Ethernet does not?
+Ans: Wired Ethernet senders hear collisions instantly (CD). Wi-Fi senders are deaf during TX,
+so the only feedback is whether the receiver explicitly acknowledges.
+Q4 (Case). CSMA/CD: A’s first TX collides; 2nd collides; 3rd succeeds. Range of total backoff
+slots A waited?
+Ans: After 1st collision k1 ∈ {0, 1}; after 2nd k2 ∈ {0, 1, 2, 3}. Total ∈ {0, 1, 2, 3, 4} slots of
+51.2 µs.
+Q5. Why does CTS solve the hidden-node problem but RTS alone wouldn’t?
+Ans: CTS comes from B (the receiver). All nodes that could interfere at B can hear B (otherwise
+they couldn’t interfere). RTS comes from A; nodes hidden from A miss it.
+
+3
+
+Error Detection: Parity, LRC, Checksum
+
+3.1
+
+Why Error Detection?
+
+Wires, fibers, and radios are noisy. The data link layer adds redundancy so the receiver can detect
+(and sometimes correct) bit errors. Three common detection codes, in increasing strength:
+
+3.2
+
+Single-Bit Parity
+
+Append one parity bit to a k-bit word so the total has even (or odd) number of 1s.
+ Even parity: parity bit chosen so total count of 1s is even.
+ Detects: any odd number of bit errors. Misses: any even number of errors.
+ Overhead: 1 bit per word.
+
+3.3
+
+LRC (Longitudinal Redundancy Check) / 2D Parity
+
+Arrange the data into a 2D matrix; compute a parity bit for each row and each column.
+1
+0
+1
+0
+
+0
+1
+1
+0
+
+1
+1
+0
+0
+
+1
+0
+0
+1
+
+1
+0
+0
+1
+
+Right column: row parities. Bottom row: column parities. Corner: parity of parities.
+ Detects: all 1-, 2-, and 3-bit errors. Most burst errors.
+ Corrects: any single-bit error (the error is at the intersection of the row and column whose
+parities both fail).
+ Misses: certain 4-bit error patterns at corners of a rectangle (toggling 4 bits at (r1 , c1 ), (r1 , c2 ), (r2 , c1 ), (r2 , c2 )
+leaves all parities unchanged).
+
+3.4
+
+Internet Checksum (used by IP, TCP, UDP)
+
+Operates on 16-bit words, using one’s complement arithmetic.
+Sender:
+1. Treat the data as a sequence of 16-bit words.
+2. Sum them using one’s-complement addition (any carry-out is added back into the low bit —
+“end-around carry”).
+3. Take the one’s complement (bitwise NOT) of the final sum. This is the checksum.
+
+Computer Networks — Final Exam Notes
+
+Page 10
+
+Receiver: sum all 16-bit words including the received checksum using one’s-complement addition.
+If the result is all 1s (0xFFFF), the data is OK. Otherwise, error.
+Worked Example
+Suppose two 16-bit words: A = 1100 1010 0001 1101, B = 0011 0101 1110 0010.
+Binary sum = 1111 1111 1111 1111 (no carry-out). Checksum = NOT = 0000 0000 0000 0000.
+On receiver side, sum of A + B + checksum = 1111 1111 1111 1111 ✓.
+Properties: catches all 1-bit errors and any odd number of bit errors; not as strong as CRC but
+very fast in software.
+
+3.5
+
+Comparison Table
+
+Property
+
+Parity
+
+LRC (2D Parity)
+
+Internet Checksum
+
+Overhead
+
+1 bit/word
+
+r + c + 1 bits per matrix
+
+16 bits per packet
+
+Detection power
+
+Odd # of errors
+
+1–3 bits, most bursts
+
+Most random errors
+
+Correction
+
+None
+
+Single-bit
+
+None (TCP/IP retransmits)
+
+Computation
+
+XOR
+
+XOR (rows + cols)
+
+16-bit ones-complement
+add
+
+Used in
+
+ASCII, RAM
+
+Old block-mode protocols
+
+IP, TCP, UDP, ICMP
+
+Self-Test — Error Detection
+Q1. Compute the even-parity bit for 10110100.
+
+Ans: 4 ones, already even, so parity = 0.
+
+Q2. Why can LRC correct single-bit errors but parity cannot?
+Ans: A single-bit flip causes both that row’s parity and that column’s parity to fail, uniquely
+identifying the bad bit. Single parity has no positional info.
+Q3 (Numerical). Compute the Internet checksum of two 16-bit words: 0xF0F0 and 0x0F0F.
+Ans: Sum = 0xFFFF. Checksum = NOT 0xFFFF = 0x0000.
+Q4. Give a 4-bit error pattern that LRC misses.
+Ans: Flip bits at positions (r1 , c1 ), (r1 , c2 ), (r2 , c1 ), (r2 , c2 ) for any choice of two rows and two
+columns. Every row and column parity sees an even number of flips, so all parities are unchanged.
+
+4
+
+Framing: Bit Stuffing and Byte Stuffing
+
+4.1
+
+Why Frame?
+
+The physical layer delivers a stream of bits. The data link layer must group them into frames so
+that the receiver knows where one frame ends and the next begins. Common technique: surround
+each frame with a special flag pattern. Problem: the flag pattern might accidentally appear inside
+the payload. Stuffing solves this.
+
+4.2
+
+Byte Stuffing (Character Stuffing)
+
+Used in PPP, BISYNC. Frame is delimited by a flag byte, e.g. 0x7E.
+ If the payload contains the flag byte, the sender prefixes it with an escape byte (ESC, e.g. 0x7D).
+ If the payload contains the escape byte itself, escape it too (insert another ESC).
+ Receiver: strip ESC; if the byte after ESC is the flag, treat it as data, not as a delimiter.
+
+Computer Networks — Final Exam Notes
+
+Page 11
+
+Example. Payload: A 7E B 7D C. Sent: 7E | A 7D 7E B 7D 7D C | 7E.
+
+4.3
+
+Bit Stuffing
+
+Used in HDLC, USB. Frame flag = 01111110 (six 1s flanked by 0s).
+ Sender: whenever it sees five consecutive 1s in the payload, it inserts a 0 after them (regardless
+of what the next bit would have been).
+ Receiver: whenever it sees five 1s followed by a 0, it deletes the 0. If it sees five 1s followed by
+a 1 and then a 0 (i.e., 01111110), that’s the flag.
+
+Example.
+ Original: 0 1 1 1 1 1 1 1 0 0
+ Stuffed: 0 1 1 1 1 1 0 1 1 0 0
+
+4.4
+
+(a 0 was inserted after the first 5 ones)
+
+Comparative Analysis
+
+Aspect
+
+Byte Stuffing
+
+Bit Stuffing
+
+Granularity
+
+Byte (8-bit aligned)
+
+Bit-level
+
+Worst-case overhead
+
+100% (every
+flag/ESC)
+
+Used in
+
+PPP, HDLC (async mode)
+
+HDLC (sync), USB, CAN
+
+Implementation
+
+Simple in software
+
+Needs hardware shift register
+
+payload
+
+byte
+
+=
+
+20% (one stuffed bit per 5 data 1s)
+
+Self-Test — Stuffing
+Q1. Bit-stuff: 0110 1111 1111 1110.
+Ans: 0110 1111 1011 1011 0. (Two 0s inserted after each run of five 1s.)
+Q2. Why does bit stuffing have lower worst-case overhead than byte stuffing?
+Ans: Byte stuffing replaces a 1-byte flag with 2 bytes (100% overhead). Bit stuffing inserts only
+1 bit per 5 consecutive 1s (≤ 20%).
+Q3 (Case). Receiver sees the bit stream ...01111110.... Is the 0 a stuffed bit or actual data?
+Ans: It must be a stuffed bit — if it were data, the sender would have stuffed a 0 after the
+first five 1s, but here we see six 1s in a row. Wait — that means it’s actually the start of a flag
+01111110, not stuffed data. So a sequence of six 1s only ever appears in flags; in payload, the
+sender always breaks them up after five.
+
+5
+
+Ethernet, Repeaters, Hubs, Switches
+
+5.1
+
+Ethernet Protocol (IEEE 802.3)
+
+The dominant LAN technology. Frame format:
+Type
+SFD
+Dest MAC
+Src MAC
+Preamble
+7B
+
+1B 6B
+
+6B 2B
+
+Payload
+46–1500 B
+
+CRC
+4B
+
+ Preamble (7 B of 10101010) + SFD (10101011): for clock sync and frame start.
+ Type/Length: ≥ 0x0600 = EtherType (e.g., 0x0800 = IPv4, 0x86DD = IPv6, 0x0806 = ARP).
+Lower values = length (802.3 LLC).
+ Payload: 46–1500 bytes. Padded if smaller than 46 (to enforce 64-byte minimum frame for
+collision detection).
+ FCS: 32-bit CRC over Dest+Src+Type+Payload.
+
+Computer Networks — Final Exam Notes
+
+5.2
+
+Page 12
+
+Repeaters and Hubs
+
+Repeater (Layer 1): a 2-port amplifier. Receives a signal, regenerates it, retransmits. Extends
+the physical reach but does not understand frames. All bits (including collisions) are forwarded.
+Hub (Layer 1): a multi-port repeater. Any bit received on one port is broadcast out all other ports.
+All connected stations are in one collision domain and one broadcast domain. Half-duplex;
+uses CSMA/CD.
+
+5.3
+
+Switch (Layer 2 / Bridge)
+
+Examines the Ethernet header (Destination MAC) and forwards the frame only to the port leading
+to that MAC. Maintains a MAC address table (also called CAM table) by learning:
+Learning algorithm:
+1. When a frame arrives on port p with source MAC S, record the entry (S → p) in the table (with
+a TTL, typically 5 minutes).
+2. Look up the destination MAC D:
+ If D is in the table on port q ̸= p: forward only to q.
+ If D is on port p: drop (filter).
+ If D is unknown or is the broadcast MAC FF:FF:FF:FF:FF:FF: flood (send to all ports
+except p).
+A switch creates one collision domain per port (so full-duplex links eliminate collisions entirely) but
+is still one broadcast domain.
+
+5.4
+
+Comparative Analysis
+Repeater
+
+Hub
+
+Switch
+
+Router
+
+OSI Layer
+
+1
+
+1
+
+2
+
+3
+
+Forwards based on
+
+Bits
+
+Bits
+
+MAC address
+
+IP address
+
+Collision domains
+
+1
+
+1
+
+1 per port
+
+1 per port
+
+Broadcast domains
+
+1
+
+1
+
+1
+
+1 per interface
+
+Filters frames?
+
+No
+
+No
+
+Yes (by MAC)
+
+Yes (by IP)
+
+Duplex
+
+Half
+
+Half
+
+Full
+
+Full
+
+6
+
+MAC Addresses and ARP
+
+6.1
+
+MAC (Media Access Control) Address
+
+A 48-bit (6-byte) hardware address burned into a NIC, written as 6 hex bytes: 00:1A:2B:3C:4D:5E.
+ First 3 bytes (OUI) = Organizationally Unique Identifier; assigned by IEEE to the vendor.
+ Last 3 bytes = serial number assigned by the vendor.
+ Two special bits in the first byte:
+– I/G bit (LSB of first byte): 0 = unicast, 1 = multicast/broadcast.
+– U/L bit (2nd-LSB): 0 = globally unique, 1 = locally administered.
+ Broadcast: FF:FF:FF:FF:FF:FF.
+ Designed to be flat (no hierarchy) and globally unique.
+
+6.2
+
+ARP (Address Resolution Protocol, RFC 826)
+
+Maps an IP address (Layer 3) to a MAC address (Layer 2) on the same LAN.
+
+Computer Networks — Final Exam Notes
+
+Page 13
+
+How it works
+Suppose host A wants to send an IP packet to host B (same subnet); A knows B’s IP but not B’s
+MAC.
+1. A consults its ARP cache. Cache miss.
+2. A broadcasts an ARP Request (Ethernet dest = FF:FF:FF:FF:FF:FF) saying: “Who has IP
+B.B.B.B? Tell A.A.A.A.”
+3. Every host on the LAN receives it. Only B replies, via a unicast ARP Reply addressed back
+to A: “B.B.B.B is at B’s MAC.”
+4. A caches (B ′ sIP → B ′ sM AC) for ∼2–20 minutes and sends the original IP packet.
+
+6.3
+
+ARP Packet Structure (28 bytes)
+Field
+Hardware Type (1 = Ethernet)
+Protocol Type (0x0800 = IPv4)
+HW addr len (6) / Proto addr len (4)
+Operation (1=Request, 2=Reply)
+Sender MAC / Sender IP
+Target MAC / Target IP
+
+6.4
+
+Size
+2B
+2B
+1+1 B
+2B
+6+4 B
+6+4 B
+
+RARP (Reverse ARP)
+
+Maps a MAC to an IP. Used by diskless workstations on boot — they know their MAC (from
+NIC firmware) but not their IP. Broadcasts “I’m MAC X, what’s my IP?” A RARP server replies.
+Largely obsolete — replaced by BOOTP and DHCP, which are more flexible.
+Self-Test — MAC & ARP
+Q1. Why is ARP needed even though we have IP addresses?
+Ans: The actual delivery on a LAN is done by Ethernet, which uses MAC addresses. IP addresses
+are logical; they need to be translated to MACs before a frame can leave the NIC.
+Q2. Host A wants to send a packet to host C in a different subnet. Whose MAC does A’s ARP
+request resolve?
+Ans: The default gateway’s MAC, not C’s. Routing across subnets is done hop-by-hop; A only
+needs to deliver the frame to its router, which will then ARP for the next hop.
+Q3. Why does ARP use Ethernet broadcast for the request but unicast for the reply?
+Ans: The request asks “does anyone have this IP?” — the answerer is unknown, so broadcast.
+The reply has a known target (whoever asked), so unicast saves bandwidth.
+Q4 (Case). A malicious host M continuously sends gratuitous ARP replies claiming “IP G is
+at MAC M” where G is the gateway. What attack is this and what’s the result?
+Ans: ARP spoofing / ARP poisoning. Other hosts cache the wrong mapping and send their
+gateway-bound traffic to M, who can then sniff or modify it (man-in-the-middle).
+
+7
+
+IP Addressing
+
+7.1
+
+IPv4 Address Basics
+
+A 32-bit number, written in dotted decimal as four octets: 172.16.254.1. Conceptually split into
+network and host parts. The split is determined by a subnet mask (e.g. 255.255.255.0, or in
+CIDR /24).
+
+Computer Networks — Final Exam Notes
+
+7.2
+
+Page 14
+
+Classful Addressing (legacy)
+
+Class
+
+Leading bits
+
+Range
+
+A
+B
+C
+D
+E
+
+0
+10
+110
+1110
+1111
+
+0.0.0.0 – 127.255.255.255
+128.0.0.0 – 191.255.255.255
+192.0.0.0 – 223.255.255.255
+224.0.0.0 – 239.255.255.255
+240.0.0.0 – 255.255.255.255
+
+Net bits
+
+# Hosts/net
+
+8
+16
+24
+—
+—
+
+224 − 2
+216 − 2
+28 − 2 = 254
+—
+—
+
+Use
+Very large nets
+Mid-sized
+Small nets
+Multicast
+Reserved
+
+The −2 accounts for the network address (host bits all 0) and the broadcast address (host bits all 1).
+
+7.3
+
+Special / Private Address Ranges
+
+Block
+
+Class
+
+Purpose
+
+10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16
+127.0.0.0/8
+169.254.0.0/16
+0.0.0.0
+255.255.255.255
+
+A
+B
+C
+A
+B
+—
+—
+
+Private (RFC 1918)
+Private (RFC 1918)
+Private (RFC 1918)
+Loopback (127.0.0.1 = localhost)
+APIPA / link-local (DHCP failed)
+“This network” / unspecified
+Limited broadcast
+
+7.4
+
+CIDR (Classless Inter-Domain Routing)
+
+Replaces classful addressing. A prefix is written as a.b.c.d/n, meaning the first n bits are the
+network. Allows arbitrary allocation sizes (/8, /19, /26, etc.) instead of only /8, /16, /24.
+Benefits:
+ Address conservation: fine-grained sizing avoids waste.
+ Route aggregation (supernetting): multiple contiguous blocks (e.g., 200.5.0.0/24 and 200.5.1.0/24)
+can be advertised as a single prefix 200.5.0.0/23, shrinking BGP routing tables.
+
+Example: Subnetting Walkthrough
+ISP gives you 200.50.10.0/24. You need 4 subnets. Borrow 2 host bits ⇒ /26.
+Subnet
+
+Range
+
+Mask
+
+200.50.10.0/26
+200.50.10.64/26
+200.50.10.128/26
+200.50.10.192/26
+
+.0 – .63
+.64 – .127
+.128 – .191
+.192 – .255
+
+255.255.255.192
+255.255.255.192
+255.255.255.192
+255.255.255.192
+
+Each subnet has 26 = 64 addresses, of which 64 − 2 = 62 are usable hosts.
+
+7.5
+
+Longest Prefix Match
+
+When a router has several routes that match a destination IP, it picks the route with the longest
+prefix (most specific). Example: routes 10.0.0.0/8 and 10.1.0.0/16; a packet to 10.1.2.3
+matches both, but /16 is more specific and wins.
+
+Computer Networks — Final Exam Notes
+
+Page 15
+
+Self-Test — IP Addressing
+Q1 (Numerical). How many usable host addresses in a /27?
+Ans: 232−27 − 2 = 30.
+Q2 (Numerical). Is 192.168.1.130 in subnet 192.168.1.128/26?
+Ans: /26 mask = 255.255.255.192. Range is .128 – .191. .130 is in. ✓
+Q3 (Case). Aggregate the four prefixes 172.16.0.0/24, 172.16.1.0/24, 172.16.2.0/24,
+172.16.3.0/24.
+Ans: They differ only in the last 2 bits of the third octet, so the common prefix is 22 bits:
+172.16.0.0/22.
+Q4. Router has routes 10.0.0.0/8 via R1, 10.1.0.0/16 via R2, 10.1.2.0/24 via R3.
+Where does it send 10.1.2.5?
+Ans: R3 (longest prefix match).
+
+8
+
+IPv4 Packet Structure and Fragmentation
+
+8.1
+
+IPv4 Header (20 bytes minimum, up to 60 bytes with options)
+0
+
+4
+
+8
+
+Ver (4) IHL (4)TOS / DSCP (8)
+Identification (16)
+TTL (8)
+
+Protocol (8)
+
+12
+
+bits
+16
+
+Total Length (16)
+
+Flags (3) Fragment Offset (13)
+Header Checksum (16)
+
+Source IP Address (32)
+Destination IP Address (32)
+Options + Padding (variable, only if IHL > 5)
+
+Key fields:
+ Version (4): always 4 for IPv4.
+ IHL (Internet Header Length, in 32-bit words; 5 = 20 bytes, max 15 = 60 bytes).
+ TOS / DSCP: type of service / differentiated services for QoS.
+ Total Length: entire datagram size including header (max 65535 B).
+ Identification, Flags, Offset: fragmentation (see below).
+ TTL: hop limit; decremented at each router; packet dropped at 0 (and an ICMP Time Exceeded
+sent back). Used by traceroute.
+ Protocol: next-layer protocol (1=ICMP, 6=TCP, 17=UDP).
+ Header Checksum: Internet checksum over the header only (recomputed at every router because
+TTL changes).
+
+8.2
+
+Fragmentation
+
+Each link has a Maximum Transmission Unit (MTU): the largest IP datagram the link can
+carry. Ethernet MTU = 1500 B. If a router needs to forward a datagram onto a link with smaller
+MTU, it fragments the datagram into smaller pieces.
+Fields Used
+ Identification: 16-bit ID, same in all fragments of the same original datagram.
+ Flags (3 bits): Reserved | DF | MF.
+– DF (Don’t Fragment): if 1 and fragmentation needed, drop and send ICMP “Frag Needed”
+(used for Path MTU discovery).
+
+Computer Networks — Final Exam Notes
+
+Page 16
+
+– MF (More Fragments): 1 in all fragments except the last; 0 in the last fragment.
+ Fragment Offset (13 bits): offset of this fragment in the original payload, in units of 8 bytes
+(so each fragment payload, except the last, must be a multiple of 8).
+Reassembly is done only at the final destination, never at intermediate routers.
+Worked Example
+A 4000-byte datagram (20 B header + 3980 B data) must enter a link with MTU = 1500. Each
+fragment can hold 1500 − 20 = 1480 B of data. Note 1480 is a multiple of 8.
+Fragment
+
+Total Len
+
+Data
+
+Offset (units of 8 B)
+
+MF
+
+ID
+
+1
+2
+3
+
+1500
+1500
+1060
+
+1480
+1480
+1040
+
+0
+185
+370
+
+1
+1
+0
+
+12345
+12345
+12345
+
+Verify: 1480 + 1480 + 1040 = 4000 − 20 = 3980 B ✓.
+
+Offsets: 0, 1480/8 = 185, 2960/8 = 370.
+
+If any fragment is lost, the entire datagram is dropped — the destination cannot reassemble.
+The transport layer (TCP) must retransmit the whole datagram. This is one reason fragmentation
+is generally avoided in modern networks via Path MTU Discovery.
+Self-Test — IP Packet & Fragmentation
+Q1. Why must fragment offset be in units of 8 bytes?
+Ans: The Offset field is only 13 bits, but datagrams can be up to 216 − 1 = 65535 B. 65535/8 ≈
+8192 = 213 . Using 8-byte units fits the offset in 13 bits.
+Q2 (Numerical). A 5000-byte datagram traverses a link with MTU 1000. How many fragments?
+With what offsets?
+Ans: Data per fragment = 1000 − 20 = 980, but must be a multiple of 8 → 976. Original data
+= 5000 − 20 = 4980. ⌈4980/976⌉ = 6 fragments. Offsets (bytes): 0, 976, 1952, 2928, 3904, 4880.
+Offsets in 8-B units: 0, 122, 244, 366, 488, 610. Last fragment data = 4980 − 5 × 976 = 100 B,
+MF=0.
+Q3 (Conceptual). Why doesn’t the IP header have a checksum on the payload?
+Ans: (1) Speed — routers handle huge volumes; (2) the transport layer (TCP/UDP) already
+covers the payload with its own checksum; (3) the header checksum must be recomputed at each
+hop (TTL changes), so keeping it small is a perf win.
+
+9
+
+Routing Algorithms: Dijkstra and Bellman-Ford
+
+9.1
+
+Two Paradigms
+
+ Link-State (Dijkstra, used in OSPF, IS-IS): each router floods its neighbor list to everyone;
+everyone has a full map; everyone runs Dijkstra locally.
+ Distance-Vector (Bellman-Ford, used in RIP): each router only knows its neighbors’ distance
+vectors; routers iteratively gossip and update.
+
+9.2
+
+Dijkstra’s Algorithm (Link-State, Single-Source Shortest Path)
+
+Pre-condition: all edge weights non-negative.
+Pseudocode
+Dijkstra(G, source s):
+
+Computer Networks — Final Exam Notes
+
+Page 17
+
+for each node v: d[v] = INF, prev[v] = NIL
+d[s] = 0
+N’ = {s}
+# set of finalized nodes
+while N’ != V:
+find w not in N’ with smallest d[w]
+add w to N’
+for each neighbor v of w not in N’:
+if d[w] + c(w,v) < d[v]:
+d[v] = d[w] + c(w,v)
+prev[v] = w
+Step-by-Step Walkthrough
+Consider the graph below; we run Dijkstra from A.
+5
+
+B
+
+1
+
+D
+2
+
+A
+
+1
+4
+
+C
+3
+
+E
+
+Step
+
+N′ (finalized)
+
+d[B]
+
+d[C]
+
+d[D], d[E]
+
+0
+1
+2
+3
+4
+
+{A}
+{A,B}
+{A,B,C}
+{A,B,C,D}
+{A,B,C,D,E}
+
+1 (via A)
+1
+1
+1
+1
+
+4 (via A)
+min(4, 1+2) = 3 via B
+3
+3
+3
+
+∞, ∞
+6 via B, ∞
+6, min(∞, 3+3) = 6 via C
+6, min(6, 6+1) = 6
+6, 6
+
+Result: d[A] = 0, d[B] = 1, d[C] = 3, d[D] = 6, d[E] = 6. Shortest paths: A → B, A → B → C,
+A → B → D, A → B → C → E (or A → B → D → E, also 6).
+Complexity: O((V + E) log V ) with a binary heap; O(V 2 ) with a linear scan.
+
+9.3
+
+Bellman-Ford Algorithm (Distance-Vector)
+
+Handles negative edges (no negative cycles); but in routing we use it because each router only needs
+to know its direct neighbors — no global topology.
+Equation (Bellman Equation)
+For destination y, router x computes:
+dx (y) =
+
+min
+v∈neighbors(x)
+
+
+
+c(x, v) + dv (y)
+
+Distributed Distance-Vector Operation
+1. Each router maintains a distance vector Dx = {cost to every destination}.
+2. Periodically (or when its table changes), router x sends Dx to its neighbors.
+3. When x receives Dv from neighbor v, it recomputes:
+Dx (y) ← min{c(x, v) + Dv (y)}
+v
+
+If anything changes, propagate.
+
+∀y
+
+Computer Networks — Final Exam Notes
+
+9.4
+
+Page 18
+
+The Count-to-Infinity Problem
+
+Distance-Vector’s classic bug. Suppose A − B − C with weights 1, 1. C goes down. B knows. But
+before B tells A, A tells B “I can reach C in 2” (via the now-broken route). B believes A has an
+alternate path and updates to 3 via A. Then A updates to 4 via B, etc. They count up to infinity
+slowly.
+Mitigations:
+ Split horizon: don’t advertise a route back to the neighbor you learned it from.
+ Poison reverse: advertise it back with cost ∞.
+ Define “infinity” as a small number (RIP uses 16) so the count terminates fast.
+
+9.5
+
+Comparative Analysis: Link-State vs Distance-Vector
+
+Aspect
+
+Dijkstra (Link-State / OSPF)
+
+Bellman-Ford (Dist-Vec / RIP)
+
+Knowledge required
+
+Full network topology
+
+Only neighbors’ distance vectors
+
+Information sent
+
+Link-state
+(flooded)
+
+Convergence speed
+
+Fast (once LSAs propagate)
+
+Slow; suffers count-to-infinity
+
+Computation
+
+O((V + E) log V ) at each node
+
+Iterative relaxation
+
+Negative weights
+
+Not allowed
+
+Allowed (no neg cycle)
+
+Memory at each node
+
+High (full topology)
+
+Low (only own DV)
+
+Used in
+
+OSPF, IS-IS
+
+RIP, EIGRP (variant)
+
+advertisement
+
+to
+
+all
+
+Distance vector to neighbors only
+
+Self-Test — Routing
+Q1. Why does Dijkstra fail with negative edges?
+Ans: It commits to the closest unfinalized node, assuming no shorter path can later appear. A
+negative edge could shorten a path through an already-finalized node, breaking that assumption.
+Q2. Run Dijkstra on the graph above from source C.
+Ans: d[C] = 0, d[B] = 2, d[A] = 3, d[E] = 3, d[D] = 4 (via C → E → D, cost 3 + 1 = 4, vs
+C → B → D = 7).
+Q3. In the count-to-infinity scenario, does split horizon alone fix all 3-node loops?
+Ans: It fixes simple 2-node loops but not all longer loops. Poison reverse helps more. In larger
+topologies, only triggered updates + holding-down + max-cost truly bound it.
+Q4 (Numerical). Initial Bellman-Ford table at router B with neighbors A and C, distances
+A : 1, C : 1. Cost to D: A reports 5, C reports 3. What is B’s distance to D?
+Ans: min(1 + 5, 1 + 3) = 4, via C.
+
+10
+
+Reliable Data Transfer (RDT) Concepts
+
+10.1
+
+The Problem
+
+The network is unreliable: packets get lost, corrupted, duplicated, or delivered out of order. The
+transport layer has to provide reliable delivery on top. The two key tools are:
+ Sequence numbers: so the receiver can detect duplicates and order the data.
+ Acknowledgments (ACKs) and timers: so the sender can detect losses and retransmit.
+
+Computer Networks — Final Exam Notes
+
+10.2
+
+Page 19
+
+Positive ACK vs Negative ACK
+
+ Positive ACK (PAR): Receiver explicitly confirms each correctly received packet (“got 5”).
+Sender retransmits if no ACK arrives before its timeout.
+ Negative ACK (NAK): Receiver explicitly reports a problem (“packet 5 was corrupt” or “I
+expected 5 but got 7”). NAKs alone are insufficient because total loss leaves no NAK to send. So
+most protocols use ACKs primarily and NAKs as an optimization.
+
+TCP uses positive ACKs only. Cumulative ACK “ACK 5” actually means “I have everything up
+through byte 4, send me 5 next.”
+
+10.3
+
+ACK and Sequence Numbers in TCP
+
+ TCP sequence numbers are byte-based, not packet-based. The 32-bit SEQ field gives the sequence
+number of the first byte in the segment’s payload.
+ The 32-bit ACK field is the next byte expected (i.e., one past the last contiguous byte received).
+ The initial sequence number (ISN) is randomized at handshake time to avoid clashes with old
+connections.
+
+Example
+A sends 100 bytes starting at SEQ=1000. So bytes 1000–1099 are sent. B replies with ACK=1100.
+If B’s segment carries 50 bytes of its own data starting at SEQ=5000, A’s reply will have ACK=5050
+piggybacked on its next segment.
+
+11
+
+Stop-and-Wait
+
+The simplest RDT protocol. Sender sends one packet, then waits for an ACK before sending the
+next.
+
+11.1
+
+Operation
+
+1. Sender transmits packet i, starts a timer.
+2. Receiver gets packet i, sends ACK i.
+3. Sender receives ACK i, cancels timer, sends packet i+1.
+4. If timer expires (loss or corruption), sender retransmits i.
+
+11.2
+
+The 1-bit Sequence Number Suffices
+
+Why? At any time, only one packet is outstanding. The receiver only needs to distinguish “the
+new one” from “the previous one” (in case of a duplicate caused by retransmission). So sequence
+numbers alternate between 0 and 1. Hence Alternating Bit Protocol.
+
+11.3
+
+Efficiency
+
+Let Tt = transmission time of one packet, Tp = one-way propagation delay (so RTT = 2Tp , ignoring
+ACK transmission time which is small).
+ηS&W =
+
+Tt
+1
+=
+,
+Tt + 2Tp
+1 + 2a
+
+a=
+
+Tp
+Tt
+
+Numerical: 1 Gbps link, RTT 30 ms, 1500-byte packets. Tt = 12000/109 = 12 µs. a = 15000/12 =
+1250. η = 1/(1 + 2500) ≈ 0.04%. Painfully bad on long fast links.
+
+Computer Networks — Final Exam Notes
+
+11.4
+
+Page 20
+
+Visual Walkthrough
+Sender
+
+Receiver
+Pkt 0
+0
+ACK
+Pkt 1
+
+RTT idle (sender blocked)
+
+1
+ACK
+Pkt 0
+
+12
+
+Sliding Window: Go-Back-N and Selective Repeat
+
+12.1
+
+Pipelining and the Sliding Window
+
+Stop-and-Wait wastes bandwidth. Pipelining (sliding window) lets the sender have up to N
+unacknowledged packets “in flight.”
+Sender state:
+ Send Base = SEQ of oldest unacked packet.
+ Next SEQ = SEQ of next packet to send.
+ Window = [base, base + N − 1]. Sender can send anything in window, but no further.
+ As ACKs arrive, the window slides forward.
+
+12.2
+
+Go-Back-N (GBN)
+
+Receiver: accepts only in-order packets. If pkt k is expected but pkt k + 1 arrives, the receiver
+discards k + 1 and re-ACKs k (a duplicate cumulative ACK).
+Sender: on timeout for the oldest unacked packet, the sender retransmits all packets from base
+forward (hence “go back N”).
+Why It Works
+Cumulative ACKs free the receiver from buffering. If ACK 5 is lost but ACK 6 arrives, the sender
+treats it as ACK ≤ 6, so all is well.
+Sender FSM (sketch)
+1. If window has room, send nextseq, start timer if not running.
+2. On ACK n: base ← n + 1. If base == nextseq, stop timer; else restart it.
+3. On timeout: retransmit all of base, base+1, . . . , nextseq−1.
+
+12.3
+
+Selective Repeat (SR)
+
+Receiver: buffers out-of-order packets and ACKs each individually. Delivers to the upper layer in
+order once gaps are filled.
+Sender: maintains a separate timer for each unacked packet. On timeout for packet k, retransmits
+only k.
+
+Computer Networks — Final Exam Notes
+
+12.4
+
+Page 21
+
+Sequence Number Space Constraint
+
+For an N -sized window:
+Protocol
+
+Min. SEQ space
+
+Stop-and-Wait
+Go-Back-N
+Selective Repeat
+
+2 (1-bit SEQ)
+N +1
+2N
+
+Why 2N for SR? Suppose SEQ space is only N and N = 4. Sender sends 0,1,2,3. Receiver gets
+all, ACKs all. ACKs are lost. Sender times out and resends 0,1,2,3 — but the receiver’s window has
+slid to {4, 5, 6, 7 mod 4} = {0, 1, 2, 3}, so it cannot tell new from old. Only doubling the SEQ space
+(so old and new windows can’t overlap) prevents this.
+
+12.5
+
+Comparative Analysis: GBN vs SR
+
+Aspect
+
+Go-Back-N
+
+Selective Repeat
+
+Receiver buffer
+
+None (drops out-of-order)
+
+Buffers out-of-order
+
+ACK type
+
+Cumulative (ACK n = got everything ≤ n)
+
+Individual / selective
+
+Timer(s)
+
+Single timer at sender
+
+One timer per packet in flight
+
+Retransmission scope
+
+All from base on timeout
+
+Only the lost packet
+
+SEQ space requirement
+
+≥N +1
+
+≥ 2N
+
+Best when
+
+Low loss rate
+
+High loss / long pipes
+
+Sender complexity
+
+Low
+
+Higher (per-packet timers)
+
+Receiver complexity
+
+Low
+
+Higher (buffering, reordering)
+
+12.6
+
+Visual Walkthrough: Loss of Packet 2 with N = 4
+
+Go-Back-N:
+Sender
+
+Receiver
+
+Pkt 0
+Pkt 1
+Pkt 2 ACK 0
+lost
+1
+CK
+APk
+t 3 ×
+pp ed)
+P3 dro
+(dup,
+ACK 1
+
+timeout
+
+Pkt 3 discarded
+
+Pkt 2
+Pkt 3
+ACK 2
+ACK 3
+
+Selective Repeat: Pkt 3 is buffered, not discarded. Only Pkt 2 is retransmitted.
+Self-Test — Sliding Window
+Q1. For SR with 3-bit SEQ space, max window size?
+
+Ans: 23 /2 = 4.
+
+Q2 (Numerical). Link 100 Mbps, RTT 50 ms, 1000-byte packets. What window size makes
+100% utilization possible?
+Ans: Bandwidth-delay product = 108 × 0.05 = 5 × 106 bits = 625,000 B = 625 packets. Window
+
+Computer Networks — Final Exam Notes
+
+Page 22
+
+of 625 packets fills the pipe.
+Q3 (Case). GBN with N = 5. Sender sends 0–4. ACK 0, ACK 1, ACK 1 (dup), ACK 1 (dup)
+arrive (so 2,3,4 were lost or out-of-order). What does the sender do at timeout?
+Ans: Retransmits 2, 3, 4 (everything from base = 2 onward). Note: in TCP, three duplicate
+ACKs trigger fast retransmit of just 2 without waiting.
+Q4 (Conceptual). Why does GBN need only N + 1 but SR need 2N SEQ numbers?
+Ans: GBN’s receiver only ever expects one specific in-order seq, so N + 1 distinct values are
+enough to disambiguate retransmits from new. SR’s receiver accepts a window of size N , and
+after sliding the next window also has size N ; without 2N separation, the ambiguity from §8.4
+above appears.
+
+13
+
+Flow Control
+
+Goal: prevent the sender from overflowing the receiver’s buffer (a receiver-pacing problem; distinct
+from congestion control which deals with the network).
+
+13.1
+
+TCP’s Sliding-Window Flow Control
+
+The TCP header has a 16-bit Receive Window (rwnd) field. The receiver advertises:
+rwnd = RcvBuffer − (LastByteRcvd − LastByteRead)
+That is, the free buffer space. The sender ensures:
+LastByteSent − LastByteAcked ≤ rwnd
+
+13.2
+
+Zero-Window Probe (Persist Timer)
+
+If rwnd = 0, the sender stops. But what if the receiver later opens the window and the announcement
+is lost? Then sender and receiver deadlock.
+Solution: the sender periodically sends a 1-byte zero-window probe. The receiver replies with
+the current rwnd, breaking the deadlock.
+
+13.3
+
+Silly Window Syndrome
+
+If the receiver advertises tiny windows (e.g., 1 byte) every time it has a tiny bit of free buffer, the
+sender wastes bandwidth on lots of small segments.
+Mitigations:
+ Receiver side (Clark’s solution): don’t advertise window updates until a sizable amount of
+buffer is free (e.g., MSS or half the buffer).
+ Sender side (Nagle’s algorithm): accumulate small writes; only send when (a) there is no
+unacked data, or (b) you have a full MSS worth.
+
+13.4
+
+Flow Control vs Congestion Control
+Flow Control
+
+Congestion Control
+
+Protects
+
+Receiver’s buffer
+
+Network (router queues)
+
+Variable
+
+rwnd (receiver-advertised)
+
+cwnd (sender-computed)
+
+Signal
+
+Receiver’s ACK with rwnd field
+
+Loss / ECN / RTT
+
+Sender uses
+
+W = min(cwnd, rwnd)
+
+same
+
+Computer Networks — Final Exam Notes
+
+Page 23
+
+14
+
+TCP and UDP
+
+14.1
+
+UDP (RFC 768) — the Minimalist
+
+UDP is a thin layer on top of IP that adds:
+ Source/Dest port (2 B each): for multiplexing applications on a host.
+ Length (2 B): UDP header + data.
+ Checksum (2 B, optional in IPv4, mandatory in IPv6).
+
+8-byte header. Connectionless, unreliable, message-oriented. Used by DNS, DHCP, NTP,
+VoIP, video streaming, online games.
+UDP Checksum
+Computed over a pseudo-header (containing src IP, dst IP, protocol, UDP length) + UDP header
++ data.
+ Pseudo-header is not actually transmitted; it’s there so the checksum binds the UDP segment to
+its IP addresses, catching misdelivery.
+ All fields are summed as 16-bit words using one’s-complement arithmetic; checksum is the one’s
+complement of the sum.
+ If the calculated checksum is 0, store 0xFFFF (so receivers can distinguish “no checksum” (0) from
+“computed and is zero”).
+
+14.2
+
+TCP (RFC 793) — the Reliable Stream
+
+Connection-oriented, byte-stream, reliable, full-duplex, with flow and congestion control.
+TCP Header (20 bytes minimum, 60 max with options)
+0
+
+4
+
+8
+
+Source Port (16)
+
+12
+
+Destination Port (16)
+
+Sequence Number (32)
+Acknowledgement Number (32)
+HLEN
+
+Rsvd
+
+Flags
+
+Window Size (rwnd, 16)
+
+Checksum (16)
+
+Urgent Pointer (16)
+
+Options + Padding (variable)
+
+Flag bits: URG, ACK, PSH, RST, SYN, FIN.
+ SYN: synchronize sequence numbers (handshake).
+ ACK: acknowledgment field is meaningful.
+ FIN: sender done with data (graceful close).
+ RST: abort connection (error or unwanted).
+ PSH: push data to application immediately.
+ URG: urgent data; urgent pointer valid.
+
+bits
+16
+
+Computer Networks — Final Exam Notes
+
+Page 24
+
+Three-Way Handshake (Connection Setup)
+Client
+
+Server
+SYN,
+
+SYN SENT
+
+ESTABLISHED
+
+SEQ=
+
+x
+
++1
+K=x
+C
+A
+,
+=y
+
+LISTEN → SYN RCVD
+
+1, AC
+
+ESTABLISHED
+
+SEQ
+CK,
+A
++
+NCK
+SYA
+, SEQ
+= x+
+
+K=y
+
++1
+
+Why three? Because both sides need to (a) tell the other their initial SEQ and (b) confirm the
+other’s SEQ. The middle message bundles two operations.
+Four-Way Termination
+Either side can send FIN. The other side ACKs immediately, then later (when its application is done)
+sends its own FIN, and the first side ACKs that. This allows half-close (one side finishes sending
+while the other still streams).
+The closing side enters TIME WAIT for 2 · MSL (Maximum Segment Lifetime) so that any duplicate
+stragglers are absorbed and don’t pollute a future connection on the same 4-tuple.
+
+14.3
+
+Comparative Analysis: TCP vs UDP
+
+Property
+
+TCP
+
+UDP
+
+Connection
+
+Connection-oriented (handshake)
+
+Connectionless
+
+Reliability
+
+Reliable (retransmit on loss)
+
+Unreliable (best-effort)
+
+Ordering
+
+In-order delivery guaranteed
+
+No ordering
+
+Boundaries
+
+Byte stream (no message boundaries)
+
+Message-oriented (one datagram =
+one message)
+
+Header size
+
+20–60 bytes
+
+8 bytes
+
+Flow control
+
+Yes (rwnd)
+
+No
+
+Congestion control
+
+Yes (cwnd, AIMD)
+
+No
+
+Speed/overhead
+
+Higher latency, more overhead
+
+Lower latency, leaner
+
+Typical apps
+
+HTTP, SMTP, SSH, FTP
+
+DNS, DHCP, NTP, VoIP, gaming,
+streaming
+
+Self-Test — TCP/UDP
+Q1. Why does DNS use UDP by default but switch to TCP for large responses?
+Ans: Most DNS queries fit in a single 512-byte datagram — UDP’s low overhead beats TCP’s
+setup cost. But zone transfers or DNSSEC-signed answers can exceed 512 B; TCP handles
+fragmentation and reliability automatically.
+Q2. Why does TCP’s three-way handshake use a randomized initial SEQ?
+Ans: (1) Defense against off-path TCP hijacking (attacker can’t easily guess SEQ to inject
+data). (2) Avoids confusing old segments from previous connections on the same 4-tuple.
+Q3 (Case). A client sends SYN, server responds with SYN+ACK, but the final ACK is lost. What
+happens?
+Ans: Server sits in SYN RCVD, retransmits SYN+ACK on its own timer. Client may meanwhile have
+sent application data; the data segment carries an ACK, so it implicitly completes the handshake.
+
+Computer Networks — Final Exam Notes
+
+Page 25
+
+Otherwise, after retries the server eventually times out and aborts.
+Q4 (Numerical). TCP sender sends segments [1,1000], [1001,2000], [2001,3000]. ACKs received:
+ACK=1001, ACK=1001, ACK=1001. What is the sender’s view?
+Ans: Three duplicate ACKs ⇒ packet starting at SEQ 1001 was lost. Fast retransmit of
+[1001,2000].
+Q5. Why is the UDP checksum computed over a pseudo-header that includes IP fields?
+Ans: It binds the UDP segment to its IP source/destination, catching misdelivery (if IP routes
+the datagram to the wrong host, the pseudo-header won’t match and the UDP checksum will
+fail). Strictly a layer violation, but pragmatic.
+
+15
+
+Congestion Control: cwnd and Friends
+
+15.1
+
+Why Congestion Control?
+
+If senders blast traffic faster than routers can drain queues, queues overflow, packets drop, retransmits add more load — congestion collapse. TCP voluntarily throttles itself based on inferred
+congestion.
+
+15.2
+
+The Congestion Window (cwnd)
+
+TCP keeps two limits:
+Sender Window = min(cwnd, rwnd)
+rwnd is set by receiver (flow control). cwnd is computed by the sender from network feedback.
+
+15.3
+
+TCP Tahoe / Reno: AIMD
+
+TCP increases cwnd additively in good times and decreases multiplicatively on loss.
+Phase 1 — Slow Start (despite the name, not slow!)
+Initial cwnd = 1 MSS (or 10 MSS in modern Linux). For each ACK received, cwnd += 1 MSS. So
+cwnd doubles per RTT — exponential growth. Continues until cwnd hits ssthresh.
+Phase 2 — Congestion Avoidance
+Once cwnd ≥ ssthresh, increase cwnd by 1 MSS per RTT (not per ACK). Linear growth.
+Loss Reaction
+ Triple duplicate ACK (mild loss): ssthresh ← cwnd/2; cwnd ← ssthresh (Reno) or cwnd ←
+1 (Tahoe). Reno does Fast Recovery (skip slow start).
+ Timeout (severe loss, possibly route fail): ssthresh ← cwnd/2; cwnd ← 1. Re-enter slow start.
+
+Computer Networks — Final Exam Notes
+
+15.4
+
+Page 26
+
+Visual Walkthrough
+cwnd (MSS)
+
+3 dup ACKs
+Cong. Avoid
+Fast Recov.
+
+Slow Start
+
+timeout
+
+Slow Start
+
+SS→CA
+ssthresh=8
+
+RTT
+
+15.5
+
+Round-Trip Time (RTT) Estimation
+
+TCP needs to set the Retransmission Timeout (RTO) adaptively. It estimates RTT using
+measured SampleRTT (time from sending a segment until ACK arrives, ignoring retransmissions):
+Karn / Jacobson algorithm:
+EstimatedRTT ← (1 − α) · EstimatedRTT + α · SampleRTT
+
+(α = 0.125)
+
+DevRTT ← (1 − β) · DevRTT + β · |SampleRTT − EstimatedRTT| (β = 0.25)
+RTO ← EstimatedRTT + 4 · DevRTT
+Karn’s special rule: don’t measure SampleRTT for retransmitted segments (you can’t tell which
+transmission the ACK is for). On a timeout, double the RTO (exponential backoff ).
+
+15.6
+
+Delayed ACK
+
+Receiver waits a short time (e.g., 200 ms) before ACKing, hoping to (a) piggyback the ACK on
+outgoing data, or (b) cumulate two ACKs into one (RFC 1122 limits to one delayed ACK per two
+segments). Reduces ACK volume but increases RTT slightly.
+
+15.7
+
+Fast Retransmit
+
+Don’t wait for the full RTO. If the sender receives three duplicate ACKs (i.e., four ACKs of the
+same byte), it infers a loss and immediately retransmits. Why three? Out-of-order delivery can
+cause 1–2 dup ACKs naturally; three is empirically safer.
+Self-Test — Congestion Control
+Q1. Why is slow start “exponential” and CA “linear”?
+Ans: In slow start, cwnd += 1 per ACK, and roughly cwnd ACKs return per RTT, so cwnd
+doubles per RTT. In CA, the increment is amortized: 1 MSS per RTT regardless of cwnd.
+Q2 (Numerical). cwnd = 16, ssthresh = 32. After 4 RTTs of CA with no loss, cwnd?
+Ans: Linear: 16, 17, 18, 19, 20.
+Q3 (Case). cwnd = 24 in CA; triple-dup-ACK occurs (TCP Reno). What are new cwnd,
+ssthresh?
+Ans: ssthresh = 12, cwnd = 12 (fast recovery). Continue in CA.
+Q4. Why is RTO set to EstRTT +4·DevRTT and not just EstRTT?
+Ans: EstRTT is an average; if a packet’s actual RTT exceeds EstRTT, we’d time out unnecessar-
+
+Computer Networks — Final Exam Notes
+
+Page 27
+
+ily. Adding several deviations leaves headroom for normal jitter, avoiding spurious retransmits.
+Q5. Why does Karn say “don’t measure RTT on retransmitted segments”?
+Ans: If an ACK arrives after a retransmission, we don’t know if it ACKs the original or the
+resend. Either choice biases the RTT estimate.
+
+16
+
+Private IP Addresses and NAT
+
+16.1
+
+Private IPs (RFC 1918)
+
+With only ∼ 4.3 billion IPv4 addresses, every device cannot have a public address. RFC 1918
+reserves three blocks for use inside private networks. These addresses are not routed on the
+public Internet:
+ 10.0.0.0/8 (∼16.7M addresses)
+ 172.16.0.0/12 (∼1M addresses)
+ 192.168.0.0/16 (∼65K addresses)
+
+These let many organizations independently use the same address space at the same time. To reach
+the public Internet, a translation gateway is required: NAT.
+
+16.2
+
+NAT (Network Address Translation)
+
+A NAT box (typically the home router or enterprise edge router) sits between the private LAN and
+the public Internet. It rewrites the IP and port headers of outgoing/incoming packets so that many
+private addresses share a single public IP.
+NAPT (Network Address Port Translation, the common form)
+Also called PAT or “masquerading”. Each outgoing connection is given a unique public (IP, port)
+pair.
+Example. Home network 192.168.1.0/24, public IP 200.5.10.1.
+Outbound
+WAN)
+Original (Src IP:Port → Dst IP:Port)
+After NAT
+
+(LAN
+
+192.168.1.5:1234
+8.8.8.8:80
+200.5.10.1:54321
+8.8.8.8:80
+
+→
+
+Inbound (WAN → LAN)
+
+→
+
+8.8.8.8:80
+200.5.10.1:54321
+8.8.8.8:80
+192.168.1.5:1234
+
+→
+
+→
+→
+
+The NAT keeps a translation table: (LAN IP, LAN port, public port) ↔ entry, indexed by 5-tuple.
+Each entry has a TTL.
+
+Computer Networks — Final Exam Notes
+
+16.3
+
+Page 28
+
+Pros and Cons of NAT
+
+Pros
+
+Cons
+
+Address conservation: 216 ports ⇒ thousands of
+internal hosts per public IP
+
+Breaks end-to-end principle: outsiders cannot
+initiate connections to inside hosts
+
+Implicit firewall (no inbound by default)
+
+Layer violation:
+transport-layer ports
+
+Internal renumbering hidden from outside
+
+Trouble for protocols that embed IPs in payloads
+(FTP, SIP) — need ALGs
+
+Cheap, ubiquitous
+
+Stateful: NAT crash = all sessions reset
+
+16.4
+
+NAT
+
+inspects/changes
+
+NAT Traversal (briefly)
+
+For peer-to-peer apps (VoIP, gaming) needing inbound: STUN (discover your public IP/port),
+TURN (relay through a public server), ICE (try the best of both), or UPnP/PCP (ask the NAT
+to open a port).
+
+17
+
+DNS and MX Records
+
+17.1
+
+DNS (Domain Name System, RFC 1034/1035)
+
+Translates human-friendly names (www.example.com) into IP addresses (93.184.216.34). Hierarchical, distributed database.
+The Hierarchy
+Root .
+org
+
+com
+example
+
+google
+
+edu
+
+wikipedia
+
+Server tiers:
+ Root servers (13 logical, anycast-replicated): tell you which TLD server handles .com, .org,
+etc.
+ TLD servers (.com, .in, etc.): tell you which authoritative server hosts the next label.
+ Authoritative servers: hold the actual records for a domain (example.com).
+ Local / recursive resolver: your ISP’s DNS or 8.8.8.8; does the iterative work for clients and
+caches results.
+
+Resolution: Iterative vs Recursive
+Recursive (client → resolver): client asks once; resolver returns the final answer.
+Iterative (resolver → servers): resolver asks root, then TLD, then authoritative, following
+referrals.
+2. ?
+
+1. www.example.com?
+Client
+Recursive Resolver
+8. answer (A record)
+
+Root
+D
+TL
+
+om
+5. ask example.com
+NS
+4. .c
+ask
+7.
+3.
+A
+6.
+=
+93
+.1
+84
+.2
+16
+.3
+4
+
+.com TLD
+
+auth example.com
+
+Computer Networks — Final Exam Notes
+
+Page 29
+
+DNS Resource Record Types
+Type
+
+Purpose
+
+Example
+
+A
+AAAA
+
+IPv4 address
+IPv6 address
+
+CNAME
+NS
+MX
+
+Alias to another name
+Authoritative name server for a zone
+Mail exchange (with priority)
+
+TXT
+PTR
+
+Arbitrary text (SPF, DKIM, verification)
+Reverse lookup (IP → name)
+
+SOA
+
+Start of authority (zone metadata)
+
+example.com. A 93.184.216.34
+example.com. AAAA
+2606:2800:220:1::1
+www CNAME example.com.
+example.com. NS ns1.example.com.
+example.com. MX 10
+mail.example.com.
+TXT "v=spf1 -all"
+34.216.184.93.in-addr.arpa. PTR
+example.com.
+—
+
+17.2
+
+MX Records and Mail Routing
+
+When you send mail to user@example.com, your mail server (MTA) does not look up example.com’s
+A record. Instead it queries the MX record, which says: “mail for this domain goes to mail.example.com”
+— and mail.example.com then resolves via A record.
+Format: <domain> MX <priority> <mailserver>. Multiple MX records with different priorities
+allow failover; lower number = higher priority.
+Example:
+example.com.
+example.com.
+
+MX
+MX
+
+10
+20
+
+mail1.example.com.
+mail2.example.com.
+
+; primary
+; backup
+
+If mail1 is down, the sending MTA tries mail2.
+
+17.3
+
+DNS Transport
+
+UDP port 53 by default (low overhead). Falls back to TCP port 53 when (a) the response is too big
+(>512 B without EDNS0), or (b) for AXFR/zone transfers.
+Self-Test — DNS & MX
+Q1. Why is DNS hierarchical?
+Ans: A flat namespace would require a single global database — no scalability, no autonomy,
+single point of failure. Hierarchy delegates authority and lets each subtree manage itself.
+Q2. What’s the difference between an A record and an MX record for the same domain?
+Ans: A maps the name to an IP for general use (web, etc.). MX specifies which host receives
+email for that domain — can be a totally different server.
+Q3 (Case). You change your website to a new IP but old caches haven’t expired. What can
+users do?
+Ans: Wait for TTL expiry, or flush local DNS caches (ipconfig /flushdns, sudo dscacheutil
+-flushcache, etc.). Better: drop TTL low (∼60s) before the migration.
+Q4. Why can’t a CNAME coexist with other records (e.g., MX) for the same name?
+Ans: A CNAME means “this name is an alias for that name — look there for everything”.
+So mixing it with same-label other records creates ambiguity. Hence the apex of a domain
+(example.com.) cannot be a CNAME (it has SOA + NS records mandatorily).
+
+Computer Networks — Final Exam Notes
+
+Page 30
+
+18
+
+ICMP (Internet Control Message Protocol)
+
+18.1
+
+Purpose
+
+IP itself is best-effort: no error reporting, no diagnostics. ICMP (RFC 792, IP protocol number
+1) is the network layer’s signaling channel: routers and hosts use it to report errors and probe the
+network.
+
+18.2
+
+Common ICMP Messages
+
+Type
+
+Name
+
+Used by / when
+
+0
+3
+
+Echo Reply
+Destination Unreachable
+
+5
+8
+11
+12
+
+Redirect
+Echo Request
+Time Exceeded
+Parameter Problem
+
+Reply to ping
+“Net/host/port unreachable”, “Frag needed but DF set” (PMTUD)
+Router suggests a better next hop
+Ping
+TTL hit 0; used by traceroute
+Bad header field
+
+18.3
+
+Ping
+
+Sends an ICMP Echo Request (type 8) to a target. Target replies with Echo Reply (type 0).
+Round-trip time = ping latency. Loss % = unanswered Echo Requests / total.
+
+18.4
+
+Traceroute
+
+A clever hack on TTL.
+1. Send a packet with TTL = 1. The first router decrements to 0, drops it, and sends back an ICMP
+Time Exceeded. You learn the first hop.
+2. Send TTL = 2. The second router replies. And so on.
+3. Stop when the destination itself replies (with a Port Unreachable, since traceroute typically
+targets a high UDP port that’s closed).
+
+19
+
+DHCP (Dynamic Host Configuration Protocol)
+
+19.1
+
+Purpose
+
+On boot, a host knows its MAC but typically nothing else — no IP, no subnet mask, no default
+gateway, no DNS server. DHCP lets it acquire all of these from a server on the LAN.
+
+19.2
+
+The DORA Handshake
+Client 1
+
+. DISCOV
+ER (broa
+
+DHCP Server
+
+dcast)
+se=T )
+a
+le
+,
+R (IP=x
+
+. OFFE
+3. R2E
+QUEST (b
+road
+
+cast: I wa
+nt x)
+rmed)
+fi
+n
+o
+(c
+K
+4. AC
+
+Computer Networks — Final Exam Notes
+
+Page 31
+
+1. DISCOVER — client broadcasts (src 0.0.0.0, dst 255.255.255.255) on UDP 67/68 looking
+for any DHCP server.
+2. OFFER — one or more servers reply with a candidate IP, mask, gateway, DNS, lease time.
+3. REQUEST — client broadcasts (so other servers know they were not chosen) the offer it accepts.
+4. ACK — chosen server commits the lease.
+
+19.3
+
+Lease Renewal
+
+At T1 = 50% of lease, client unicasts a REQUEST to the original server to renew. If denied or no
+reply by T2 = 87.5%, broadcasts to any server. If still nothing by lease expiry, releases the IP.
+
+19.4
+
+DHCP Relay
+
+DHCP messages are normally LAN-broadcast; routers don’t forward broadcasts. To allow a single
+DHCP server for many subnets, configure a DHCP Relay Agent on each subnet’s router; it
+converts broadcasts to unicasts to the central server (and vice versa).
+
+20
+
+Autonomous Systems and BGP
+
+20.1
+
+Autonomous System (AS)
+
+A set of routers under a single administrative authority running a unified routing policy. Each AS is
+identified by an ASN (16- or 32-bit). Examples: AS15169 (Google), AS32934 (Facebook), AS9498
+(Bharti Airtel).
+The Internet has ∼100,000 ASes; routing scales by treating routing within an AS (IGP — OSPF,
+IS-IS, RIP) separately from routing between ASes (EGP — BGP).
+
+20.2
+
+BGP (Border Gateway Protocol, RFC 4271)
+
+The single inter-domain routing protocol of the Internet. Runs over TCP port 179. Path-vector
+protocol: each route is an entire AS-path, not just a distance metric.
+Why path-vector?
+ Loop avoidance: an AS rejects any route whose AS-path already contains its own ASN.
+ Policy: ASes pick routes based on commercial relationships, not just length. Distance-vector or
+link-state are too rigid.
+
+eBGP vs iBGP
+ eBGP (External BGP): between routers in different ASes. Sets up at AS borders.
+ iBGP (Internal BGP): between routers within the same AS. Used to propagate externally-learned
+routes throughout the AS so all border routers know the same exits.
+
+BGP Path Attributes (selected)
+ AS PATH: list of ASes traversed.
+ NEXT HOP: IP of the next-hop router.
+ LOCAL PREF: (iBGP only) preference value to influence outbound choice.
+ MED (Multi-Exit Discriminator): hint to a neighboring AS about preferred entry.
+ ORIGIN: how the route was learned (IGP, EGP, incomplete).
+
+Computer Networks — Final Exam Notes
+
+Page 32
+
+BGP Decision Process (Simplified)
+For each prefix, among all routes received:
+1. Highest LOCAL PREF wins.
+2. Else shortest AS PATH.
+3. Else lowest ORIGIN (IGP < EGP < Incomplete).
+4. Else lowest MED (only if same neighbor AS).
+5. Else prefer eBGP over iBGP.
+6. Else lowest IGP cost to NEXT HOP.
+7. Else lowest router ID (tiebreaker).
+Why BGP is Hard
+ Slow convergence: route changes can ripple for minutes.
+ Trust: BGP has historically taken any announcement at face value, leading to BGP hijacks
+(e.g., Pakistan announcing YouTube’s prefix in 2008 took it offline globally). RPKI / ROA signing
+is an ongoing fix.
+ Policy gymnastics: complex tier-1/2/3 / customer / peer / provider relationships.
+
+20.3
+
+Comparative: IGP vs EGP
+IGP (OSPF, RIP)
+
+EGP (BGP)
+
+Scope
+
+Within an AS
+
+Between ASes
+
+Goal
+
+Find the shortest / fastest path
+
+Enforce policy; reachability
+
+Metric
+
+Cost / hops
+
+AS-path + attributes
+
+Trust assumption
+
+Same admin domain
+
+Mutually distrusting
+
+Self-Test — AS & BGP
+Q1. Why does BGP run over TCP, while OSPF runs over IP directly?
+Ans: BGP’s session is long-lived between two specific routers, often many hops apart; needs
+reliability, ordering, flow control — TCP gives that for free. OSPF is designed for direct link
+neighbors, can use multicast and its own retransmission.
+Q2. How does BGP avoid routing loops without computing distances?
+Ans: The AS PATH is explicit. Any AS sees its own ASN already in a path it receives and
+rejects the route.
+Q3 (Case). Your AS has two upstream providers. You want most outbound traffic to go via
+Provider A. How?
+Ans: Set higher LOCAL PREF on routes received from Provider A.
+
+21
+
+HTTP and Proxy Servers
+
+21.1
+
+HTTP (HyperText Transfer Protocol)
+
+Application-layer request/response protocol over TCP (port 80, 443 for HTTPS). Stateless by design:
+each request is independent (state is added back via cookies, sessions, etc.).
+Request Format
+GET /index.html HTTP/1.1
+Host: example.com
+User-Agent: Mozilla/5.0
+
+Computer Networks — Final Exam Notes
+
+Page 33
+
+Accept: text/html
+Response Format
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1234
+<html>...</html>
+Methods
+GET (retrieve, idempotent), POST (submit), PUT (replace), DELETE, HEAD (headers only), OPTIONS
+(capabilities).
+Status Codes
+ 1xx Informational; 2xx Success (200 OK, 201 Created, 204 No Content);
+ 3xx Redirection (301 Moved Permanently, 304 Not Modified);
+ 4xx Client error (400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found);
+ 5xx Server error (500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable).
+
+HTTP/1.0 vs 1.1 vs 2 vs 3
+Version
+
+Notable additions
+
+HTTP/1.0
+HTTP/1.1
+
+Non-persistent: a new TCP connection per object. Slow (RTT + slow-start each time).
+Persistent connections (keep-alive), pipelining (limited), Host header (virtual hosting),
+chunked transfer encoding.
+Binary framing, multiplexing many streams over one TCP, header compression
+(HPACK), server push.
+Runs over QUIC (UDP) instead of TCP — avoids head-of-line blocking, faster handshake.
+
+HTTP/2
+HTTP/3
+
+21.2
+
+Proxy Server
+
+An intermediary that sits between client and origin server.
+ Forward proxy: on the client side. Used for caching, content filtering (school/corporate firewalls), anonymizing the client.
+ Reverse proxy: on the server side. Used for load balancing, TLS termination, caching, DDoS
+protection (e.g., Nginx, Cloudflare).
+ Caching proxy: returns cached responses for repeat requests if not stale (governed by Cache-Control,
+Expires, ETag/If-None-Match).
+
+Cache Hit Rate Math
+Let h = cache hit rate; Tp = avg time to fetch from proxy; To = avg time to fetch from origin.
+Average response time:
+T = h · Tp + (1 − h) · To
+With h = 0.4, Tp = 5 ms, To = 200 ms: T = 0.4(5) + 0.6(200) = 122 ms vs 200 ms uncached.
+
+Computer Networks — Final Exam Notes
+
+22
+
+Page 34
+
+Shortcomings of IPv4
+
+Despite its longevity, IPv4 has accumulated several serious limitations that motivated the design of
+IPv6.
+ Address exhaustion. Only 232 ≈ 4.3 × 109 addresses — already insufficient for the global
+Internet. IANA allocated its last /8 in 2011; RIRs ran out shortly after.
+ NAT proliferation. The workaround (NAT) breaks the end-to-end principle, complicates peerto-peer apps, and creates state in the network. Transitions like STUN/TURN/ICE add complexity.
+ Header complexity. The IPv4 header has 13 fields with variable length (Options), making fast
+hardware processing harder. Many fields (Identification, Flags, Fragment Offset) exist only for
+fragmentation.
+ Router-side fragmentation. Routers must fragment packets when MTU is exceeded — expensive, and reassembly happens only at destination, opening DoS possibilities.
+ No built-in security. IPsec was retrofitted; not all IPv4 stacks support it natively.
+ No flow labeling for QoS. The Type-of-Service / DSCP field is repurposed and limited; no
+native flow concept for routers.
+ Inefficient broadcast. ARP and many discovery protocols rely on broadcasts that wake every
+host on the LAN.
+ Manual or DHCP-only configuration. No native plug-and-play; DHCP is required for most
+automatic addressing.
+ Checksum at every hop. The header checksum must be recomputed at every router (because
+TTL changes), wasting cycles.
+
+23
+
+IPv6 (Internet Protocol version 6, RFC 8200)
+
+IPv6 was designed to replace IPv4 with a vastly larger address space, a streamlined header, and
+built-in support for autoconfiguration, security, and extensions.
+
+23.1
+
+Address Space and Notation
+
+IPv6 addresses are 128 bits long — about 3.4 × 1038 addresses — written as eight groups of 4 hex
+digits separated by colons:
+2001:0db8:85a3:0000:0000:8a2e:0370:7334
+Compression rules:
+ Leading zeros within a group may be omitted: 0db8 → db8.
+ One run of consecutive all-zero groups may be replaced by :: exactly once per address.
+ Example: 2001:db8:0:0:0:0:0:1 → 2001:db8::1.
+
+Computer Networks — Final Exam Notes
+
+23.2
+
+Page 35
+
+IPv6 Address Types
+
+Type
+
+Prefix
+
+Purpose
+
+Global Unicast
+
+2000::/3
+
+Globally routable; analogous to public IPv4.
+
+Link-Local
+
+fe80::/10
+
+Auto-assigned per interface; valid only on local link;
+used by NDP.
+
+Unique Local (ULA)
+
+fc00::/7
+
+Private, non-routable on Internet (analogous to RFC
+1918).
+
+Multicast
+
+ff00::/8
+
+Group communication; replaces IPv4 broadcast.
+
+Anycast
+
+—
+
+Shared by multiple interfaces; nearest one receives the
+packet (used for DNS root, CDNs).
+
+Loopback
+
+::1/128
+
+Localhost.
+
+Unspecified
+
+::/128
+
+Source address before assignment.
+
+IPv6 has no broadcast. Its role is taken by well-known multicast groups (e.g., ff02::1 = allnodes on link, ff02::2 = all-routers).
+
+23.3
+
+IPv6 Packet Structure
+
+The fixed header is exactly 40 bytes — much simpler than IPv4.
+32 bits
+0
+
+Ver (4) Traffic Class (8)
+Payload Length (16)
+
+Flow Label (20)
+Next Header (8)
+
+31
+
+Hop Limit (8)
+
+Source Address (128 bits)
+
+Destination Address (128 bits)
+
+Field meanings:
+ Version (4): 6.
+ Traffic Class (8): DSCP-equivalent; QoS marking.
+ Flow Label (20): identifies a flow so routers can keep packets of the same flow on the same path
+(load-balancing without inspecting L4).
+ Payload Length (16): length of the payload (excluding the 40-byte header).
+ Next Header (8): type of the next header — either an upper-layer protocol (TCP=6, UDP=17,
+ICMPv6=58) or an IPv6 extension header.
+ Hop Limit (8): replaces TTL; decremented at each router.
+ Source / Destination (128 each): addresses.
+
+Notably absent compared to IPv4: header checksum, fragmentation fields, IHL, options. Options
+moved to extension headers.
+
+23.4
+
+Extension Headers
+
+IPv6 chains optional headers between the fixed header and the upper-layer payload. Each header
+has its own Next Header field forming a linked list.
+
+Computer Networks — Final Exam Notes
+
+Page 36
+
+Extension Header
+
+NH value
+
+Purpose
+
+Hop-by-Hop Options
+Routing
+Fragment
+
+0
+43
+44
+
+Authentication (AH)
+Encapsulating Security Payload (ESP)
+Destination Options
+No Next Header
+
+51
+50
+
+Examined by every router (e.g., jumbogram, router alert).
+Source routing; specifies intermediate nodes.
+Used only by source for fragmentation (routers never fragment
+in IPv6).
+IPsec authentication and integrity.
+IPsec encryption.
+
+60
+59
+
+Examined only by destination.
+Marks end of chain.
+
+Order matters: the recommended order is Hop-by-Hop → Destination → Routing → Fragment
+→ AH → ESP → Destination → upper-layer.
+
+23.5
+
+Network Management: Address Configuration Modes
+
+IPv6 supports three modes of host address acquisition. The choice is signaled by the M (Managed)
+and O (Other) flags in the Router Advertisement (RA).
+Mode
+
+M / O
+flags
+
+Behaviour
+
+Manual / Static
+
+N/A
+
+Address typed by admin. Used for routers, servers, infrastructure.
+
+Stateless Autoconfig
+(SLAAC)
+
+M=0,
+O=0
+
+Host learns prefix from RA, generates Interface ID itself (EUI-64
+from MAC, or random per RFC 7217), no server needed.
+
+Semi-autonomous
+
+M=0,
+O=1
+
+SLAAC for the address, but DHCPv6 used for “other” info (DNS
+servers, NTP, domain name).
+
+Stateful (DHCPv6)
+
+M=1,
+O=1
+
+Full DHCPv6 — server assigns addresses and other parameters,
+like IPv4 DHCP.
+
+SLAAC steps:
+1. Host generates a link-local address (fe80::/64 + Interface ID) on boot.
+2. Performs Duplicate Address Detection (DAD) by sending Neighbor Solicitation for that address.
+3. Sends Router Solicitation (RS) to ff02::2.
+4. Receives Router Advertisement (RA) carrying prefix(es), default gateway, M/O flags.
+5. Combines prefix with Interface ID to form a global unicast address; performs DAD again.
+
+23.6
+
+ICMPv6 (RFC 4443)
+
+ICMPv6 is far more central than ICMPv4 — it absorbs the roles of ARP, IGMP, and Router
+Discovery. Identified by Next Header = 58.
+
+Computer Networks — Final Exam Notes
+
+Message
+
+Type
+
+Page 37
+
+Role
+
+Destination Unreachable
+Packet Too Big
+
+1
+2
+
+Time Exceeded
+Parameter Problem
+Echo Request / Reply
+Multicast
+Listener
+Query/Report/Done
+Router Solicitation / Advertisement
+Neighbor Solicitation / Advertisement
+Redirect
+
+3
+4
+128 / 129
+130–132
+
+Cannot deliver packet.
+MTU smaller than packet — used for Path MTU Discovery.
+Hop Limit reached zero (used by traceroute).
+Bad header field.
+Ping.
+Replaces IGMP.
+
+133 / 134
+
+Router discovery; carries M/O flags and prefixes.
+
+135 / 136
+
+Replaces ARP; also DAD.
+
+137
+
+Better next-hop notification.
+
+23.7
+
+Neighbor Discovery Protocol (NDP, RFC 4861)
+
+NDP is the umbrella term for ICMPv6 messages 133–137. It replaces IPv4’s ARP, ICMP Router
+Discovery, and ICMP Redirect.
+ Router Solicitation (RS, 133): host asks routers to identify themselves — sent to ff02::2
+(all-routers).
+ Router Advertisement (RA, 134): router announces itself periodically and in response to RS
+— carries prefixes, MTU, M/O flags, lifetime.
+ Neighbor Solicitation (NS, 135): “who has IPv6 address X?” — sent to a solicited-node
+multicast address (ff02::1:ff + last 24 bits of target), not a broadcast. Replaces ARP request.
+ Neighbor Advertisement (NA, 136): reply with link-layer address. Replaces ARP reply.
+Also used unsolicited to announce a change.
+ Redirect (137): router tells host of a better first hop on the same link.
+
+Why NS uses solicited-node multicast not broadcast: only nodes whose addresses share the
+last 24 bits join that group, so far fewer hosts are interrupted than with ARP broadcast — a key
+efficiency gain.
+Duplicate Address Detection (DAD): before using a new address, a host sends NS for its own
+tentative address. If anyone replies with NA, the address is in use and must not be claimed.
+
+Computer Networks — Final Exam Notes
+
+23.8
+
+Page 38
+
+IPv4 vs IPv6 Comparison
+
+Feature
+
+IPv4
+
+IPv6
+
+Address length
+
+32 bits (≈ 4.3 × 109 )
+
+128 bits (≈ 3.4 × 1038 )
+
+Notation
+
+Dotted decimal (192.0.2.1)
+
+Colon hex (2001:db8::1)
+
+Header size
+
+20–60 B (variable)
+
+40 B (fixed)
+
+Header checksum
+
+Yes (recomputed every hop)
+
+No (relies on L2/L4)
+
+Yes
+
+No — only by source; uses Path
+MTU Discovery
+
+Options
+
+In-header
+
+Extension headers (chained)
+
+Address resolution
+
+ARP (broadcast)
+
+NDP / NS-NA (solicited-node multicast)
+
+Auto configuration
+
+DHCP only
+
+SLAAC, DHCPv6, or both
+
+Broadcast
+
+Yes
+
+No — multicast only
+
+Security
+
+IPsec optional
+
+IPsec mandatory in spec (in practice
+optional)
+
+QoS marking
+
+DSCP/ToS
+
+Traffic Class + Flow Label
+
+Min MTU
+
+576 B
+
+1280 B
+
+Private addresses
+
+10/8, 172.16/12, 192.168/16
+
+ULA (fc00::/7)
+
+NAT required?
+
+Almost always
+
+No — enough addresses
+
+Fragmentation
+router
+
+23.9
+
+by
+
+Practice Questions
+
+Practice
+Practice Q1 (Conceptual). Why does IPv6 remove the header checksum field, and what assumption does this make about lower and higher layers?
+Q2 (Conceptual). Explain why IPv6 routers do not fragment packets. What replaces hop-byhop fragmentation and how does the source learn the right size?
+Q3 (Numerical). Compress the IPv6 address 2001:0db8:0000:0000:0001:0000:0000:0001
+using the standard rules. Show your working.
+Q4 (Conceptual). Compare ARP and NDP-Neighbor-Solicitation in three respects: addressing
+used (broadcast vs multicast), security (spoofing), and protocol stack location.
+Q5 (Case-based). A laptop joins a new IPv6 network. Walk through the messages exchanged
+— starting from the link-local address generation, through DAD, RS/RA, and final global address acquisition — assuming the network uses SLAAC with M=0, O=1.
+Q6 (Conceptual). The RA flags M=1, O=1 mean what for host configuration? Contrast with
+M=0, O=1 and M=0, O=0.
+Answer sketches
+ A1. Removed because (a) Ethernet/802.11 already check L2 integrity, and (b) TCP/UDP have
+their own checksums covering a pseudo-header that includes the IPv6 source/dest. Recomputing
+per hop wastes router cycles for negligible benefit.
+ A2. Each hop fragmenting is expensive and creates DoS vectors. Instead the source runs Path
+MTU Discovery: send a packet, get back ICMPv6 “Packet Too Big” carrying the next-hop MTU,
+lower the size, repeat until it gets through. Min MTU is 1280 B so this always converges.
+ A3. The longest run of zero groups is positions 3, 4 and 6, 7 — only one run can be ::, pick the
+longer (or earlier if tied). Result: 2001:db8::1:0:0:1.
+
+Computer Networks — Final Exam Notes
+
+Page 39
+
+ A4. ARP is L2.5, no auth, broadcasts to whole subnet. NDP NS is ICMPv6 (L3), uses solicitednode multicast (only ∼1 host wakes), has optional Secure Neighbor Discovery (SEND) using
+RSA-signed messages.
+ A5. (1) Generate fe80::+IID. (2) DAD via NS to solicited-node multicast for that link-local.
+(3) No reply ⇒ assign link-local. (4) Send RS to ff02::2. (5) Receive RA carrying global prefix,
+M=0, O=1. (6) Form global address = prefix + IID. (7) DAD on global address. (8) Use DHCPv6
+information-request to pull DNS/NTP (because O=1).
+ A6. M=1, O=1 ⇒ stateful DHCPv6 for both address and other info. M=0, O=1 ⇒ SLAAC for
+address, DHCPv6 only for “other” (DNS, etc.). M=0, O=0 ⇒ pure SLAAC, all info from RA.
+
+24
+
+Master Summary Table
+
+A single-glance reference covering every topic in this guide. Use it for last-minute revision.
+Topic
+
+What it is
+
+What it does / key fact
+
+Physical Layer — Line Encoding
+NRZ
+NRZI
+Manchester (IEEE)
+Differential Manchester
+
+Two-level signal: 0 = low, 1 =
+high
+Transition on 1, none on 0
+Mid-bit transition: 1 = lo→hi,
+0 = hi→lo
+Always mid-bit transition; bit
+value from start-of-bit transition presence
+
+Simple but loses sync on long runs; no self-clocking.
+Differential; immune to polarity inversion.
+Self-clocking; doubles bandwidth (used in 10BASE-T).
+Used in Token Ring; robust to inversion.
+
+Medium Access Control
+Pure ALOHA
+Slotted ALOHA
+CSMA/CD
+CSMA/CA
+Hidden Node Problem
+
+Transmit whenever ready
+Transmit only at slot boundaries
+Listen-before-talk + collision
+detection
+Avoidance via DIFS/SIFS waits
++ RTS/CTS
+Two stations can’t hear each
+other but both reach AP
+
+Throughput S = Ge−2G , max 18.4% at G = 0.5.
+S = Ge−G , max 36.8% at G = 1.
+
+1 extra bit ensuring even/odd 1count
+Row + column parity over a
+block
+16-bit one’s-complement sum,
+complemented
+
+Detects odd # of bit errors only.
+
+Insert ESC (0x7D) before
+flag/ESC bytes
+Insert 0 after every five 1’s
+
+Allows arbitrary 0x7E in payload.
+
+Wired Ethernet; uses Binary Exp. Backoff; min frame 64
+B.
+Wi-Fi (802.11); ACK every frame; NAV for virtual carrier.
+Solved by RTS/CTS handshake using NAV duration.
+
+Error Detection
+Parity
+2D Parity / LRC
+Internet Checksum
+
+Detects all 1-, 2-, 3-bit errors; corrects single-bit.
+Used in IP/TCP/UDP; weak vs reorder/burst.
+
+Framing
+Byte stuffing (PPP)
+Bit stuffing (HDLC)
+
+Flag 01111110 stays unique.
+
+Layer 2 Devices
+Repeater
+Hub
+Bridge / Switch
+
+Layer 1 amplifier
+Multi-port repeater
+Layer 2; learns MACs into table
+
+Extends a single collision domain.
+One collision domain; deprecated.
+Each port = own collision domain; broadcasts flood.
+continued on next page
+
+Computer Networks — Final Exam Notes
+
+Page 40
+
+Topic
+
+What it is
+
+What it does / key fact
+
+Ethernet frame
+
+Preamble + SFD + Dst + Src
++ Type/Len + Payload + FCS
+
+Min 64 B (incl. header), max 1518 B.
+
+48-bit L2; OUI(24) + NIC(24)
+“Who has IP X?” L2 broadcast
+MAC → IP (legacy)
+32-bit network+host
+10/8, 172.16/12, 192.168/16
+/n prefix length notation
+Rewrites IP & port at gateway
+
+I/G bit, U/L bit; locally unique.
+Resolves IPv4 → MAC; cached.
+Replaced by BOOTP/DHCP.
+Classful (A/B/C); now CIDR.
+RFC 1918, non-routable on Internet.
+Aggregation; longest-prefix-match routing.
+Lets many private hosts share one public IP.
+
+IPv4 packet
+
+20–60 B header + payload
+
+Fragmentation (v4)
+ICMP
+Dijkstra
+Bellman-Ford
+Split horizon / poison reverse
+
+Split if ¿ MTU at any router
+Control & diagnostic messages
+Centralized shortest-path
+Distributed distance-vector
+Avoid re-advertising routes
+back to source
+
+Fields: Ver, IHL, TOS, TL, ID, Flags, FO, TTL, Proto,
+Checksum, Src, Dst, Options.
+Reassembled at destination using ID + Offset + MF.
+Used by ping (Echo) and traceroute (TTL exceeded).
+Needs full topology; O(V 2 ) or O(E log V ).
+Tolerates partial info; suffers count-to-infinity.
+Mitigates loops in DV.
+
+Addressing
+MAC address
+ARP
+RARP
+IPv4 address
+Private IPs
+CIDR
+NAT / NAPT
+Network Layer
+
+Transport Layer
+UDP
+
+Unreliable datagram
+
+TCP
+Stop-and-Wait
+Go-Back-N
+Selective Repeat
+Flow control (rwnd)
+Silly Window Syndrome
+Congestion control
+
+Reliable,
+byte-stream,
+connection-oriented
+Send 1, wait for ACK
+Window N, cumulative ACK
+Window N, individual ACK
+Receiver-advertised window
+Many tiny segments
+Sender’s cwnd
+
+Tahoe vs Reno
+Karn / Jacobson RTT
+Delayed ACK
+Fast Retransmit
+
+Reaction to 3-dup-ACK
+EWMA estimator
+Wait ≤ 500 ms / 2 segs
+Resend on 3 dup ACKs
+
+8-B header; checksum optional in v4, mandatory in v6;
+uses pseudo-header.
+3-way handshake, seq/ack, sliding window, congestion
+control.
+Efficiency η = 1/(1 + 2a), a = prop/trans.
+Receiver discards out-of-order; sender resends from lost.
+Receiver buffers; only lost frame resent; seq space ≥ 2N .
+Stops sender from overflowing receive buffer.
+Fixed by Clark (rcvr) + Nagle (sndr).
+Slow Start, Cong.
+Avoidance, Fast Retransmit/Recovery.
+Tahoe → slow start; Reno → fast recovery.
+SRTT, RTTVAR; RTO = SRTT + 4·RTTVAR.
+Fewer ACKs; pairs with Nagle.
+Avoids waiting for RTO.
+
+Application Layer / Services
+DNS
+MX records
+DHCP
+
+Hierarchical name → IP lookup
+Mail exchanger for a domain
+Auto IP configuration
+
+HTTP
+
+Stateless request/response
+
+Proxy server
+
+Intermediary client/server
+
+UDP 53; iterative + recursive; TTL caching.
+Lower priority = preferred.
+DORA: Discover→Offer→Request→Ack; T1/T2 renewal.
+1.0 non-persistent; 1.1 keep-alive; 2 multiplexed; 3 over
+QUIC/UDP.
+Forward, reverse, caching variants.
+
+Routing Architecture
+Autonomous
+(AS)
+BGP
+IGP vs EGP
+
+System
+
+Network under one admin policy
+Inter-AS path-vector protocol
+Within vs between ASes
+
+Identified by ASN.
+TCP 179; attributes: AS PATH, NEXT HOP, LOCAL PREF, MED.
+IGP = OSPF/RIP; EGP = BGP.
+continued on next page
+
+Computer Networks — Final Exam Notes
+
+Topic
+
+Page 41
+
+What it is
+
+What it does / key fact
+
+128-bit, hex, :: compression
+40 B fixed
+Chained via Next Header field
+Stateless autoconfig
+Stateful or info-only
+Combines ICMP + ARP +
+IGMP
+NS/NA/RS/RA/Redirect
+Duplicate Address Detection
+Path MTU Discovery via
+ICMPv6 “Packet Too Big”
+
+≈ 3.4 × 1038 addresses.
+No checksum, no fragmentation fields, has Flow Label.
+Hop-by-Hop, Routing, Fragment, AH, ESP, Dest.
+Host builds address from RA prefix + IID; no server.
+M=1 stateful; O=1 only-other-info.
+Type 58; types 128–137 etc.
+
+IPv6
+IPv6 address
+IPv6 header
+Extension headers
+SLAAC
+DHCPv6
+ICMPv6
+NDP
+DAD
+PMTUD (v6)
+
+Replaces ARP; uses solicited-node multicast.
+NS to own tentative address before use.
+Source-only fragmentation.
+
+End of notes — best of luck in the exam.
+
+

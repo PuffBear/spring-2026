@@ -1,0 +1,1876 @@
+\documentclass[10pt,a4paper]{article}
+
+% ===== Packages =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pifont}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,calc,decorations.pathreplacing,patterns,fit,backgrounds}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{caption}
+
+% ===== Hyperref =====
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!60!black,
+  pdftitle={Computer Networks - Comprehensive Study Notes}
+}
+
+% ===== Colors =====
+\definecolor{primary}{RGB}{30,60,120}
+\definecolor{secondary}{RGB}{180,40,40}
+\definecolor{accent}{RGB}{40,120,60}
+\definecolor{lightbg}{RGB}{245,245,250}
+\definecolor{boxbg}{RGB}{235,242,250}
+\definecolor{warnbg}{RGB}{255,243,224}
+\definecolor{exambg}{RGB}{232,245,233}
+\definecolor{darkblue}{RGB}{20,40,90}
+\definecolor{darkred}{RGB}{140,20,20}
+\definecolor{darkgreen}{RGB}{20,90,40}
+
+% ===== Section formatting =====
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection}{0.6em}{}[\vspace{-0.4em}\hrule height 1.2pt\vspace{0.2em}]
+\titleformat{\subsection}{\large\bfseries\color{darkblue}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{darkred}}{\thesubsubsection}{0.4em}{}
+
+% ===== Custom boxes =====
+\newtcolorbox{conceptbox}{
+  enhanced, breakable, colback=boxbg, colframe=primary,
+  boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title=\textbf{Core Concept}, fonttitle=\bfseries\color{white},
+  colbacktitle=primary, attach boxed title to top left={xshift=4pt,yshift=-2pt},
+  boxed title style={colback=primary, arc=2pt}
+}
+
+\newtcolorbox{compbox}{
+  enhanced, breakable, colback=lightbg, colframe=darkblue,
+  boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title=\textbf{Comparative Analysis}, fonttitle=\bfseries\color{white},
+  colbacktitle=darkblue, attach boxed title to top left={xshift=4pt,yshift=-2pt}
+}
+
+\newtcolorbox{exambox}{
+  enhanced, breakable, colback=exambg, colframe=accent,
+  boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title=\textbf{Practice Questions \& Numericals}, fonttitle=\bfseries\color{white},
+  colbacktitle=accent, attach boxed title to top left={xshift=4pt,yshift=-2pt}
+}
+
+\newtcolorbox{walkbox}{
+  enhanced, breakable, colback=warnbg, colframe=orange!80!black,
+  boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title=\textbf{Step-by-Step Walkthrough}, fonttitle=\bfseries\color{white},
+  colbacktitle=orange!80!black, attach boxed title to top left={xshift=4pt,yshift=-2pt}
+}
+
+\newtcolorbox{notebox}{
+  colback=yellow!10, colframe=yellow!50!black, boxrule=0.5pt,
+  arc=1pt, left=5pt, right=5pt, top=3pt, bottom=3pt
+}
+
+% ===== Header / Footer =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Computer Networks}
+\fancyhead[R]{\small\itshape Comprehensive Study Notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== Math shortcuts =====
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bps}{\,\text{bps}}
+
+\title{\vspace{-1cm}\Huge\bfseries\color{primary}Computer Networks \\[0.2em]\Large Comprehensive Study Notes \\[0.5em] \large\normalfont\color{darkred} Final Exam Preparation}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5cm}
+
+\begin{center}
+\begin{tcolorbox}[colback=boxbg,colframe=primary,width=0.85\textwidth,arc=3pt]
+\centering\textbf{How to use this document:} Each topic is structured as \textbf{Core Concept} $\rightarrow$ \textbf{Walkthrough/Diagram} $\rightarrow$ \textbf{Comparative Analysis} (where applicable) $\rightarrow$ \textbf{Practice Questions}. A consolidated summary table appears at the end (Section~\ref{sec:summary}).
+\end{tcolorbox}
+\end{center}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Physical Layer: Line Encoding Schemes}
+% =====================================================================
+
+Line encoding converts a stream of bits into a digital signal that can be transmitted over a wire. The choice of encoding affects \textbf{clock recovery} (can the receiver synchronize?), \textbf{DC balance} (does the average voltage drift?), and \textbf{bandwidth efficiency}.
+
+\subsection{NRZ (Non-Return-to-Zero)}
+
+\begin{conceptbox}
+NRZ is the simplest scheme: a logical \textbf{1} is one voltage level (e.g., $+V$) and a logical \textbf{0} is another (e.g., $0$ or $-V$). The signal does \emph{not} return to zero between bits — it stays at the level for the entire bit period $T_b$.
+
+\textbf{Variants:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{NRZ-L (Level):} 1 = high, 0 = low (absolute levels).
+  \item \textbf{NRZ-Unipolar:} 1 = $+V$, 0 = $0$ V.
+  \item \textbf{NRZ-Polar (Bipolar):} 1 = $+V$, 0 = $-V$.
+\end{itemize}
+
+\textbf{Problems:}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{No self-clocking:} A long run of 0s or 1s gives a flat line; the receiver loses bit boundaries.
+  \item \textbf{DC bias:} A long run of 1s causes the average voltage to drift, which is bad for AC-coupled links and transformers.
+\end{enumerate}
+\end{conceptbox}
+
+\subsection{NRZI (Non-Return-to-Zero Inverted)}
+
+\begin{conceptbox}
+NRZI encodes by \textbf{transitions}, not levels:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{1} $\rightarrow$ \emph{transition} at the start of the bit period (signal flips).
+  \item \textbf{0} $\rightarrow$ \emph{no transition} (signal stays the same).
+\end{itemize}
+\textbf{Improvement over NRZ:} A long run of 1s now produces continuous transitions $\rightarrow$ helps clock recovery. But a long run of 0s is still a flat line $\rightarrow$ still problematic. \emph{USB and FDDI use NRZI combined with bit-stuffing or 4B/5B coding to break up long runs of 0s.}
+\end{conceptbox}
+
+\subsection{Manchester Encoding}
+
+\begin{conceptbox}
+Manchester guarantees a transition \emph{in the middle of every bit period}. It is a \textbf{combination} of a clock signal and the data via XOR. The IEEE 802.3 (classic Ethernet) convention is:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{0} $\rightarrow$ \textbf{high-to-low} transition in middle of bit.
+  \item \textbf{1} $\rightarrow$ \textbf{low-to-high} transition in middle of bit.
+\end{itemize}
+\textbf{(Note: G.E.\ Thomas convention is the opposite — always check what the question specifies.)}
+
+\textbf{Properties:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Self-clocking:} Mid-bit transition every bit time — receiver can always recover the clock.
+  \item \textbf{DC-balanced:} Each bit has equal high and low time $\rightarrow$ average voltage = 0.
+  \item \textbf{Cost:} Requires \textbf{twice the bandwidth} of NRZ (the signal has at most $2/T_b$ transitions per second, so bandwidth $\geq 1/T_b$ Hz vs.\ $1/(2T_b)$ Hz for NRZ).
+\end{itemize}
+\end{conceptbox}
+
+\subsection{Differential Manchester Encoding}
+
+\begin{conceptbox}
+Like Manchester, there is \emph{always} a mid-bit transition (for clocking). But the data is encoded by what happens at the \textbf{start} of the bit:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{0} $\rightarrow$ \emph{transition} at the start of the bit (in addition to the mandatory mid-bit transition).
+  \item \textbf{1} $\rightarrow$ \emph{no transition} at the start of the bit.
+\end{itemize}
+\textbf{Why differential is better:} It is \textbf{polarity-insensitive}. If the wires are accidentally swapped (twisted-pair cabling), Manchester would invert all bits, but Differential Manchester still decodes correctly because we look at \emph{change}, not absolute level. Used in IEEE 802.5 (Token Ring).
+\end{conceptbox}
+
+\subsubsection*{Visual Walkthrough — Encoding bit stream \texttt{1 0 1 1 0 0 1 0}}
+
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.55cm]
+  \def\bits{{1,0,1,1,0,0,1,0}}
+  % bit labels
+  \foreach \i in {0,...,7} {
+    \pgfmathsetmacro{\b}{\bits[\i]}
+    \node at (\i+0.5,8.5) {\small\texttt{\b}};
+    \draw[gray!50,dashed] (\i,-7) -- (\i,8.2);
+  }
+  \draw[gray!50,dashed] (8,-7) -- (8,8.2);
+
+  % ----- NRZ-L -----
+  \node[anchor=east] at (-0.1,7) {\small\textbf{NRZ-L}};
+  % 1 0 1 1 0 0 1 0
+  \draw[thick,blue] (0,7.5) -- (1,7.5) -- (1,6.5) -- (2,6.5) -- (2,7.5) -- (4,7.5) -- (4,6.5) -- (6,6.5) -- (6,7.5) -- (7,7.5) -- (7,6.5) -- (8,6.5);
+
+  % ----- NRZI (start at low; transition on 1) -----
+  \node[anchor=east] at (-0.1,5) {\small\textbf{NRZI}};
+  % start low; 1->transition, 0->no
+  % bit1=1: 4.5->5.5; bit2=0: stay 5.5; bit3=1: 5.5->4.5; bit4=1: 4.5->5.5;
+  % bit5=0: stay 5.5; bit6=0: stay 5.5; bit7=1: 5.5->4.5; bit8=0: stay 4.5
+  \draw[thick,red] (0,4.5) -- (0,5.5) -- (1,5.5) -- (2,5.5) -- (2,4.5) -- (3,4.5) -- (3,5.5) -- (4,5.5) -- (5,5.5) -- (6,5.5) -- (6,4.5) -- (7,4.5) -- (8,4.5);
+
+  % ----- Manchester (IEEE: 0=hi-lo, 1=lo-hi) -----
+  \node[anchor=east] at (-0.1,2.5) {\small\textbf{Manchester}};
+  % bit boundaries at integers; mid at i+0.5
+  % bit i, value v:
+  %  v=1: low (2) until mid, then high (3); so segments: (i,2)-(i+0.5,2)-(i+0.5,3)-(i+1,3)
+  %  v=0: high (3) until mid, then low (2); segments: (i,3)-(i+0.5,3)-(i+0.5,2)-(i+1,2)
+  \def\manlo{2}\def\manhi{3}
+  \foreach \i in {0,...,7} {
+    \pgfmathsetmacro{\b}{\bits[\i]}
+    \ifnum\b=1
+      \draw[thick,darkgreen] (\i,\manlo) -- (\i+0.5,\manlo) -- (\i+0.5,\manhi) -- (\i+1,\manhi);
+    \else
+      \draw[thick,darkgreen] (\i,\manhi) -- (\i+0.5,\manhi) -- (\i+0.5,\manlo) -- (\i+1,\manlo);
+    \fi
+  }
+  % connect successive bits (vertical jumps when needed)
+  \foreach \i in {0,...,6} {
+    \pgfmathsetmacro{\b}{\bits[\i]}
+    \pgfmathsetmacro{\bn}{\bits[\i+1]}
+    \pgfmathtruncatemacro{\curend}{ifthenelse(\b==1,\manhi,\manlo)}
+    \pgfmathtruncatemacro{\nxtstart}{ifthenelse(\bn==1,\manlo,\manhi)}
+    \ifnum\curend=\nxtstart\else
+      \draw[thick,darkgreen] (\i+1,\curend) -- (\i+1,\nxtstart);
+    \fi
+  }
+
+  % ----- Differential Manchester -----
+  % Always mid-bit transition. At start: transition for 0, no transition for 1.
+  % We track current "level before bit": L. At start of bit, if data=0: flip; if 1: keep.
+  % Then mid-bit always flips.
+  \node[anchor=east] at (-0.1,0) {\small\textbf{Diff. Manch.}};
+  \def\dlo{-0.5}\def\dhi{0.5}
+  % start at low
+  \pgfmathtruncatemacro{\curlev}{0}  % 0 means low, 1 means high
+  % We will draw bit by bit
+  \foreach \i in {0,...,7} {
+    \pgfmathsetmacro{\b}{\bits[\i]}
+    % start-of-bit: if b=0, flip; if b=1, no flip
+    \ifnum\b=0
+      \pgfmathtruncatemacro{\curlev}{1-\curlev}
+    \fi
+    % first half level
+    \pgfmathsetmacro{\firstY}{ifthenelse(\curlev==0,\dlo,\dhi)}
+    % flip at mid
+    \pgfmathtruncatemacro{\curlev}{1-\curlev}
+    \pgfmathsetmacro{\secondY}{ifthenelse(\curlev==0,\dlo,\dhi)}
+    \draw[thick,purple] (\i,\firstY) -- (\i+0.5,\firstY) -- (\i+0.5,\secondY) -- (\i+1,\secondY);
+    % vertical at start of next bit if b_next=0 will flip - drawn next iter via shared coordinate; we manage with continuity
+  }
+  % We also need vertical lines at bit boundaries when data=0 caused flip.
+  % Re-walk to draw verticals:
+  \pgfmathtruncatemacro{\curlev}{0}
+  \foreach \i in {0,...,7} {
+    \pgfmathsetmacro{\b}{\bits[\i]}
+    \ifnum\b=0
+      \pgfmathsetmacro{\preY}{ifthenelse(\curlev==0,\dlo,\dhi)}
+      \pgfmathtruncatemacro{\curlev}{1-\curlev}
+      \pgfmathsetmacro{\postY}{ifthenelse(\curlev==0,\dlo,\dhi)}
+      \draw[thick,purple] (\i,\preY) -- (\i,\postY);
+    \fi
+    \pgfmathtruncatemacro{\curlev}{1-\curlev}
+  }
+
+  % Axis lines
+  \foreach \y/\lab in {7/{}, 5/{}, 2.5/{}, 0/{}} {
+    \draw[gray!30,very thin] (-0.1,\y) -- (8.1,\y);
+  }
+  % Time axis
+  \draw[->,thick] (0,-7) -- (8.5,-7) node[right]{\small time};
+  \foreach \i in {0,...,8} { \draw (\i,-7.05) -- (\i,-6.95); }
+
+  % Legend / mid-bit indicators for Manchester rules
+  \node[anchor=west,align=left] at (8.6,7) {\scriptsize \textbf{Levels:} hi=1, lo=0};
+  \node[anchor=west,align=left] at (8.6,5) {\scriptsize 1$\to$flip, 0$\to$hold};
+  \node[anchor=west,align=left] at (8.6,2.5) {\scriptsize 0=hi$\to$lo,\\\scriptsize 1=lo$\to$hi};
+  \node[anchor=west,align=left] at (8.6,0) {\scriptsize 0$\to$start-flip\\\scriptsize 1$\to$no start-flip\\\scriptsize (always mid-flip)};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Comparison Table}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXXXX@{}}
+\toprule
+\textbf{Property} & \textbf{NRZ} & \textbf{NRZI} & \textbf{Manchester} & \textbf{Diff.\ Manchester} \\
+\midrule
+Self-clocking & No & Partial (only on 1s) & \textbf{Yes} & \textbf{Yes} \\
+DC balance & No & No & Yes & Yes \\
+Polarity-sensitive & Yes & No & Yes & \textbf{No} \\
+Transitions/bit (max) & 1 & 1 & 2 & 2 \\
+Bandwidth (relative) & $1\times$ & $1\times$ & $2\times$ & $2\times$ \\
+Long-run problem & Both 0s and 1s & Long 0s only & None & None \\
+Used in & Older serial links & USB, FDDI & 10BASE-T Ethernet & Token Ring \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} Why does NRZI have a problem with long runs of 0s but not 1s? \\
+\textit{A.} A 1 produces a transition; a run of 1s gives one transition per bit, so the clock keeps recovering. A 0 produces \emph{no} transition, so a run of 0s leaves the line flat — same problem as NRZ.
+
+\textbf{Q2 (Numerical).} Encode \texttt{1101001} in (a) NRZI starting low, (b) Manchester (IEEE), (c) Differential Manchester starting low. \\
+\textit{Sketch:} For NRZI, transitions occur at bits 1, 2, 4, 7. For Manchester each bit gets a mid-transition: $1\!\to\!\text{LH}, 1\!\to\!\text{LH}, 0\!\to\!\text{HL}, 1\!\to\!\text{LH}, 0\!\to\!\text{HL}, 0\!\to\!\text{HL}, 1\!\to\!\text{LH}$.
+
+\textbf{Q3 (Conceptual).} If a Manchester-encoded line has signal rate of 20 Mbaud, what is the data rate? \\
+\textit{A.} Manchester uses 2 signal elements per bit, so data rate $= 20/2 = 10$~Mbps. (This is exactly classic 10BASE-T Ethernet.)
+
+\textbf{Q4 (Case).} A receiver running NRZ-L sees the line stuck at high for 100 bit-times. What does it conclude? \\
+\textit{A.} Either 100 consecutive 1s were sent, or the line is broken. NRZ cannot distinguish, which is exactly why it isn't used for long-distance synchronous links.
+\end{exambox}
+
+% =====================================================================
+\section{Medium Access Control (MAC) Protocols}
+% =====================================================================
+
+When multiple stations share a single broadcast medium (a wire, the air), we need a \textbf{MAC protocol} to decide who transmits when. The naïve approach (just transmit) leads to \emph{collisions} — overlapping signals that destroy each other.
+
+\subsection{Pure ALOHA}
+
+\begin{conceptbox}
+Developed at the University of Hawaii (1970s) for radio. The rules are absurdly simple:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item If you have a frame, \textbf{send it immediately}.
+  \item If a collision occurs (no ACK received within timeout), wait a \emph{random} time, then retransmit.
+\end{enumerate}
+
+\textbf{Vulnerable period:} A frame transmitted at time $t$ (taking time $T$) collides with any frame transmitted in the window $[t-T,\ t+T]$ — a window of length $2T$.
+
+\textbf{Throughput analysis (Poisson arrivals at rate $G$ frames per frame-time):}
+\[
+S_{\text{ALOHA}} = G \cdot e^{-2G}
+\]
+Maximum at $G = 0.5$, giving $S_{\max} = \dfrac{1}{2e} \approx 0.184$, i.e.\ \textbf{18.4\%}.
+\end{conceptbox}
+
+\subsection{Slotted ALOHA}
+
+\begin{conceptbox}
+Improvement: divide time into \textbf{slots} of length $T$ (one frame time). Stations may transmit \emph{only at slot boundaries}.
+
+This halves the vulnerable period to just $T$ — your frame collides only with frames also transmitted in the same slot (window of length $T$ instead of $2T$).
+
+\[
+S_{\text{slotted}} = G \cdot e^{-G}
+\]
+Maximum at $G = 1$, giving $S_{\max} = \dfrac{1}{e} \approx 0.368$, i.e.\ \textbf{36.8\%}.
+\end{conceptbox}
+
+\subsubsection*{Vulnerable Period Diagram}
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+  % Pure ALOHA
+  \node[anchor=east] at (-0.3,1.5) {\textbf{Pure ALOHA:}};
+  \draw[->] (0,0) -- (14,0) node[right]{time};
+  \fill[red!30] (5,0.7) rectangle (9,2.3);
+  \node at (7,3) {\small vulnerable: $2T$};
+  \fill[blue!50] (7,1.0) rectangle (9,2.0);
+  \node[white] at (8,1.5) {\small frame};
+  \draw[<->,thick] (5,0.4) -- (9,0.4) node[midway,below]{\small$2T$};
+  \draw[dashed] (7,-0.3) -- (7,0.4);
+  \node at (7,-0.6) {\small$t$};
+  \draw[dashed] (9,-0.3) -- (9,0.4);
+  \node at (9,-0.6) {\small$t+T$};
+
+  % Slotted ALOHA
+  \node[anchor=east] at (-0.3,-3) {\textbf{Slotted ALOHA:}};
+  \draw[->] (0,-4.5) -- (14,-4.5) node[right]{time};
+  \foreach \x in {0,2,4,6,8,10,12,14} {
+    \draw[gray] (\x,-4.6) -- (\x,-4.4);
+  }
+  \fill[red!30] (6,-3.7) rectangle (8,-2.2);
+  \node at (7,-1.6) {\small vulnerable: $T$};
+  \fill[blue!50] (6,-3.5) rectangle (8,-2.5);
+  \node[white] at (7,-3.0) {\small frame};
+  \draw[<->,thick] (6,-4.0) -- (8,-4.0) node[midway,below]{\small$T$};
+\end{tikzpicture}
+\end{center}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{Pure ALOHA} & \textbf{Slotted ALOHA} \\
+\midrule
+Slot synchronization & Not required & Required (clock signal) \\
+Vulnerable period & $2T$ & $T$ \\
+Max throughput & $1/(2e) \approx 18.4\%$ & $1/e \approx 36.8\%$ \\
+Optimal $G$ & 0.5 & 1.0 \\
+Implementation & Trivial & Slightly more complex \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} A pure-ALOHA channel of 200 kbps carries 100-bit frames. Each station produces 10 frames/sec on average. Find max number of stations supported. \\
+\textit{Soln.} Frame time $T = 100/200{,}000 = 0.5$~ms. Max throughput $= 0.184$ frames per frame-time $= 0.184/T = 368$ frames/sec. Stations $= 368/10 = 36$.
+
+\textbf{Q2.} Repeat for slotted ALOHA. \\
+\textit{Soln.} $0.368/T = 736$ frames/sec; supports 73 stations.
+
+\textbf{Q3 (Conceptual).} Why does slotting alone double throughput? \\
+\textit{A.} It eliminates ``head-on'' collisions where one frame starts mid-way through another. By forcing all transmissions to start at slot boundaries, the only collisions are full overlaps.
+\end{exambox}
+
+\subsection{CSMA/CD (Carrier Sense Multiple Access with Collision Detection)}
+
+\begin{conceptbox}
+Used in classic wired Ethernet (IEEE 802.3). The ``carrier sense'' part: \textbf{listen before talk}. The ``collision detect'' part: \textbf{listen while talking}.
+
+\textbf{Algorithm (1-persistent CSMA/CD):}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Sense} the medium. If idle, transmit. If busy, keep sensing (1-persistent: jump on the moment it idles).
+  \item While transmitting, continue listening.
+  \item If a collision is detected, \textbf{abort} immediately and send a 32-bit \textbf{jam signal} so all stations see the collision.
+  \item Run \textbf{Binary Exponential Backoff (BEB):} after the $n$-th collision, choose a random $K \in \{0, 1, \dots, 2^{\min(n,10)}-1\}$ and wait $K \cdot 51.2\,\mu s$ (one slot time for 10~Mbps Ethernet) before retrying. Give up after 16 attempts.
+\end{enumerate}
+
+\textbf{Minimum frame size:} For CD to work, the sender must still be transmitting when it sees the collision. This requires $T_{\text{frame}} \geq 2 \cdot T_{\text{prop}}$ (round-trip propagation). For 10~Mbps Ethernet with max segment 2500~m and 5 repeaters, $2T_{\text{prop}} \approx 51.2\,\mu$s $\Rightarrow$ minimum frame = 512 bits = 64 bytes.
+
+\textbf{Persistence variants:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{1-persistent:} Transmit immediately when idle (greedy; high collision risk under load).
+  \item \textbf{Non-persistent:} If busy, wait random time before re-sensing (lower collisions, higher delay).
+  \item \textbf{p-persistent:} If idle, transmit with probability $p$; else defer one slot. Compromise.
+\end{itemize}
+\end{conceptbox}
+
+\subsection{CSMA/CA (Collision Avoidance)}
+
+\begin{conceptbox}
+Used in 802.11 Wi-Fi. \textbf{Why not CD?} A wireless transmitter cannot listen on the same frequency it is transmitting on (its own signal drowns out everything). Also, even if it could, the \textbf{hidden terminal problem} (next subsection) means a station cannot reliably detect a collision occurring at the receiver. So instead of \emph{detecting} collisions, we \textbf{avoid} them.
+
+\textbf{Mechanisms:}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{IFS (Interframe Spacing):} Different priorities of frames wait different times. SIFS (Short) for ACKs; DIFS (DCF) for ordinary data.
+  \item \textbf{Random backoff (always, not just after collision):} After DIFS, wait a random number of slots in $[0, CW-1]$, decrementing only while medium is idle. This staggers transmissions even when many stations are ready.
+  \item \textbf{Positive ACKs:} Receiver sends an ACK after SIFS; absence of ACK $\Rightarrow$ assume collision $\Rightarrow$ exponential backoff (CW doubles up to $CW_{\max}$).
+  \item \textbf{Optional RTS/CTS handshake:} Sender broadcasts a tiny \textbf{Request-To-Send} (RTS); receiver replies with \textbf{Clear-To-Send} (CTS) which all neighbors of the receiver hear, telling them to stay quiet for the data transmission's duration (\textbf{NAV} — Network Allocation Vector).
+\end{enumerate}
+\end{conceptbox}
+
+\subsubsection*{CSMA/CA Timing Diagram (Basic Access)}
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.6cm]
+  \draw[->] (0,0) -- (16,0) node[right]{time};
+  % busy
+  \fill[gray!40] (0,0.1) rectangle (3,1.2); \node at (1.5,0.65) {\small Busy};
+  % DIFS
+  \fill[orange!30] (3,0.1) rectangle (5,1.2); \node at (4,0.65) {\small DIFS};
+  % Backoff (3 slots)
+  \fill[yellow!50] (5,0.1) rectangle (5.7,1.2); \node[scale=0.7] at (5.35,0.65) {1};
+  \fill[yellow!50] (5.7,0.1) rectangle (6.4,1.2); \node[scale=0.7] at (6.05,0.65) {2};
+  \fill[yellow!50] (6.4,0.1) rectangle (7.1,1.2); \node[scale=0.7] at (6.75,0.65) {3};
+  \node at (6.05,1.6) {\scriptsize random backoff};
+  % Frame
+  \fill[blue!40] (7.1,0.1) rectangle (12,1.2); \node[white] at (9.55,0.65) {\small DATA};
+  % SIFS
+  \fill[green!30] (12,0.1) rectangle (12.7,1.2); \node[scale=0.7] at (12.35,0.65) {SIFS};
+  % ACK
+  \fill[purple!50] (12.7,0.1) rectangle (14.5,1.2); \node[white] at (13.6,0.65) {\small ACK};
+  \draw[<->,thick] (3,-0.3) -- (12,-0.3); \node at (7.5,-0.7) {\small contention $\to$ data};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Hidden Node Problem and RTS/CTS}
+
+\begin{conceptbox}
+\textbf{Setup:} Three stations $A$, $B$, $C$. $A$ and $B$ are in range; $B$ and $C$ are in range; but $A$ and $C$ are \emph{not} in range (out of each other's radio reach). $B$ is the access point or simply the common receiver.
+
+\textbf{Problem:} $A$ wants to send to $B$. $A$ senses the medium — clear (it cannot hear $C$). $A$ transmits. Meanwhile $C$ also senses — clear (cannot hear $A$). $C$ transmits. The two signals collide \emph{at $B$}, but neither sender knows.
+
+\textbf{Why it matters:} Carrier sense alone fails. Adding CD doesn't help (the senders are too far apart to hear each other anyway).
+
+\textbf{Solution — RTS/CTS (Virtual Carrier Sensing):}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item $A$ sends \textbf{RTS} to $B$. Only $B$ (and $A$'s neighbors) hear it.
+  \item $B$ replies with \textbf{CTS} to $A$. \emph{Both $A$'s and $C$'s neighborhoods} hear the CTS (since CTS is broadcast from $B$, who is in range of both).
+  \item The CTS includes a duration field. Every station hearing the CTS sets its \textbf{NAV} (Network Allocation Vector) timer to that duration and stays quiet.
+  \item $A$ transmits the data; $B$ ACKs. $C$ stays silent until NAV expires.
+\end{enumerate}
+
+\textbf{Exposed Node Problem (related but inverse):} $B$ is talking to $A$. $C$ wants to talk to $D$ ($D$ is not near $A$ or $B$). $C$ senses the medium and hears $B$ — defers, thinking the channel is busy. But $C$$\rightarrow$$D$ would not actually interfere with $B$$\rightarrow$$A$ at all. Result: wasted opportunity. RTS/CTS partially mitigates this too.
+\end{conceptbox}
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm]
+  \node[circle,draw,fill=blue!20,minimum size=0.9cm] (A) at (0,0) {$A$};
+  \node[circle,draw,fill=blue!20,minimum size=0.9cm] (B) at (4,0) {$B$};
+  \node[circle,draw,fill=blue!20,minimum size=0.9cm] (C) at (8,0) {$C$};
+  \draw[dashed] (A) circle (2.3cm);
+  \draw[dashed] (C) circle (2.3cm);
+  \draw[<->,thick,blue] (A) -- node[above]{\small in range} (B);
+  \draw[<->,thick,blue] (B) -- node[above]{\small in range} (C);
+  \draw[<->,thick,red,dashed] (A) to[bend right=30] node[below]{\small \textbf{NOT} in range — hidden} (C);
+\end{tikzpicture}
+\end{center}
+
+\begin{compbox}
+\textbf{CSMA/CD vs.\ CSMA/CA}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{CSMA/CD} & \textbf{CSMA/CA} \\
+\midrule
+Medium & Wired (Ethernet) & Wireless (Wi-Fi) \\
+Collision handling & \textbf{Detect} during transmission, abort & \textbf{Avoid} via random backoff + RTS/CTS \\
+Listen while transmit & Yes (full-duplex sensing on wire) & No (radio cannot do both at once) \\
+ACKs at MAC layer & No (collision = abort) & Yes (every unicast frame ACKed) \\
+Backoff trigger & On collision & On every transmission attempt \\
+Backoff algorithm & BEB after collision & BEB; CW doubles on missed ACK \\
+Hidden node solution & N/A (wired) & RTS/CTS (optional) \\
+Min frame size constraint & Yes ($\geq 64$ B for 10 Mbps) & No \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} On a 10~Mbps Ethernet with max round-trip propagation delay of $51.2\,\mu$s, what is the minimum frame size? \\
+\textit{A.} $T_{\text{frame}} \geq 2T_{\text{prop}} = 51.2\,\mu$s $\Rightarrow 51.2 \times 10^{-6} \times 10^7 = 512$ bits $= 64$ bytes.
+
+\textbf{Q2.} For 1~Gbps Ethernet with the \emph{same} 64-byte minimum, what does the standard do? \\
+\textit{A.} Either limit cable length drastically (the original approach: gigabit reduces max segment) or use \textbf{carrier extension} (pad short frames to 512 bytes worth of slot time). Modern gigabit usually runs full-duplex switched, eliminating CSMA/CD entirely.
+
+\textbf{Q3 (Hidden node).} Without RTS/CTS, what is the worst-case behavior in the hidden-node setup? \\
+\textit{A.} Every transmission collides at $B$ because $A$ and $C$ never see each other's carrier. Throughput collapses.
+
+\textbf{Q4.} Why does CSMA/CA need MAC-layer ACKs when CSMA/CD doesn't? \\
+\textit{A.} CSMA/CD detects collisions at the sender directly; if the frame finishes without collision, success is implicit. CSMA/CA cannot detect collisions at the sender (no listen-while-talk), so the only signal of success is a returning ACK from the receiver.
+\end{exambox}
+
+% =====================================================================
+\section{Error Detection: Parity, LRC, Checksum}
+% =====================================================================
+
+\subsection{Single-Bit Parity}
+
+\begin{conceptbox}
+Append one bit so that the total number of 1-bits is \textbf{even} (even parity) or \textbf{odd} (odd parity).
+\textbf{Detects:} Any odd number of bit errors. \textbf{Misses:} Any even number.
+\textbf{Overhead:} 1 bit per data unit.
+\end{conceptbox}
+
+\subsection{Two-Dimensional Parity / LRC (Longitudinal Redundancy Check)}
+
+\begin{conceptbox}
+Arrange the data as a 2-D table of $r$ rows $\times c$ columns of bits. Compute parity for each row \emph{and} each column. Send all rows + the column-parity row + the row of the row-parities.
+
+\textbf{Detects:} All 1-, 2-, and 3-bit errors. Most 4-bit errors. \textbf{Misses:} A 4-bit error pattern at the corners of any rectangle (flipping bits at $(r_1,c_1), (r_1,c_2), (r_2,c_1), (r_2,c_2)$ leaves both row and column parities unchanged).
+
+\textbf{Can correct:} A single-bit error — the failing row parity tells you the row, the failing column parity tells you the column, and the intersection is the bad bit.
+\end{conceptbox}
+
+\subsubsection*{LRC Worked Example}
+
+Send 4 bytes: \texttt{10101001}, \texttt{00111001}, \texttt{11011101}, \texttt{11100111}. Use even parity.
+
+\begin{center}
+\begin{tabular}{c|cccccccc|c}
+\toprule
+& $b_7$ & $b_6$ & $b_5$ & $b_4$ & $b_3$ & $b_2$ & $b_1$ & $b_0$ & \textbf{Row parity} \\
+\midrule
+Byte 1 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 0 \\
+Byte 2 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
+Byte 3 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 0 \\
+Byte 4 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 \\
+\midrule
+\textbf{LRC} & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bottom row (\texttt{10101010}) is the LRC byte; transmitted at the end. Receiver re-computes; any single flipped bit reveals its row \emph{and} column.
+
+\subsection{Internet Checksum (used by IP, TCP, UDP)}
+
+\begin{conceptbox}
+A 16-bit checksum computed by:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Treat the data as a sequence of 16-bit words.
+  \item Add them all using \textbf{one's-complement} arithmetic (any carry-out wraps around to the LSB — this is called \emph{end-around carry}).
+  \item Take the one's complement (bitwise NOT) of the final sum. That is the checksum.
+\end{enumerate}
+\textbf{Verification:} Receiver adds all words \emph{including} the checksum, in one's complement. Result should be all-1s ($0xFFFF$). Equivalently, complement gives 0.
+
+\textbf{Properties:} Detects all single-bit errors and most burst errors. \textbf{Weakness:} cannot detect reordered words or errors that cancel (e.g.\ adding 1 to one word and subtracting 1 from another).
+\end{conceptbox}
+
+\subsubsection*{Checksum Worked Example}
+
+Compute checksum of two 16-bit words: $A = \texttt{0x4500}$, $B = \texttt{0xC2BB}$.
+\[
+A + B = 0x4500 + 0xC2BB = 0x107BB
+\]
+Wrap the carry: $0x07BB + 0x0001 = 0x07BC$.
+Take 1's complement: $\sim 0x07BC = 0xF843$. \textbf{Checksum = 0xF843}.
+
+Verification: $0x4500 + 0xC2BB + 0xF843 = 0x107BB + 0xF843 = 0x1FFFE \to 0xFFFE + 1 = 0xFFFF$. \checkmark
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+& \textbf{Parity} & \textbf{LRC (2-D)} & \textbf{Checksum} \\
+\midrule
+Overhead & 1 bit & $r+c+1$ bits & 16 bits \\
+Detects single-bit & Yes & Yes (and corrects) & Yes \\
+Detects 2-bit errors & No & Yes & Most \\
+Detects burst errors & Limited & Up to length $c$ & Up to 16 bits \\
+Computation cost & $O(n)$ XOR & $O(n)$ XOR & $O(n)$ add \\
+Used in & ASCII serial & RFID, old protocols & IP/TCP/UDP \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} Compute the Internet checksum of the two 16-bit words \texttt{0xF6F1} and \texttt{0xF7F2}. \\
+\textit{Soln.} Sum: $0xF6F1 + 0xF7F2 = 0x1EEE3$. Wrap: $0xEEE3 + 1 = 0xEEE4$. Complement: $0x111B$. \textbf{Checksum} = \texttt{0x111B}.
+
+\textbf{Q2 (Conceptual).} Why does the Internet checksum use one's-complement add rather than two's-complement? \\
+\textit{A.} (a) One's-complement is endian-independent; you can swap byte order and get the same checksum after a byte-swap of the result. (b) There is exactly one zero ($+0 = -0 = 0$), so all-zero data and all-zero checksum are not confused. (c) End-around carry preserves all bits — no information is lost.
+
+\textbf{Q3.} A 4-byte LRC pattern detects a 3-bit error. True or false? \\
+\textit{A.} True: any odd-weight error pattern is detected by parity, and 3-bit errors are odd-weight in some row or column.
+\end{exambox}
+
+% =====================================================================
+\section{Framing: Bit Stuffing and Byte Stuffing}
+% =====================================================================
+
+\begin{conceptbox}
+The data link layer transmits a continuous bit stream. To delimit \textbf{frames}, we use a special pattern (a \emph{flag}). But what if the flag pattern accidentally appears in the data? We need \textbf{stuffing} to escape it.
+\end{conceptbox}
+
+\subsection{Bit Stuffing (HDLC, PPP, USB)}
+
+\begin{conceptbox}
+\textbf{Flag:} \texttt{01111110} (six 1s in a row, with 0s on either side).
+\textbf{Rule:} Whenever the sender has transmitted \emph{five consecutive 1s} in the data, it inserts a \texttt{0} after them. The receiver, on seeing five 1s, examines the next bit: if 0, discard it (it was stuffed); if 1, it must be the start of the flag (or an abort).
+
+\textbf{Example:}
+\begin{center}
+\begin{tabular}{ll}
+Original data: & \texttt{0\textcolor{red}{111111}\textcolor{blue}{0}1\textcolor{red}{11111}0} \\
+After stuffing: & \texttt{0\textcolor{red}{11111}\textbf{0}\textcolor{red}{1}\textcolor{blue}{0}1\textcolor{red}{11111}\textbf{0}0} \\
+\end{tabular}
+\end{center}
+Stuffed bits are bold; the receiver removes them after detection.
+\end{conceptbox}
+
+\subsection{Byte (Character) Stuffing}
+
+\begin{conceptbox}
+Used by older PPP and DLE-STX-ETX (BISYNC) protocols. The frame is delimited by a \textbf{flag byte}, e.g.\ \texttt{0x7E}. To handle accidental \texttt{0x7E} in data:
+\begin{itemize}[leftmargin=*,nosep]
+  \item Define an \textbf{escape byte} (e.g.\ \texttt{0x7D}).
+  \item Replace any \texttt{0x7E} in data with \texttt{0x7D 0x5E} (XOR the flag with \texttt{0x20}).
+  \item Replace any \texttt{0x7D} in data with \texttt{0x7D 0x5D}.
+\end{itemize}
+The receiver scans for the unescaped flag, and on seeing \texttt{0x7D} replaces \texttt{0x7D 0xXX} with \texttt{0xXX} XOR \texttt{0x20}.
+\end{conceptbox}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{Bit stuffing} & \textbf{Byte stuffing} \\
+\midrule
+Granularity & Single bits & Whole bytes \\
+Overhead & $\sim$1 bit per 5 contiguous 1s ($\sim$20\% worst case) & 1 byte per occurrence ($\sim$100\% worst case) \\
+Frame alignment & Bit-level (any boundary) & Byte-aligned only \\
+Hardware vs.\ software & Easy in hardware (shift register) & Easier in software \\
+Used in & HDLC, PPP (HDLC mode), USB, CAN & PPP (async mode), BISYNC \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} Bit-stuff: \texttt{0110111111111100}. \\
+\textit{A.} Five 1s starting at position 4: \texttt{0110\textcolor{red}{11111}\textbf{0}1111100}. Now position 9 onwards has \texttt{1111100}, which is only four 1s followed by 0s — but wait, after the stuffed 0 we have \texttt{1111100}, four 1s. So no further stuffing. Final: \texttt{0110111110111110\textbf{0}} — let me recount. Original: \texttt{0110\,11111\,11111\,100}. After first five 1s: insert 0. Now stream so far is \texttt{01101111\textbf{0}}, remaining \texttt{1111100} (7 bits). Of those, the next five 1s? Only four 1s. So append: \texttt{01101111\textbf{0}1111100}. \textbf{Result: \texttt{011011110111111\textbf{0}00}}. (Always re-scan bit-by-bit.)
+
+\textbf{Q2.} Byte-stuff (flag \texttt{7E}, escape \texttt{7D}, XOR mask \texttt{20}): \texttt{A1 7E B2 7D C3}. \\
+\textit{A.} \texttt{A1 \textbf{7D 5E} B2 \textbf{7D 5D} C3}.
+
+\textbf{Q3 (Conceptual).} Why does bit stuffing need only ``five 1s'' rather than ``six 1s'' as the trigger? \\
+\textit{A.} To ensure the receiver sees the flag pattern \texttt{01111110} \emph{only} as a delimiter. After a stuffed 0, you can never get six contiguous 1s in user data. If we waited for six 1s before stuffing, the data could legitimately contain \texttt{011111100\dots} which the receiver would mistake for a flag.
+\end{exambox}
+
+
+% =====================================================================
+\section{Reliable Data Transfer (RDT): ACK/NAK, Sequence Numbers}
+% =====================================================================
+
+\begin{conceptbox}
+\textbf{The fundamental problem:} The network layer offers an \textbf{unreliable} channel — packets can be \emph{lost}, \emph{corrupted}, \emph{reordered}, or \emph{duplicated}. The transport layer (or link layer) must provide \emph{reliable} byte-stream delivery on top.
+
+\textbf{The toolkit:}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Checksum:} detect corruption.
+  \item \textbf{ACK / NAK:} receiver tells sender ``got it'' / ``corrupt''.
+  \item \textbf{Sequence numbers:} to distinguish a new packet from a retransmission of the previous one.
+  \item \textbf{Timer:} retransmit if no ACK within $T_\text{out}$.
+  \item \textbf{Pipelining \& windows:} keep multiple unACKed packets in flight to use the channel efficiently.
+\end{enumerate}
+\end{conceptbox}
+
+\subsection{Positive vs.\ Negative ACK}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{Positive ACK (ACK)} & \textbf{Negative ACK (NAK)} \\
+\midrule
+Meaning & ``I got packet $n$ correctly'' & ``Packet $n$ arrived corrupted'' \\
+Triggered by & Successful receipt & Detected corruption (or gap) \\
+Loss handling & Sender's timeout retransmits & NAK is useless if the packet is \emph{lost} (receiver doesn't know to send NAK) \\
+Usage & TCP, most modern protocols & Rare; sometimes alongside positive ACKs \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+\textbf{Punchline:} Negative ACKs alone are not sufficient — you cannot NAK a packet you never received. That is why nearly all reliable protocols use positive ACKs with timers.
+
+\subsection{Why Sequence Numbers?}
+
+\begin{conceptbox}
+Suppose sender sends $P_0$, the receiver gets it and ACKs. The ACK is lost. Sender times out and resends $P_0$. Without sequence numbers the receiver would think this is new data and pass it to the upper layer twice (\emph{duplication bug}).
+
+With a 1-bit sequence number, the receiver knows the second $P_0$ is a duplicate (same seq as last) and silently re-ACKs without delivering. This is the entire idea behind \textbf{Alternating Bit Protocol} = Stop-and-Wait with 1-bit sequence numbers.
+\end{conceptbox}
+
+% =====================================================================
+\section{Stop-and-Wait}
+% =====================================================================
+
+\begin{conceptbox}
+\textbf{Algorithm:} Send one packet. Wait for its ACK. Send the next. (Hence ``stop and wait''.) Use a 1-bit sequence number toggling 0,1,0,1,\dots\ to detect duplicates.
+
+\textbf{Performance — utilization:} The sender is busy only during $T_\text{trans}$ (transmission time of one packet). Then it idles for $RTT$ (round-trip time) waiting for the ACK. So
+\[
+U = \frac{T_\text{trans}}{T_\text{trans} + RTT} = \frac{1}{1 + 2a}, \quad a = \frac{T_\text{prop}}{T_\text{trans}}
+\]
+For long fat pipes (high bandwidth, high RTT), $a \gg 1$ and utilization is abysmal.
+\end{conceptbox}
+
+\subsubsection*{Worked Numerical}
+\textbf{Q.} 1~Mbps link, 10~ms one-way propagation, 1000-bit packets. Stop-and-wait utilization?
+
+$T_\text{trans} = 1000/10^6 = 1$~ms. $RTT \approx 2 \times 10 = 20$~ms (ACK assumed tiny). $U = 1/(1+20) = 4.76\%$.
+
+\subsubsection*{Stop-and-Wait Timing}
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.5cm]
+  \draw[thick] (0,4) -- (16,4); \node[left] at (0,4) {Sender};
+  \draw[thick] (0,0) -- (16,0); \node[left] at (0,0) {Receiver};
+  \draw[->,thick,blue] (0,4) -- (3,0) node[midway,sloped,above]{\scriptsize $P_0$};
+  \draw[->,thick,red] (3,0) -- (5,4) node[midway,sloped,above]{\scriptsize ACK};
+  \draw[->,thick,blue] (5,4) -- (8,0) node[midway,sloped,above]{\scriptsize $P_1$};
+  \draw[->,thick,red] (8,0) -- (10,4) node[midway,sloped,above]{\scriptsize ACK};
+  \draw[->,thick,blue] (10,4) -- (13,0) node[midway,sloped,above]{\scriptsize $P_0$};
+  \draw[<->,thick] (5.1,4.4) -- (10,4.4) node[midway,above]{\scriptsize one full RTT to send 1 packet};
+\end{tikzpicture}
+\end{center}
+
+% =====================================================================
+\section{Sliding Window: Go-Back-N and Selective Repeat}
+% =====================================================================
+
+\begin{conceptbox}
+\textbf{Idea:} Allow the sender to have up to $N$ unACKed packets ``in flight''. The set of allowed sequence numbers is the \textbf{window}. As ACKs arrive, the window \emph{slides} forward.
+
+\textbf{Utilization:}
+\[
+U_{\text{pipelined}} = \min\!\left( \frac{N \cdot T_\text{trans}}{T_\text{trans} + RTT},\ 1 \right)
+\]
+Pick $N$ large enough so $N T_\text{trans} \geq T_\text{trans} + RTT$, i.e.\ $N \geq 1 + 2a$, and the pipe is full.
+\end{conceptbox}
+
+\subsection{Go-Back-N (GBN)}
+
+\begin{conceptbox}
+\textbf{Sender:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Maintains a window of size $N$, base \texttt{send\_base}, next-sequence \texttt{nextseqnum}.
+  \item Sends packets \texttt{send\_base}\dots\texttt{send\_base+N-1} as fast as it can.
+  \item One \textbf{single timer} for the oldest unACKed packet.
+  \item On ACK $n$ (\textbf{cumulative}: ``I have everything up to and including $n$''), advance \texttt{send\_base} to $n+1$.
+  \item On timeout, retransmit \emph{all} packets from \texttt{send\_base} to \texttt{nextseqnum-1}.
+\end{itemize}
+
+\textbf{Receiver:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Accepts packets \emph{in order only}. Out-of-order packets are \textbf{discarded}.
+  \item Maintains \texttt{expectedseqnum}.
+  \item On receiving \texttt{expectedseqnum}: deliver, ACK $n$, advance.
+  \item On any other packet: re-ACK \texttt{expectedseqnum-1} (a duplicate ACK signals loss to the sender).
+\end{itemize}
+
+\textbf{Sequence-number space:} If we have $k$ bits, we have $2^k$ sequence numbers and the maximum window size is $2^k - 1$. (Cannot be $2^k$, otherwise sender and receiver windows could fully overlap and the receiver couldn't distinguish a fresh window from a retransmitted one after all ACKs are lost.)
+\end{conceptbox}
+
+\subsubsection*{Go-Back-N Walkthrough}
+
+\begin{walkbox}
+\textbf{Scenario:} Window size $N=4$, sender sends packets 0,1,2,3,4,5. Packet 2 is lost. Trace the events.
+
+\begin{enumerate}[leftmargin=*]
+  \item Sender sends $P_0,P_1,P_2,P_3$ back-to-back (window full). Starts timer.
+  \item Receiver gets $P_0$ $\to$ ACK 0. Gets $P_1$ $\to$ ACK 1. \textbf{$P_2$ is lost.} Gets $P_3$, but expected 2 $\to$ \emph{discards} $P_3$, sends ACK 1 again (duplicate).
+  \item Sender receives ACK 0, slides; ACK 1, slides. Window now \{2,3,4,5\}. Sends $P_4, P_5$.
+  \item Receiver gets $P_4, P_5$, but expected 2 $\to$ discards both, sends ACK 1 each time.
+  \item Sender's timer (set when $P_2$ became the base) expires. Sender retransmits \emph{all} of $P_2,P_3,P_4,P_5$.
+  \item Receiver finally gets $P_2$ (in order), ACK 2; then $P_3$, ACK 3; etc.
+\end{enumerate}
+
+\textbf{Cost:} $P_3$, $P_4$, $P_5$ were re-sent unnecessarily because the receiver dropped them. But the protocol is simple: only one timer, no out-of-order buffering at the receiver.
+\end{walkbox}
+
+\subsection{Selective Repeat (SR)}
+
+\begin{conceptbox}
+\textbf{Sender:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Window of size $N$. \textbf{One timer per unACKed packet.}
+  \item ACKs are \textbf{individual}, not cumulative: ACK $n$ means ``I have $n$''.
+  \item On timeout for $n$: retransmit only $n$.
+\end{itemize}
+
+\textbf{Receiver:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Window of size $N$ (same size as sender's). Receives \emph{any} packet in window — buffers out-of-order ones.
+  \item When the lowest-numbered packet in the window arrives, deliver it (and any contiguous already-buffered packets) to the upper layer, slide the window.
+  \item ACK every packet received in window (even out of order).
+  \item ACK packets just \emph{below} the window too — sender may have missed an old ACK.
+\end{itemize}
+
+\textbf{Sequence-number constraint:} Window size $N \leq 2^{k-1}$ (i.e.\ at most \emph{half} the sequence space). Otherwise sender and receiver windows can overlap in such a way that a delayed retransmission is mistaken for a new packet.
+\end{conceptbox}
+
+\subsubsection*{Selective Repeat Walkthrough}
+
+\begin{walkbox}
+\textbf{Scenario:} $N=4$, packet 2 lost.
+
+\begin{enumerate}[leftmargin=*]
+  \item Sender sends $P_0,P_1,P_2,P_3$.
+  \item Receiver: $P_0$ in window, deliver, ACK 0. $P_1$: deliver, ACK 1. \textbf{$P_2$ lost.} $P_3$: in window, \emph{buffer}, ACK 3. Window at receiver: \{2,3,4,5\}.
+  \item Sender: ACK 0 slides to base 1. ACK 1 slides to base 2. ACK 3 received but not ACK 2 — base stays at 2. Window now \{2,3,4,5\}; sends $P_4, P_5$.
+  \item Receiver gets $P_4$, buffer, ACK 4. $P_5$, buffer, ACK 5.
+  \item Sender's timer for $P_2$ expires. Retransmits \textbf{only} $P_2$.
+  \item Receiver gets $P_2$: deliver $P_2$, then $P_3, P_4, P_5$ from buffer in order. ACK 2. Slide window.
+\end{enumerate}
+
+\textbf{Saving:} Only $P_2$ was retransmitted; $P_3,P_4,P_5$ stayed buffered. Cost: per-packet timers and a receive buffer.
+\end{walkbox}
+
+\subsection{GBN vs.\ SR vs.\ Stop-and-Wait}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+& \textbf{Stop-and-Wait} & \textbf{Go-Back-N} & \textbf{Selective Repeat} \\
+\midrule
+Sender window size & 1 & $N \leq 2^k - 1$ & $N \leq 2^{k-1}$ \\
+Receiver window size & 1 & 1 & $N$ (same as sender) \\
+ACK type & Single & \textbf{Cumulative} & \textbf{Individual} \\
+Out-of-order at receiver & Discard & Discard & Buffer \\
+Timers at sender & 1 & 1 (for oldest) & 1 per packet \\
+Retransmission scope & 1 packet & All from lost onwards & Only the lost packet \\
+Bandwidth efficiency & Worst & Wasteful on errors & Best \\
+Implementation complexity & Trivial & Simple & Most complex \\
+Used by & Some IoT, RFID & Older TCP variants & Modern TCP w/ SACK \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\subsubsection*{Why $N \leq 2^{k-1}$ for SR? — A 2-bit example}
+
+With $k=2$ bits, sequence numbers are $\{0,1,2,3\}$. Suppose we (incorrectly) used $N=3$.
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item Sender sends 0,1,2. All arrive; receiver delivers and ACKs all, window at receiver is now \{3,0,1\}.
+  \item All three ACKs are lost. Sender's timer for $0$ fires. Sender retransmits 0.
+  \item Receiver sees seq 0, which \emph{is} in its window \{3,0,1\}! It accepts as a fresh packet — \textbf{bug}.
+\end{itemize}
+
+With $N=2 = 2^{2-1}$, sender's window \{0,1\} and receiver's next window \{2,3\} cannot overlap, so this confusion is impossible.
+
+\subsection{Sliding Window Protocol — Generic Picture}
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+  \foreach \x/\lab in {0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7,8/8,9/9,10/10,11/11} {
+    \draw (\x,0) rectangle (\x+1,1);
+    \node at (\x+0.5,0.5) {\scriptsize\lab};
+  }
+  % ACKed
+  \fill[green!50] (0,0) rectangle (3,1);
+  \foreach \x in {0,1,2} { \node at (\x+0.5,0.5) {\scriptsize\x}; }
+  % Sent unACKed
+  \fill[yellow!60] (3,0) rectangle (6,1);
+  \foreach \x/\lab in {3/3,4/4,5/5} { \node at (\x+0.5,0.5) {\scriptsize\lab}; }
+  % Usable not yet sent
+  \fill[blue!30] (6,0) rectangle (8,1);
+  \foreach \x/\lab in {6/6,7/7} { \node at (\x+0.5,0.5) {\scriptsize\lab}; }
+  % Brackets
+  \draw[decoration={brace,amplitude=4pt},decorate] (3,1.1) -- (8,1.1) node[midway,above=4pt] {\small Window of size $N=5$};
+  \draw[->,thick] (3,-0.3) -- (3,-0.6) node[below]{\scriptsize send\_base};
+  \draw[->,thick] (6,-0.3) -- (6,-0.6) node[below]{\scriptsize nextseqnum};
+  \node[anchor=west] at (12.5,0.85) {\scriptsize\colorbox{green!50}{\strut\ \ } ACKed};
+  \node[anchor=west] at (12.5,0.45) {\scriptsize\colorbox{yellow!60}{\strut\ \ } sent, unACKed};
+  \node[anchor=west] at (12.5,0.05) {\scriptsize\colorbox{blue!30}{\strut\ \ } usable, not sent};
+\end{tikzpicture}
+\end{center}
+
+\begin{exambox}
+\textbf{Q1 (Throughput).} Compare the maximum data rate over a 1~Mbps, 50~ms one-way link, 1000-bit packets, using (a) Stop-and-Wait, (b) sliding window with $N=10$, (c) $N=128$. \\
+\textit{Soln.} $T_\text{trans}=1$~ms, RTT$=100$~ms.
+\begin{itemize}[leftmargin=*,nosep]
+  \item (a) $U = 1/(1+100) \approx 0.99\%$. Effective rate $\approx 9.9$~kbps.
+  \item (b) $U = \min(10/101, 1) = 9.9\%$. Rate $\approx 99$~kbps.
+  \item (c) $U = \min(128/101, 1) = 100\%$ (window saturates the pipe). Rate $\approx 1$~Mbps.
+\end{itemize}
+
+\textbf{Q2.} GBN with 3-bit sequence numbers. Maximum window size? \\
+\textit{A.} $2^3 - 1 = 7$.
+
+\textbf{Q3.} SR with 3-bit sequence numbers. Maximum window size? \\
+\textit{A.} $2^{3-1} = 4$.
+
+\textbf{Q4 (Case).} A network has 5\% loss rate. Which is more efficient — GBN with $N=10$ or SR with $N=10$? Why? \\
+\textit{A.} SR: only the lost packet is retransmitted, vs.\ GBN re-sends the lost one and up to 9 successors. Under loss, GBN's wasted transmissions snowball.
+
+\textbf{Q5 (Case).} Receiver in GBN gets packets 0,1,2,4,5 (3 lost). What ACKs does it send? \\
+\textit{A.} ACK 0, ACK 1, ACK 2, then ACK 2 (for the out-of-order 4), ACK 2 (for 5). Three duplicate ACK 2s.
+\end{exambox}
+
+% =====================================================================
+\section{Flow Control}
+% =====================================================================
+
+\begin{conceptbox}
+\textbf{Goal:} Prevent the sender from overwhelming a slow or busy receiver. (Distinct from \emph{congestion control}, which protects the network.)
+
+\textbf{Mechanism — Window Advertisement (TCP):} The receiver advertises a \texttt{rwnd} (receive window) value in every TCP segment header — the number of bytes of free buffer space it has. The sender ensures
+\[
+\text{LastByteSent} - \text{LastByteAcked} \leq \min(\texttt{rwnd}, \texttt{cwnd})
+\]
+where \texttt{cwnd} is the congestion window.
+
+\textbf{Zero-window probe:} If the receiver advertises \texttt{rwnd}=0 and never sends another segment, the sender would deadlock. To avoid this, the sender periodically sends a \textbf{1-byte zero-window probe}; the receiver must respond with the current \texttt{rwnd}.
+
+\textbf{Silly Window Syndrome:} A naive receiver advertising $\texttt{rwnd}=1$ as soon as 1 byte is freed causes the sender to send 1-byte segments — huge header overhead. Mitigated by:
+\begin{itemize}[leftmargin=*,nosep]
+  \item Receiver: don't advertise small windows (Clark's algorithm — wait until window grows to MSS or half-buffer).
+  \item Sender: \textbf{Nagle's algorithm} — buffer small writes; send only when (a) MSS is full or (b) all outstanding data is ACKed.
+\end{itemize}
+\end{conceptbox}
+
+\begin{compbox}
+\textbf{Flow control vs.\ Congestion control}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{Flow control} & \textbf{Congestion control} \\
+\midrule
+Protects & Receiver's buffer & Network's routers \\
+Driven by & Receiver advertisement (\texttt{rwnd}) & Sender inference (\texttt{cwnd}) \\
+Signal & Explicit (rwnd field) & Implicit (loss, RTT, ECN) \\
+Window used by sender & \texttt{rwnd} & \texttt{cwnd} \\
+Effective window & \multicolumn{2}{c}{$\min(\text{\texttt{rwnd}}, \text{\texttt{cwnd}})$} \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q.} A receiver advertises \texttt{rwnd}=10000~B. Sender's MSS=1000~B, RTT=50~ms. Maximum throughput from flow control alone? \\
+\textit{A.} $10000\text{ B}/50\text{ ms} = 200{,}000$~B/s = 1.6~Mbps.
+\end{exambox}
+
+% =====================================================================
+\section{TCP and UDP}
+% =====================================================================
+
+\subsection{UDP — User Datagram Protocol}
+
+\begin{conceptbox}
+A minimal transport-layer protocol. It adds only:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Multiplexing/demultiplexing} via 16-bit source/destination port numbers.
+  \item \textbf{Optional checksum} for error detection.
+\end{enumerate}
+\textbf{No} connection setup, \textbf{no} retransmission, \textbf{no} ordering, \textbf{no} flow control, \textbf{no} congestion control. Each datagram is independent.
+
+\textbf{Header (8 bytes):}
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \foreach \i in {0,...,32} { \draw[gray!30] (\i,0) -- (\i,3); }
+  \foreach \i in {0,16,32} { \node at (\i,3.3) {\scriptsize\i}; }
+  \draw (0,2) rectangle (16,3); \node at (8,2.5) {\small Source Port};
+  \draw (16,2) rectangle (32,3); \node at (24,2.5) {\small Dest.\ Port};
+  \draw (0,1) rectangle (16,2); \node at (8,1.5) {\small Length};
+  \draw (16,1) rectangle (32,2); \node at (24,1.5) {\small Checksum};
+  \draw (0,0) rectangle (32,1); \node at (16,0.5) {\small Data \dots};
+\end{tikzpicture}
+\end{center}
+
+\textbf{When to use UDP:} DNS queries, NTP, streaming video, online games, VoIP — anything where low overhead and low latency matter more than guaranteed delivery, or where the application implements its own reliability.
+\end{conceptbox}
+
+\subsection{UDP Checksum}
+
+\begin{conceptbox}
+The checksum covers a \textbf{pseudo-header} (built from IP fields) + UDP header + data. The pseudo-header is \emph{not transmitted} — it is created on the fly at sender and receiver:
+
+\begin{center}
+\begin{tikzpicture}[x=0.4cm,y=0.5cm]
+  \foreach \i in {0,16,32} { \node at (\i,5.3) {\scriptsize\i}; }
+  \draw (0,4) rectangle (32,5); \node at (16,4.5) {\small Source IP address (32 bits)};
+  \draw (0,3) rectangle (32,4); \node at (16,3.5) {\small Destination IP address (32 bits)};
+  \draw (0,2) rectangle (8,3); \node[scale=0.7] at (4,2.5) {Zero};
+  \draw (8,2) rectangle (16,3); \node[scale=0.7] at (12,2.5) {Protocol = 17};
+  \draw (16,2) rectangle (32,3); \node[scale=0.7] at (24,2.5) {UDP Length};
+\end{tikzpicture}
+\end{center}
+
+The pseudo-header binds the UDP segment to the IP layer's addresses, catching the case where the IP header was corrupted (delivered to the wrong host).
+
+\textbf{Computation:} 1's-complement add of all 16-bit words in pseudo-header + UDP header + data, then complement (same as Internet checksum).
+
+\textbf{If checksum field = 0:} means ``no checksum used'' (allowed in IPv4 UDP). If the computed checksum happens to be all-zeros, transmit it as $0xFFFF$ (since $\sim 0xFFFF = 0$ and $\sim 0 = 0xFFFF$ in 1's-complement, both representations of zero exist; the convention reserves $0$ for ``unused'').
+
+\textbf{In IPv6:} UDP checksum is \textbf{mandatory}.
+\end{conceptbox}
+
+\subsection{TCP — Transmission Control Protocol}
+
+\begin{conceptbox}
+A connection-oriented, reliable, in-order, byte-stream protocol with flow and congestion control. Header is at least 20 bytes.
+
+\textbf{TCP header fields (key ones):}
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.5cm]
+  \foreach \i in {0,16,32} { \node at (\i,7.4) {\scriptsize\i}; }
+  \draw (0,6) rectangle (16,7); \node[scale=0.85] at (8,6.5) {Source Port};
+  \draw (16,6) rectangle (32,7); \node[scale=0.85] at (24,6.5) {Dest.\ Port};
+  \draw (0,5) rectangle (32,6); \node[scale=0.85] at (16,5.5) {Sequence Number (32 bits)};
+  \draw (0,4) rectangle (32,5); \node[scale=0.85] at (16,4.5) {Acknowledgement Number (32 bits)};
+  \draw (0,3) rectangle (4,4); \node[scale=0.7] at (2,3.5) {HLen};
+  \draw (4,3) rectangle (10,4); \node[scale=0.7] at (7,3.5) {Resv};
+  \draw (10,3) rectangle (16,4); \node[scale=0.7] at (13,3.5) {U A P R S F};
+  \draw (16,3) rectangle (32,4); \node[scale=0.85] at (24,3.5) {Window (rwnd)};
+  \draw (0,2) rectangle (16,3); \node[scale=0.85] at (8,2.5) {Checksum};
+  \draw (16,2) rectangle (32,3); \node[scale=0.85] at (24,2.5) {Urgent Pointer};
+  \draw (0,1) rectangle (32,2); \node[scale=0.85] at (16,1.5) {Options (variable, 0--40 bytes)};
+  \draw (0,0) rectangle (32,1); \node[scale=0.85] at (16,0.5) {Data \dots};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Flag bits:} URG, ACK, PSH, RST, SYN, FIN.
+\end{conceptbox}
+
+\subsubsection*{TCP 3-Way Handshake}
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.5cm]
+  \draw[thick] (0,5) -- (12,5); \node[left] at (0,5) {Client};
+  \draw[thick] (0,0) -- (12,0); \node[left] at (0,0) {Server};
+  \draw[->,thick,blue] (1,5) -- (5,0) node[midway,sloped,above]{\small SYN, seq=$x$};
+  \draw[->,thick,red] (5,0) -- (8,5) node[midway,sloped,above]{\small SYN+ACK, seq=$y$, ack=$x{+}1$};
+  \draw[->,thick,blue] (8,5) -- (12,0) node[midway,sloped,above]{\small ACK, ack=$y{+}1$ (+ data)};
+  \node at (6,5.6) {\scriptsize CLOSED $\to$ SYN\_SENT $\to$ ESTABLISHED};
+  \node at (6,-0.6) {\scriptsize LISTEN $\to$ SYN\_RCVD $\to$ ESTABLISHED};
+\end{tikzpicture}
+\end{center}
+
+\begin{walkbox}
+\textbf{Why three messages, not two?}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Step 1 (SYN):} Client picks initial sequence number (ISN) $x$ and sends SYN.
+  \item \textbf{Step 2 (SYN+ACK):} Server picks its own ISN $y$, ACKs $x{+}1$.
+  \item \textbf{Step 3 (ACK):} Client ACKs $y{+}1$.
+\end{enumerate}
+The third message confirms that the client is alive at the IP it claimed (preventing connection setup based on spoofed/old SYNs). Both sides have now synchronized initial sequence numbers \emph{and} confirmed mutual reachability.
+\end{walkbox}
+
+\subsubsection*{TCP 4-Way Connection Termination}
+
+Each side must close independently (TCP is full-duplex).
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.5cm]
+  \draw[thick] (0,5) -- (14,5); \node[left] at (0,5) {Client};
+  \draw[thick] (0,0) -- (14,0); \node[left] at (0,0) {Server};
+  \draw[->,thick,blue] (1,5) -- (4,0) node[midway,sloped,above]{\scriptsize FIN};
+  \draw[->,thick,red] (4,0) -- (6,5) node[midway,sloped,above]{\scriptsize ACK};
+  \draw[->,thick,red] (8,0) -- (11,5) node[midway,sloped,above]{\scriptsize FIN};
+  \draw[->,thick,blue] (11,5) -- (14,0) node[midway,sloped,above]{\scriptsize ACK};
+  \node[red] at (7,2.5) {\scriptsize (server may still send data)};
+  \node at (12.5,5.6) {\scriptsize TIME\_WAIT (2 MSL)};
+\end{tikzpicture}
+\end{center}
+
+\textbf{TIME\_WAIT (2 MSL $\approx$ 2 min):} the active closer waits to ensure (a) any duplicate segments die out before this 4-tuple is reused, and (b) it can re-ACK if its final ACK is lost.
+
+\subsection{TCP vs.\ UDP}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{TCP} & \textbf{UDP} \\
+\midrule
+Connection & 3-way handshake & Connectionless \\
+Reliability & Yes (retransmission) & No \\
+Ordering & Yes (sequence numbers) & No \\
+Flow control & Yes (rwnd) & No \\
+Congestion control & Yes (cwnd) & No \\
+Header size & 20--60 bytes & 8 bytes \\
+Speed / overhead & Higher overhead & Minimal \\
+Boundary preservation & Byte stream (no boundaries) & Datagram (boundaries preserved) \\
+Use cases & HTTP, SSH, SMTP, FTP & DNS, VoIP, DHCP, video streaming \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} A TCP segment carries seq=1000, has 500 bytes of data. What is the next expected sequence number at the receiver? What ACK should it send? \\
+\textit{A.} Next expected = 1500. ACK = 1500 (cumulative: ``I've gotten everything up to 1499'').
+
+\textbf{Q2 (Case).} An attacker sends millions of SYN packets but never the final ACK. What is the attack called and what does it do? \\
+\textit{A.} \textbf{SYN flood}. Server allocates state for each half-open connection (in the SYN queue) until exhausted. Mitigation: SYN cookies — encode state in the server ISN $y$ so no buffer is needed until the final ACK validates.
+
+\textbf{Q3 (Conceptual).} Why does UDP exist if TCP is more reliable? \\
+\textit{A.} Latency-sensitive apps (DNS, gaming, VoIP) cannot tolerate retransmission delay or head-of-line blocking. Apps that need only request/reply (DNS) don't want a 3-way handshake. Multicast/broadcast cannot use TCP. The application can implement custom reliability if needed.
+\end{exambox}
+
+% =====================================================================
+\section{TCP Congestion Control: cwnd, Slow Start, Fast Retransmit}
+% =====================================================================
+
+\subsection{Congestion Window (cwnd)}
+
+\begin{conceptbox}
+TCP infers network capacity from packet loss and adapts its sending rate via the \textbf{congestion window} \texttt{cwnd}. The effective send window is $\min(\texttt{cwnd},\texttt{rwnd})$.
+
+\textbf{Phases (TCP Reno):}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Slow Start:} \texttt{cwnd} starts at 1 MSS. On each ACK, \texttt{cwnd}$\,+=\,$1 MSS. Effect: \texttt{cwnd} \emph{doubles per RTT} (exponential growth).
+  \item Continue until \texttt{cwnd} reaches the slow-start threshold \texttt{ssthresh}.
+  \item \textbf{Congestion Avoidance:} \texttt{cwnd} grows linearly — increase by 1 MSS \emph{per RTT} (i.e.\ on each ACK, $\texttt{cwnd}\!+=\!$ MSS$^2/$\texttt{cwnd}). \emph{Additive Increase}.
+  \item \textbf{Loss event} \emph{detected by 3 duplicate ACKs}: \textbf{Fast Recovery}. Set $\texttt{ssthresh}\!\leftarrow\!\texttt{cwnd}/2$, $\texttt{cwnd}\!\leftarrow\!\texttt{ssthresh}+3$, retransmit lost segment, resume congestion avoidance. \emph{Multiplicative Decrease (halving)}.
+  \item \textbf{Loss event detected by timeout:} the network is presumed badly congested. $\texttt{ssthresh}\!\leftarrow\!\texttt{cwnd}/2$, $\texttt{cwnd}\!\leftarrow\!1$ MSS, restart Slow Start.
+\end{enumerate}
+This is the famous \textbf{AIMD (Additive Increase Multiplicative Decrease)} pattern, which is provably fair across competing flows.
+\end{conceptbox}
+
+\subsubsection*{cwnd vs.\ time — the classic sawtooth}
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.16cm]
+  \draw[->] (0,0) -- (32,0) node[right]{\small RTT};
+  \draw[->] (0,0) -- (0,28) node[above]{\small cwnd (MSS)};
+  % Slow start
+  \draw[thick,blue] (0,1) -- (1,2) -- (2,4) -- (3,8) -- (4,16);
+  \node at (2,17) {\scriptsize SS};
+  % Cong avoid until loss at cwnd=24 (timeout)
+  \draw[thick,blue] (4,16) -- (5,17) -- (6,18) -- (7,19) -- (8,20) -- (9,21) -- (10,22) -- (11,23) -- (12,24);
+  % Timeout
+  \draw[thick,blue,dashed] (12,24) -- (12,1);
+  \node[red] at (12.5,25) {\scriptsize timeout};
+  % SS again
+  \draw[thick,blue] (12,1) -- (13,2) -- (14,4) -- (15,8) -- (16,12);
+  % cong avoid until 3 dup ACKs at cwnd=20
+  \draw[thick,blue] (16,12) -- (17,13) -- (18,14) -- (19,15) -- (20,16) -- (21,17) -- (22,18) -- (23,19) -- (24,20);
+  % Fast retransmit -> halve to 10
+  \draw[thick,blue,dashed] (24,20) -- (24,10);
+  \node[red] at (24.5,21) {\scriptsize 3 dup ACKs};
+  % cong avoid
+  \draw[thick,blue] (24,10) -- (25,11) -- (26,12) -- (27,13) -- (28,14) -- (29,15) -- (30,16);
+  % ssthresh lines
+  \draw[dashed,gray] (4,16) -- (32,16);
+  \node[gray,scale=0.7] at (32.5,16) {ssthresh};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Fast Retransmit}
+
+\begin{conceptbox}
+Triggered by \textbf{three duplicate ACKs} (i.e.\ four ACKs total with the same ack-number, indicating that the receiver got at least three out-of-order segments after the missing one).
+
+\textbf{Why three, not one?} A single duplicate ACK can be caused by mere reordering in the network. By the time three duplicates arrive, reordering is unlikely — the segment is presumed lost. Retransmit \emph{immediately} without waiting for the (often much larger) RTO timeout.
+
+\textbf{Effect on cwnd:} Halve and continue (Fast Recovery). Avoids the punishing return to Slow Start that a timeout would cause.
+\end{conceptbox}
+
+\subsection{Delayed ACK}
+
+\begin{conceptbox}
+The receiver does not ACK every segment immediately. Instead:
+\begin{itemize}[leftmargin=*,nosep]
+  \item Wait up to 500~ms (typically 200~ms) for either a second segment or outgoing data, then \textbf{piggyback} the ACK on outgoing data.
+  \item ACK every \emph{other} segment (when two arrive in the timer window).
+  \item ACK \emph{immediately} if the segment is out-of-order (signal the sender), or if the segment fills a previously-advertised gap.
+\end{itemize}
+\textbf{Win:} fewer ACK packets on the wire. \textbf{Lose:} interaction with Nagle's algorithm can cause noticeable delays in chatty request-reply applications. Modern TCPs typically disable delayed ACK or use TCP\_NODELAY for interactive workloads.
+\end{conceptbox}
+
+\subsection{RTT Estimation}
+
+\begin{conceptbox}
+TCP must set the \textbf{RTO} (retransmission timeout) — too short causes spurious retransmissions, too long causes idle waits. The estimator uses an EWMA (exponentially-weighted moving average):
+\[
+\texttt{SRTT}_{\text{new}} = (1-\alpha)\cdot \texttt{SRTT} + \alpha\cdot R, \quad \alpha=1/8
+\]
+where $R$ is the latest sample RTT. Variance is also tracked:
+\[
+\texttt{RTTVAR}_{\text{new}} = (1-\beta)\cdot \texttt{RTTVAR} + \beta \cdot |\texttt{SRTT}-R|, \quad \beta=1/4
+\]
+\[
+\boxed{\texttt{RTO} = \texttt{SRTT} + 4\cdot \texttt{RTTVAR}}
+\]
+This is \textbf{Jacobson/Karels' algorithm}.
+
+\textbf{Karn's rule:} Do \emph{not} sample RTT from a retransmitted segment — you can't tell if the ACK was for the original or the retransmission (\emph{retransmission ambiguity}). On any retransmission, double the RTO (exponential backoff).
+
+\textbf{TCP Timestamp option:} Modern fix — sender stamps each segment, receiver echoes it back, and accurate RTT samples are obtainable even from retransmissions.
+\end{conceptbox}
+
+\begin{exambox}
+\textbf{Q1.} SRTT=100~ms, RTTVAR=20~ms. Compute RTO. \\
+\textit{A.} $100 + 4 \cdot 20 = 180$~ms.
+
+\textbf{Q2.} A new RTT sample of 150~ms arrives. Update SRTT and RTTVAR ($\alpha=1/8, \beta=1/4$), then RTO. \\
+\textit{Soln.}
+\begin{itemize}[leftmargin=*,nosep]
+\item RTTVAR$_\text{new} = 0.75 \cdot 20 + 0.25 \cdot |100-150| = 15 + 12.5 = 27.5$~ms.
+\item SRTT$_\text{new} = 0.875 \cdot 100 + 0.125 \cdot 150 = 87.5+18.75 = 106.25$~ms.
+\item RTO = $106.25 + 4 \cdot 27.5 = 216.25$~ms.
+\end{itemize}
+
+\textbf{Q3 (Trace).} \texttt{cwnd} starts at 1 MSS, \texttt{ssthresh}=16. Three RTTs later, what is \texttt{cwnd}? \\
+\textit{A.} RTT 1: 2. RTT 2: 4. RTT 3: 8. (Doubling per RTT in slow start.)
+
+\textbf{Q4.} TCP Reno is in congestion avoidance with cwnd=20. Three duplicate ACKs arrive. Find new \texttt{cwnd} and \texttt{ssthresh}. \\
+\textit{A.} \texttt{ssthresh} = 10. \texttt{cwnd} = 10+3 = 13 (then resumes additive increase).
+
+\textbf{Q5.} Same scenario but a \emph{timeout} instead. \\
+\textit{A.} \texttt{ssthresh} = 10. \texttt{cwnd} = 1. Slow start restarts.
+\end{exambox}
+
+
+% =====================================================================
+\section{IP Addressing}
+% =====================================================================
+
+\subsection{IPv4 Address Structure}
+
+\begin{conceptbox}
+A 32-bit address, conventionally written as four dotted decimals (e.g.\ \texttt{192.168.1.10}). Logically, an IP address has two parts:
+\[
+\underbrace{\text{network ID}}_{\text{first $n$ bits}} \,\Big|\, \underbrace{\text{host ID}}_{\text{last $32-n$ bits}}
+\]
+The split is defined by the \textbf{subnet mask}, e.g.\ \texttt{/24} = first 24 bits are network.
+
+\textbf{Classful addressing (legacy):}
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+Class & Leading bits & First octet & Network bits & Hosts/network \\
+\midrule
+A & \texttt{0} & 1--127 & 8 & $2^{24}-2 = 16{,}777{,}214$ \\
+B & \texttt{10} & 128--191 & 16 & $2^{16}-2 = 65{,}534$ \\
+C & \texttt{110} & 192--223 & 24 & $2^{8}-2 = 254$ \\
+D & \texttt{1110} & 224--239 & — & multicast \\
+E & \texttt{1111} & 240--255 & — & reserved \\
+\bottomrule
+\end{tabular}
+\end{center}
+The ``$-2$'' in hosts excludes the all-zeros (network) and all-ones (directed broadcast) addresses.
+
+\textbf{Why classful is dead:} It wasted addresses (a class B was either too big for most orgs or too small for ISPs) and grew the global routing table without bound. Replaced by CIDR (next section).
+\end{conceptbox}
+
+\subsection{Special / Reserved IPv4 Ranges}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Range & Use \\
+\midrule
+\texttt{0.0.0.0/8} & ``This network'' \\
+\texttt{10.0.0.0/8} & Private (RFC 1918) \\
+\texttt{127.0.0.0/8} & Loopback (\texttt{127.0.0.1} = localhost) \\
+\texttt{169.254.0.0/16} & Link-local (APIPA, when DHCP fails) \\
+\texttt{172.16.0.0/12} & Private (RFC 1918) \\
+\texttt{192.168.0.0/16} & Private (RFC 1918) \\
+\texttt{224.0.0.0/4} & Multicast \\
+\texttt{255.255.255.255} & Limited broadcast \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Private IP Addresses}
+
+\begin{conceptbox}
+Three address blocks (RFC 1918) are reserved for private use — they cannot appear on the public Internet (any router will drop a packet with such a destination/source coming from outside).
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \texttt{10.0.0.0/8} (16{,}777{,}216 addresses)
+  \item \texttt{172.16.0.0/12} (1{,}048{,}576 addresses)
+  \item \texttt{192.168.0.0/16} (65{,}536 addresses)
+\end{itemize}
+
+Private addresses solve the IPv4 exhaustion problem within homes/orgs by allowing many internal hosts behind a single public IP via \textbf{NAT}.
+\end{conceptbox}
+
+% =====================================================================
+\section{CIDR (Classless Inter-Domain Routing)}
+% =====================================================================
+
+\begin{conceptbox}
+\textbf{Idea:} Replace the rigid 8/16/24-bit class boundaries with an arbitrary prefix length. Notation: \texttt{a.b.c.d/n} means the first $n$ bits identify the network.
+
+\textbf{Subnet mask:} an $n$-bit prefix corresponds to a mask of $n$ ones followed by $32-n$ zeros. E.g.\ \texttt{/24} $\to$ \texttt{255.255.255.0}; \texttt{/26} $\to$ \texttt{255.255.255.192}.
+
+\textbf{Two key operations enabled:}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Subnetting:} Take a /24 and split it into 4 /26s, each holding $2^6-2 = 62$ hosts.
+  \item \textbf{Supernetting (route aggregation):} Combine many small networks into a single advertised prefix, shrinking BGP routing tables. E.g.\ \texttt{200.23.16.0/23} + \texttt{200.23.18.0/23} + \texttt{200.23.20.0/23} + \texttt{200.23.22.0/23} $\to$ \texttt{200.23.16.0/21}.
+\end{enumerate}
+
+\textbf{Longest Prefix Match (LPM):} A router may have multiple matching prefixes; it forwards using the \emph{most specific} (longest prefix) match. This enables fine-grained routing exceptions on top of aggregated entries.
+\end{conceptbox}
+
+\subsubsection*{Worked Subnetting Example}
+
+\textbf{Q.} Given \texttt{192.168.1.0/24}, design subnets for offices needing 50, 25, 10, 10 hosts.
+
+\textbf{Solution (VLSM — Variable Length Subnet Masking):}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Office 1 (50 hosts): need $\lceil\log_2(50+2)\rceil = 6$ host bits $\to$ /26 = 64 addresses. \\
+        Block: \texttt{192.168.1.0/26}: usable \texttt{192.168.1.1}--\texttt{192.168.1.62}, broadcast \texttt{.63}.
+  \item Office 2 (25 hosts): need 5 host bits $\to$ /27 = 32 addresses. \\
+        Block: \texttt{192.168.1.64/27}: usable \texttt{.65}--\texttt{.94}, broadcast \texttt{.95}.
+  \item Office 3 (10 hosts): need 4 host bits $\to$ /28 = 16 addresses. \\
+        Block: \texttt{192.168.1.96/28}: usable \texttt{.97}--\texttt{.110}, broadcast \texttt{.111}.
+  \item Office 4 (10 hosts): \texttt{192.168.1.112/28}: usable \texttt{.113}--\texttt{.126}, broadcast \texttt{.127}.
+\end{itemize}
+Remaining \texttt{192.168.1.128/25} is reserved for future use.
+
+\begin{exambox}
+\textbf{Q1.} What range does \texttt{172.16.0.0/13} cover? \\
+\textit{A.} 13 network bits $\Rightarrow$ first 13 bits fixed. \texttt{172.16} $=$ \texttt{10101100.00010000\dots} The /13 mask covers second octet bits \texttt{00010xxx} $=$ 16--23. So range \texttt{172.16.0.0}--\texttt{172.23.255.255}.
+
+\textbf{Q2.} A router has these routes: \texttt{192.168.0.0/16}, \texttt{192.168.5.0/24}, \texttt{192.168.5.128/25}. Where does it forward a packet for \texttt{192.168.5.130}? \\
+\textit{A.} All three match. LPM picks the /25 (longest). 
+
+\textbf{Q3.} Aggregate the routes \texttt{200.96.0.0/24} through \texttt{200.96.7.0/24}. \\
+\textit{A.} Eight /24s = $8 \times 256 = 2048$ addresses = $2^{11}$. So aggregate to \texttt{200.96.0.0/21}.
+\end{exambox}
+
+% =====================================================================
+\section{IPv4 Packet Format}
+% =====================================================================
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.55cm]
+  \foreach \i in {0,4,8,16,19,32} { \node[scale=0.8] at (\i,8.4) {\i}; }
+  \draw (0,7) rectangle (4,8); \node[scale=0.7] at (2,7.5) {Ver};
+  \draw (4,7) rectangle (8,8); \node[scale=0.7] at (6,7.5) {IHL};
+  \draw (8,7) rectangle (16,8); \node[scale=0.7] at (12,7.5) {Type of Service};
+  \draw (16,7) rectangle (32,8); \node[scale=0.7] at (24,7.5) {Total Length};
+  \draw (0,6) rectangle (16,7); \node[scale=0.7] at (8,6.5) {Identification};
+  \draw (16,6) rectangle (19,7); \node[scale=0.6] at (17.5,6.5) {Flags};
+  \draw (19,6) rectangle (32,7); \node[scale=0.7] at (25.5,6.5) {Fragment Offset};
+  \draw (0,5) rectangle (8,6); \node[scale=0.7] at (4,5.5) {TTL};
+  \draw (8,5) rectangle (16,6); \node[scale=0.7] at (12,5.5) {Protocol};
+  \draw (16,5) rectangle (32,6); \node[scale=0.7] at (24,5.5) {Header Checksum};
+  \draw (0,4) rectangle (32,5); \node[scale=0.8] at (16,4.5) {Source IP Address};
+  \draw (0,3) rectangle (32,4); \node[scale=0.8] at (16,3.5) {Destination IP Address};
+  \draw (0,2) rectangle (32,3); \node[scale=0.8] at (16,2.5) {Options + Padding (0--40 bytes)};
+  \draw (0,1) rectangle (32,2); \node[scale=0.8] at (16,1.5) {Data \dots};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Field walk-through:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Version (4 bits):} 4 for IPv4, 6 for IPv6.
+  \item \textbf{IHL (4 bits):} Internet Header Length in 32-bit words. Min 5 (=20 bytes), max 15 (=60 bytes).
+  \item \textbf{Type of Service / DSCP+ECN (8 bits):} Quality-of-service hints.
+  \item \textbf{Total Length (16 bits):} Entire datagram length in bytes (max 65{,}535).
+  \item \textbf{Identification (16 bits):} Same value for all fragments of one original datagram (used to reassemble).
+  \item \textbf{Flags (3 bits):} \texttt{0} reserved; \texttt{DF} = Don't Fragment; \texttt{MF} = More Fragments (1 means more after this one).
+  \item \textbf{Fragment Offset (13 bits):} Position of this fragment in the original payload, in units of \textbf{8 bytes}.
+  \item \textbf{TTL (8 bits):} Decremented by each router; if 0, drop and send ICMP Time Exceeded. Prevents infinite loops.
+  \item \textbf{Protocol (8 bits):} Higher-layer payload type. ICMP=1, TCP=6, UDP=17, OSPF=89, IPv6=41.
+  \item \textbf{Header Checksum (16 bits):} 1's-complement over header only, recomputed at every hop (TTL changes).
+  \item \textbf{Source/Destination IP:} 32-bit each.
+\end{itemize}
+
+% =====================================================================
+\section{IP Fragmentation and Reassembly}
+% =====================================================================
+
+\begin{conceptbox}
+\textbf{Why?} Different links have different MTUs (Maximum Transmission Units). Ethernet MTU is 1500 bytes; some links are smaller (e.g.\ 576 for old ARPANET, 1492 for PPPoE). If an IP datagram is too big for the next-hop link, the router fragments it.
+
+\textbf{Rules:}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Each fragment is itself a valid IP datagram with its own IP header.
+  \item All fragments of a datagram share the same \textbf{Identification} field.
+  \item \textbf{Fragment Offset} (in 8-byte units) tells where this fragment goes.
+  \item All fragments \emph{except the last} have \textbf{MF=1} (More Fragments). The last has MF=0.
+  \item Fragment payload sizes (except the last) must be a multiple of 8 bytes.
+  \item \textbf{Reassembly} is done at the final destination only — never at an intermediate router.
+  \item If the DF bit is set and fragmentation is needed, the packet is dropped and an ICMP ``Fragmentation Needed'' (type 3, code 4) is returned to the sender. (This is how \textbf{Path MTU Discovery} works.)
+\end{enumerate}
+\end{conceptbox}
+
+\subsubsection*{Worked Fragmentation Numerical}
+
+\textbf{Q.} A 4000-byte IP datagram (20-byte header + 3980-byte payload) must traverse a link with MTU 1500. Show all fragments.
+
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Each fragment header = 20 bytes. Max payload per fragment = $1500 - 20 = 1480$ bytes. \\
+        Round down to multiple of 8: 1480 is already a multiple of 8. \checkmark
+  \item $\lceil 3980/1480 \rceil = 3$ fragments.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{lrrrrl}
+\toprule
+Fragment & Bytes of payload & Offset (bytes) & Offset field (÷8) & MF flag & Header total length \\
+\midrule
+1 & 1480 & 0    & 0   & 1 & 1500 \\
+2 & 1480 & 1480 & 185 & 1 & 1500 \\
+3 & 1020 & 2960 & 370 & 0 & 1040 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Verification: $1480 + 1480 + 1020 = 3980$. \checkmark
+
+\subsubsection*{Fragmentation of a Fragment}
+
+If fragment 2 (1480 B payload, offset 185) hits a further link with MTU 820:
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item Max fragment payload: $820 - 20 = 800$ bytes (multiple of 8 \checkmark).
+  \item Frag 2.a: 800 B payload, offset $185$ (i.e.\ 1480 B), MF=1.
+  \item Frag 2.b: 680 B payload, offset $185 + 800/8 = 185+100 = 285$, \textbf{MF=1} (still middle of original — not last).
+\end{itemize}
+The original datagram's Identification is preserved through both rounds of fragmentation; final reassembly at the destination uses offsets to assemble everything in order.
+
+\begin{exambox}
+\textbf{Q1.} Datagram of 5000 bytes (20 header + 4980 data) hits MTU=1500. List fragments. \\
+\textit{A.} Payload per fragment: 1480 bytes. Number: $\lceil 4980/1480 \rceil = 4$.
+\begin{tabular}{lrrr}
+Frag 1: 1480, offset 0/0, MF=1 \\
+Frag 2: 1480, offset 1480/185, MF=1 \\
+Frag 3: 1480, offset 2960/370, MF=1 \\
+Frag 4: 540, offset 4440/555, MF=0 \\
+\end{tabular}
+
+\textbf{Q2 (Conceptual).} Why is reassembly at the destination, not at intermediate routers? \\
+\textit{A.} (a) Fragments may take different paths and not all reach the same router. (b) Reassembly requires buffering full datagrams — too much state for core routers. (c) Once fragmented, the smaller fragments may be optimal for following links anyway.
+
+\textbf{Q3 (Conceptual).} What happens if one fragment is lost? \\
+\textit{A.} The destination cannot reassemble. After a timeout (typically 30--60 sec), it discards all collected fragments. If the higher layer is TCP, it will retransmit the entire (whole) segment, which may again be fragmented.
+\end{exambox}
+
+% =====================================================================
+\section{Shortcomings of IPv4}
+% =====================================================================
+
+\begin{conceptbox}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Address exhaustion.} 32 bits = $2^{32} \approx 4.3$~billion addresses, far less than today's connected devices. IANA's central pool exhausted in Feb 2011; RIRs ran out in 2015--2019.
+  \item \textbf{Inefficient classful allocation.} Mitigated by CIDR/VLSM but the legacy still wastes blocks.
+  \item \textbf{Header complexity.} Variable-length options force routers to do byte-by-byte parsing. Many fields (checksum, fragmentation) are recomputed at every hop.
+  \item \textbf{No native security.} IPsec is bolted on, not designed in.
+  \item \textbf{No native QoS / flow labelling.} ToS field rarely used as designed.
+  \item \textbf{Fragmentation in routers is expensive} and fragile (one lost fragment = whole datagram lost).
+  \item \textbf{Broadcasts cause storms} on large LANs; multicast support is weak.
+  \item \textbf{NAT side effects:} breaks end-to-end principle, complicates protocols like FTP/SIP, hinders peer-to-peer apps.
+  \item \textbf{No autoconfiguration in the original spec} (DHCP came later).
+  \item \textbf{Routing table bloat.} Even with CIDR, BGP table $> 950k$ routes by 2024.
+\end{enumerate}
+\textbf{Solution:} IPv6.
+\end{conceptbox}
+
+% =====================================================================
+\section{IPv6}
+% =====================================================================
+
+\subsection{IPv6 Packet Structure}
+
+\begin{conceptbox}
+A \textbf{fixed} 40-byte header, much simpler than IPv4. Optional features go in \emph{extension headers} chained after the main header.
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.55cm]
+  \foreach \i/\lab in {0/0,4/4,12/12,16/16,24/24,32/32} { \node[scale=0.8] at (\i,8.4) {\lab}; }
+  \draw (0,7) rectangle (4,8); \node[scale=0.7] at (2,7.5) {Ver};
+  \draw (4,7) rectangle (12,8); \node[scale=0.7] at (8,7.5) {Traffic Class};
+  \draw (12,7) rectangle (32,8); \node[scale=0.7] at (22,7.5) {Flow Label};
+  \draw (0,6) rectangle (16,7); \node[scale=0.7] at (8,6.5) {Payload Length};
+  \draw (16,6) rectangle (24,7); \node[scale=0.7] at (20,6.5) {Next Header};
+  \draw (24,6) rectangle (32,7); \node[scale=0.7] at (28,6.5) {Hop Limit};
+  \draw (0,4) rectangle (32,6); \node[scale=0.85] at (16,5) {Source Address (128 bits = 16 bytes)};
+  \draw (0,2) rectangle (32,4); \node[scale=0.85] at (16,3) {Destination Address (128 bits = 16 bytes)};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Fields:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Version} (4 bits) = 6.
+  \item \textbf{Traffic Class} (8 bits): like DSCP/ECN in IPv4.
+  \item \textbf{Flow Label} (20 bits): identifies a flow for QoS/router fast-path.
+  \item \textbf{Payload Length} (16 bits): bytes \emph{after} the 40-byte header.
+  \item \textbf{Next Header} (8 bits): same numbering as IPv4 Protocol field. Either an upper layer (TCP=6, UDP=17, ICMPv6=58) or an extension header type.
+  \item \textbf{Hop Limit} (8 bits): replaces TTL.
+  \item \textbf{Addresses}: 128 bits each.
+\end{itemize}
+
+\textbf{Removed from IPv4 header:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Header checksum} — gone (Layer 2 + L4 cover this; no per-hop recompute).
+  \item \emph{Fragmentation fields} — gone from main header; if needed, source uses a Fragmentation Extension Header. Routers \emph{do not fragment} in IPv6; senders use Path MTU Discovery.
+  \item \emph{Options} — moved to extension headers.
+  \item \emph{IHL} — header is fixed length.
+\end{itemize}
+\end{conceptbox}
+
+\subsection{Extension Headers}
+
+\begin{conceptbox}
+A linked list. Each extension header has a Next Header field pointing to the next, ending in the upper-layer protocol number.
+
+Standard extension headers (in the recommended order):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Hop-by-Hop Options} (NH=0): processed by every router on the path.
+  \item \textbf{Destination Options} (NH=60): processed only by destination.
+  \item \textbf{Routing} (NH=43): like IPv4's loose source routing.
+  \item \textbf{Fragment} (NH=44): only added by source if fragmentation is needed.
+  \item \textbf{Authentication Header (AH)} (NH=51): IPsec authentication.
+  \item \textbf{Encapsulating Security Payload (ESP)} (NH=50): IPsec encryption.
+\end{enumerate}
+
+\textbf{Example chain:} IPv6 (NH=43) $\to$ Routing (NH=44) $\to$ Fragment (NH=6) $\to$ TCP segment.
+
+\textbf{Why this is better than IPv4 options:} routers only process the headers relevant to them; the rest are skipped quickly using length fields.
+\end{conceptbox}
+
+\subsection{IPv6 Address Types and Notation}
+
+\begin{conceptbox}
+\textbf{Notation:} 8 groups of 4 hex digits separated by colons:
+\[
+\texttt{2001:0db8:85a3:0000:0000:8a2e:0370:7334}
+\]
+\textbf{Compression rules:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Drop leading zeros in each group: \texttt{2001:db8:85a3:0:0:8a2e:370:7334}.
+  \item Replace \emph{one} run of consecutive all-zero groups with \texttt{::} (double colon): \texttt{2001:db8:85a3::8a2e:370:7334}.
+  \item Only one \texttt{::} per address (otherwise ambiguous).
+\end{itemize}
+
+\textbf{Address types:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Unicast:} one-to-one. Subtypes:
+  \begin{itemize}[leftmargin=*,nosep]
+    \item \texttt{::1/128} — loopback.
+    \item \texttt{::/128} — unspecified.
+    \item \texttt{fe80::/10} — \textbf{link-local} (auto-configured, valid only on local link).
+    \item \texttt{2000::/3} — global unicast.
+    \item \texttt{fc00::/7} — \textbf{ULA} (Unique Local Address; like RFC 1918 in v4).
+  \end{itemize}
+  \item \textbf{Multicast:} \texttt{ff00::/8}. Replaces IPv4 broadcast entirely (broadcast does not exist in IPv6).
+  \item \textbf{Anycast:} same address assigned to multiple hosts; packet delivered to the topologically nearest one. Encoded same as unicast — the network just routes it specially.
+\end{itemize}
+
+\textbf{Embedded MAC (EUI-64):} A common autoconfigured 64-bit interface ID is built from the 48-bit MAC by:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Splitting MAC \texttt{AA:BB:CC:DD:EE:FF} into halves.
+  \item Inserting \texttt{FF:FE} in the middle: \texttt{AA:BB:CC:FF:FE:DD:EE:FF}.
+  \item Flipping the 7th bit (the U/L bit) of the first byte: \texttt{AA} (\texttt{1010 1010}) $\to$ \texttt{A8} (\texttt{1010 1000}).
+\end{enumerate}
+Result: 64-bit interface ID \texttt{A8BB:CCFF:FEDD:EEFF}. Combined with a /64 prefix, this gives an autoconfigured IPv6 address.
+\end{conceptbox}
+
+\subsection{IPv6 Network Management}
+
+\begin{conceptbox}
+\textbf{Three modes of address configuration:}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Manual (Static):} Administrator types the address. Stable, but doesn't scale.
+  \item \textbf{Stateless Address Autoconfiguration (SLAAC) — ``Autonomous'':}
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Host generates a link-local address from its MAC (EUI-64) and prefix \texttt{fe80::/64}.
+      \item Performs \textbf{Duplicate Address Detection (DAD)} via Neighbor Solicitation.
+      \item Sends a Router Solicitation; router replies with \textbf{Router Advertisement (RA)} including a /64 prefix.
+      \item Host concatenates prefix + interface ID $\to$ global address.
+    \end{enumerate}
+    No server needed; entirely peer-to-peer with the router.
+  \item \textbf{DHCPv6 (Stateful)} or \textbf{SLAAC + DHCPv6 (Semi-autonomous):} Address comes from SLAAC, but a DHCPv6 server provides extra info (DNS server, NTP server, domain). The RA's \textbf{M-flag} (managed) and \textbf{O-flag} (other) indicate which mode to use.
+\end{itemize}
+
+\textbf{Comparison:}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+& \textbf{Manual} & \textbf{SLAAC (Auto)} & \textbf{DHCPv6 (Stateful)} \\
+\midrule
+Server needed & No & No & Yes \\
+Tracks who has what & Manually & No (anonymous) & Yes \\
+Scales & Poorly & Excellent & Good \\
+Provides DNS & Manually & Via RDNSS option in RA & Yes \\
+Privacy & — & Privacy-extension RFCs use random IIDs & N/A \\
+\bottomrule
+\end{tabularx}
+\end{conceptbox}
+
+\subsection{ICMPv6 and Neighbor Discovery (NDP)}
+
+\begin{conceptbox}
+ICMPv6 is the IPv6 control protocol — but it is much busier than ICMPv4. It absorbs the duties of ARP, IGMP, and parts of router discovery, all under one umbrella.
+
+\textbf{Major ICMPv6 message types:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Type 1 — Destination Unreachable.
+  \item Type 2 — Packet Too Big (drives Path MTU Discovery; routers don't fragment in IPv6).
+  \item Type 3 — Time Exceeded (Hop Limit hit zero).
+  \item Type 4 — Parameter Problem.
+  \item Type 128 — Echo Request (\texttt{ping}).
+  \item Type 129 — Echo Reply.
+\end{itemize}
+
+\textbf{Neighbor Discovery Protocol (NDP) messages:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Type 133 — \textbf{Router Solicitation (RS).} ``Are there any routers?''
+  \item Type 134 — \textbf{Router Advertisement (RA).} Sent periodically (and in response to RS) by routers; includes prefixes, MTU, M/O flags.
+  \item Type 135 — \textbf{Neighbor Solicitation (NS).} Replaces ARP. ``Who has IPv6 address $X$? — and incidentally, here is my MAC.''
+  \item Type 136 — \textbf{Neighbor Advertisement (NA).} ``$X$ is at this MAC.''
+  \item Type 137 — \textbf{Redirect.} Router tells host of a better next-hop.
+\end{itemize}
+
+\textbf{Why is NDP an improvement over ARP?}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Uses multicast (\texttt{ff02::1:ffXX:XXXX} solicited-node multicast) instead of broadcast — only the target wakes up.
+  \item Same machinery handles router discovery, prefix discovery, parameter discovery, address resolution, neighbor unreachability detection, DAD.
+  \item Can be secured with \textbf{SEND} (Secure Neighbor Discovery) using cryptographically generated addresses.
+\end{itemize}
+\end{conceptbox}
+
+\subsubsection*{IPv4 vs.\ IPv6 — Master Comparison}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{IPv4} & \textbf{IPv6} \\
+\midrule
+Address size & 32 bits ($\approx 4.3 \times 10^9$) & 128 bits ($\approx 3.4 \times 10^{38}$) \\
+Header size & 20--60 bytes (variable) & \textbf{40 bytes fixed} \\
+Notation & Dotted decimal & Colon-hex (with \texttt{::}) \\
+Header checksum & Yes (recomputed each hop) & \textbf{None} \\
+Fragmentation & At source \emph{or} routers & Source only; routers send ``Packet Too Big'' \\
+Options & In header, variable & In extension headers \\
+Address resolution & ARP (broadcast) & ICMPv6 NDP (multicast) \\
+Broadcast & Yes & \textbf{Replaced by multicast} \\
+Autoconfiguration & DHCP only & SLAAC + DHCPv6 \\
+Security & IPsec optional add-on & IPsec mandated by spec (in practice optional) \\
+QoS field & ToS & Traffic Class + Flow Label \\
+NAT needed? & Yes (in practice) & No (enough addresses) \\
+Loopback & \texttt{127.0.0.1} & \texttt{::1} \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} Compress \texttt{2001:0db8:0000:0000:0001:0000:0000:0001}. \\
+\textit{A.} Two zero runs (lengths 2 and 2). Replace the longer (or first if tied) with \texttt{::}: $\to$ \texttt{2001:db8::1:0:0:1}. (Cannot use \texttt{::} twice.)
+
+\textbf{Q2.} Convert MAC \texttt{00:1A:2B:3C:4D:5E} to EUI-64 interface ID. \\
+\textit{A.} Insert \texttt{FFFE} mid: \texttt{001A:2BFF:FE3C:4D5E}. Flip the U/L bit (bit 7 of byte 1): \texttt{00} = \texttt{0000 0000} $\to$ \texttt{0000 0010} = \texttt{02}. Result: \texttt{021A:2BFF:FE3C:4D5E}.
+
+\textbf{Q3 (Conceptual).} Why does IPv6 not have a header checksum? \\
+\textit{A.} Layer 2 (Ethernet CRC) catches link errors; layer 4 (TCP/UDP) checksum is mandatory in IPv6 and covers headers including the pseudo-header with addresses. Per-hop recomputation in IPv4 was an expensive duplication.
+
+\textbf{Q4.} What's the IPv6 equivalent of an ARP request? \\
+\textit{A.} A Neighbor Solicitation message, sent to the solicited-node multicast group of the target address.
+
+\textbf{Q5.} Why no broadcast in IPv6? \\
+\textit{A.} Broadcast wakes every host; multicast wakes only the subscribed ones. NDP, DHCPv6, and routing all use specific multicast groups instead.
+\end{exambox}
+
+% =====================================================================
+\section{Routing Algorithms}
+% =====================================================================
+
+The job of a routing algorithm is to compute, for each router, a forwarding table mapping destination prefixes to outgoing interfaces. Two main families:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Link-State (LS)}: every router knows the whole topology; runs Dijkstra locally. \emph{Examples: OSPF, IS-IS.}
+  \item \textbf{Distance-Vector (DV)}: each router only knows distances to neighbors; iterates Bellman-Ford by gossiping. \emph{Examples: RIP, BGP.}
+\end{itemize}
+
+\subsection{Dijkstra's Algorithm (Link-State)}
+
+\begin{conceptbox}
+Computes the shortest path from source $s$ to every other node in a graph with \textbf{non-negative} edge weights.
+
+\textbf{Idea:} Maintain a set $S$ of nodes whose shortest distance is finalized. At each step, pick the unfinalized node $u$ with smallest tentative distance $D(u)$, add to $S$, and \emph{relax} all its edges: for each neighbor $v$,
+\[
+D(v) \leftarrow \min\bigl(D(v),\ D(u) + w(u,v)\bigr).
+\]
+Run until $S$ contains all nodes. Total: $O((|V|+|E|)\log|V|)$ with a binary heap.
+\end{conceptbox}
+
+\subsubsection*{Dijkstra Walkthrough}
+
+\begin{walkbox}
+\textbf{Graph:}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={circle,draw,fill=blue!15,minimum size=0.7cm}]
+  \node (A) at (0,0) {A};
+  \node (B) at (2,1) {B};
+  \node (C) at (2,-1) {C};
+  \node (D) at (4,1) {D};
+  \node (E) at (4,-1) {E};
+  \node (F) at (6,0) {F};
+  \draw (A) -- (B) node[draw=none,fill=none,midway,above]{2};
+  \draw (A) -- (C) node[draw=none,fill=none,midway,below]{5};
+  \draw (B) -- (C) node[draw=none,fill=none,midway,left]{1};
+  \draw (B) -- (D) node[draw=none,fill=none,midway,above]{3};
+  \draw (C) -- (E) node[draw=none,fill=none,midway,below]{2};
+  \draw (D) -- (F) node[draw=none,fill=none,midway,above]{2};
+  \draw (E) -- (F) node[draw=none,fill=none,midway,below]{4};
+  \draw (D) -- (E) node[draw=none,fill=none,midway,right]{1};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Source A. Trace iteration table (D(x), prev):}
+
+\begin{center}
+\begin{tabular}{c|cccccc|l}
+\toprule
+Step & A & B & C & D & E & F & Visited (S) \\
+\midrule
+0 & \textbf{0} & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & \{\} \\
+1 (pick A=0) & 0 & \textbf{2,A} & 5,A & $\infty$ & $\infty$ & $\infty$ & \{A\} \\
+2 (pick B=2) & 0 & 2 & \textbf{3,B} (via B 2+1) & 5,B (2+3) & $\infty$ & $\infty$ & \{A,B\} \\
+3 (pick C=3) & 0 & 2 & 3 & 5,B & \textbf{5,C} (3+2) & $\infty$ & \{A,B,C\} \\
+4 (pick D=5) & 0 & 2 & 3 & 5 & 5,C (no improvement; 5+1=6 worse) & \textbf{7,D} (5+2) & \{A,B,C,D\} \\
+5 (pick E=5) & 0 & 2 & 3 & 5 & 5 & 7,D (5+4=9 worse) & \{A,B,C,D,E\} \\
+6 (pick F=7) & 0 & 2 & 3 & 5 & 5 & \textbf{7} & \{all\} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Final shortest paths from A:} A=0; B=2 (A--B); C=3 (A--B--C); D=5 (A--B--D); E=5 (A--B--C--E); F=7 (A--B--D--F).
+\end{walkbox}
+
+\subsection{Bellman-Ford Algorithm (Distance-Vector)}
+
+\begin{conceptbox}
+Computes shortest paths from $s$ to all nodes, allowing \textbf{negative-weight edges} (but not negative cycles). Algorithm:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Initialize $D(s) = 0$, $D(v) = \infty$ for all $v \neq s$.
+  \item Repeat $|V|-1$ times: for every edge $(u,v)$, relax: $D(v) \leftarrow \min(D(v), D(u)+w(u,v))$.
+  \item One more pass: if any $D$ still decreases, there is a negative cycle.
+\end{enumerate}
+Time: $O(|V|\cdot|E|)$. Slower than Dijkstra but works on negative weights and is naturally \textbf{distributed}: each router only needs to know its neighbors' distance vectors.
+
+\textbf{Distance-Vector / RIP equation (per router $x$):}
+\[
+D_x(y) = \min_{v \in \text{neighbors}(x)}\!\bigl[c(x,v) + D_v(y)\bigr]
+\]
+Each router gossips its $D_x(\cdot)$ to neighbors; on each update, it recomputes.
+\end{conceptbox}
+
+\subsubsection*{Bellman-Ford Walkthrough}
+
+\begin{walkbox}
+\textbf{Graph (allow negatives):}
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1cm,every node/.style={circle,draw,fill=blue!15,minimum size=0.7cm}]
+  \node (S) at (0,0) {S};
+  \node (A) at (1.5,1) {A};
+  \node (B) at (1.5,-1) {B};
+  \node (C) at (3,0) {C};
+  \draw[->] (S) -- (A) node[draw=none,fill=none,midway,above]{4};
+  \draw[->] (S) -- (B) node[draw=none,fill=none,midway,below]{5};
+  \draw[->] (A) -- (C) node[draw=none,fill=none,midway,above]{3};
+  \draw[->] (B) -- (A) node[draw=none,fill=none,midway,left]{-3};
+  \draw[->] (B) -- (C) node[draw=none,fill=none,midway,below]{4};
+\end{tikzpicture}
+\end{center}
+
+Edges in the order: (S,A,4), (S,B,5), (A,C,3), (B,A,-3), (B,C,4).
+
+\textbf{Iteration 1:} $D(S)=0, D(A)=\infty, D(B)=\infty, D(C)=\infty$.
+\begin{itemize}[leftmargin=*,nosep]
+  \item Relax (S,A): $D(A)=\min(\infty, 0+4)=4$.
+  \item Relax (S,B): $D(B)=\min(\infty, 0+5)=5$.
+  \item Relax (A,C): $D(C)=\min(\infty, 4+3)=7$.
+  \item Relax (B,A): $D(A)=\min(4, 5+(-3))=2$.
+  \item Relax (B,C): $D(C)=\min(7, 5+4)=7$ (no change).
+\end{itemize}
+After iter 1: $S=0, A=2, B=5, C=7$.
+
+\textbf{Iteration 2:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item (S,A) no improvement (4 vs.\ 2). (S,B) no.
+  \item (A,C): $D(C)=\min(7, 2+3)=5$. \textbf{Improved.}
+  \item (B,A) no. (B,C) no (5 vs.\ 9).
+\end{itemize}
+After iter 2: $S=0, A=2, B=5, C=5$.
+
+\textbf{Iteration 3:} no further changes. Algorithm done. ($|V|=4$, so we'd run $|V|-1=3$ iterations max.)
+
+Shortest paths: S$\to$A via S$\to$B$\to$A (cost 2). S$\to$C via S$\to$B$\to$A$\to$C (cost 5).
+\end{walkbox}
+
+\subsubsection*{Count-to-Infinity Problem (DV)}
+
+\begin{conceptbox}
+A pathological behavior of distance vector. Suppose routers A--B--C connected linearly, weights 1 each. C announces ``cost to D is 1''. Now C--D fails.
+
+C raises cost to $\infty$. But before C tells B, B's old advertisement to C said ``cost to D is 2 via me''. C may now think it can reach D via B for cost 3, advertise that to B. B sees C's new cost 3 to D, updates its own cost to D = 4 via C. C sees B's 4, updates its own to 5\dots and so on, slowly counting to infinity.
+
+\textbf{Mitigations:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Split horizon:} don't advertise route back to the neighbor you learned it from.
+  \item \textbf{Poison reverse:} explicitly advertise unreachable ($\infty$) back to that neighbor.
+  \item \textbf{Hold-down timers:} freeze a route after a withdrawal for a few seconds.
+  \item \textbf{Define ``infinity'' as a small number (16 in RIP)} so the count terminates fast.
+\end{itemize}
+\end{conceptbox}
+
+\subsection{Dijkstra vs.\ Bellman-Ford — Comparison}
+
+\begin{compbox}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{Dijkstra (LS)} & \textbf{Bellman-Ford (DV)} \\
+\midrule
+Algorithm class & Greedy / link-state & Iterative / distance-vector \\
+Edge weights & Non-negative only & Any (handles negatives; detects neg.\ cycles) \\
+Time complexity & $O((V+E)\log V)$ with heap & $O(V \cdot E)$ \\
+Knowledge required & Full topology & Only neighbors' DVs \\
+Convergence & After complete map known, one local run & Iteratively, may slow-converge (count-to-$\infty$) \\
+Failure response & Recompute on link change (LS flood) & Slow due to bad news traveling slowly \\
+Routing protocols & OSPF, IS-IS & RIP, EIGRP (modified), BGP (path-vector variant) \\
+Loops & None (single computation) & Possible during convergence \\
+Memory at router & $O(V+E)$ topology DB & $O(V \cdot \text{deg})$ DV table \\
+\bottomrule
+\end{tabularx}
+\end{compbox}
+
+\begin{exambox}
+\textbf{Q1.} Why can't Dijkstra handle negative edges? \\
+\textit{A.} The greedy choice — ``the closest unvisited node has its distance finalized'' — fails: a later negative edge could reduce a supposedly finalized distance.
+
+\textbf{Q2.} Run Dijkstra on the graph A-B (4), A-C (1), C-B (2), B-D (1), C-D (5) starting from A. \\
+\textit{A.} Init: A=0. Pick A. Relax: B=4, C=1. Pick C (1). Relax C-B: B=min(4,1+2)=3; C-D: D=6. Pick B (3). Relax B-D: D=min(6,3+1)=4. Pick D (4). Done. Final: A=0,B=3,C=1,D=4.
+
+\textbf{Q3 (Conceptual).} In RIP, ``infinity'' is 16. What if a network's diameter exceeds 15 hops? \\
+\textit{A.} Such a network cannot use RIP — destinations beyond 15 hops are unreachable by definition. Use OSPF instead.
+\end{exambox}
+
+\end{document}
